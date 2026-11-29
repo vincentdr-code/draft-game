@@ -1,13 +1,16 @@
 import type { Scheme, Slot, Team } from './types';
 
-export const SCHEME_BONUS: Record<Scheme, Partial<Record<Slot, number>>> = {
+// Bonuses are added to card ratings before offense weighting.
+export const SCHEME_BONUS: Readonly<Record<Scheme, Readonly<Partial<Record<Slot, number>>>>> = {
   AIR_RAID: { QB: 5, WR: 5 },
   GROUND_POUND: { RB: 5, OL: 5 },
   BALANCED: { QB: 2, RB: 2, WR: 2, TE: 2, OL: 2, DST: 2 },
   DEFENSIVE: { DST: 5 },
 };
 
-export const OFFENSE_WEIGHTS: Partial<Record<Slot, number>> = { QB: 0.35, OL: 0.2, WR: 0.2, RB: 0.15, TE: 0.1 };
+export const OFFENSE_WEIGHTS: readonly (readonly [Slot, number])[] = [
+  ['QB', 0.35], ['OL', 0.2], ['WR', 0.2], ['RB', 0.15], ['TE', 0.1],
+];
 
 /** Bigger divisor = closer games. Tuned by the balance tests (Task 7). */
 export const EDGE_DIVISOR = 40;
@@ -25,7 +28,7 @@ export function effectiveRating(team: Team, slot: Slot): number {
 
 export function offenseStrength(team: Team): number {
   let total = 0;
-  for (const [slot, weight] of Object.entries(OFFENSE_WEIGHTS) as [Slot, number][]) {
+  for (const [slot, weight] of OFFENSE_WEIGHTS) {
     total += weight * effectiveRating(team, slot);
   }
   return total + coachAdjustment(team);

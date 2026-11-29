@@ -33,6 +33,7 @@ export interface MeterZone {
   yellow: number;
 }
 
+/** Decisions are submitted as an ordered list; the i-th decision answers the i-th pending prompt, so its position identifies the possession or clutch moment it belongs to. */
 export type Decision =
   | { kind: 'call'; call: OffCall | DefCall; power: boolean }
   | { kind: 'clutch'; option: ClutchOption; meter: number | null; tapMs: number | null };
@@ -57,7 +58,9 @@ export interface DriveLog {
   possession: number;
   offense: Side;
   quarter: number;
+  /** seconds of game clock elapsed (0..3600) */
   clockStart: number;
+  /** seconds of game clock elapsed (0..3600) */
   duration: number;
   call: OffCall;
   defCall: DefCall;
