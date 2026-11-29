@@ -35,8 +35,9 @@ export function resolveDrive(
   mods: DriveModifiers = {},
 ): { outcome: PlayableOutcome; duration: number } {
   const outcome = weightedPick(rng, outcomeWeights(edge, call, defCall, mods));
-  const duration = Math.round(
-    BASE_DRIVE_SECONDS * OFF_CALL_MULT[call].clock * (mods.clockMult ?? 1) * (0.6 + 0.8 * rng.next()),
+  const duration = Math.max(
+    1,
+    Math.round(BASE_DRIVE_SECONDS * OFF_CALL_MULT[call].clock * (mods.clockMult ?? 1) * (0.6 + 0.8 * rng.next())),
   );
   return { outcome, duration };
 }

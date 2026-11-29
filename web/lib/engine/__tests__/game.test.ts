@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { autoPlay } from '../autoplay';
+import { autoPlay, randomPolicy } from '../autoplay';
 import { Game } from '../game';
 import { simulate } from '../simulate';
 import { GameError, type Decision } from '../types';
@@ -122,5 +122,121 @@ describe('Game', () => {
     const bad = makeTeam('H', 75);
     delete (bad.cards.COACH as { scheme?: unknown }).scheme;
     expect(() => new Game({ human: bad, opponent }, 1)).toThrow(GameError);
+  });
+  it('does not leak internal state through returned objects', () => {
+    const run = (mutate: boolean) => {
+      const g = new Game({ human, opponent }, 31);
+      for (let p = g.pending(); p; p = g.pending()) {
+        if (mutate) {
+          g.state().score.human = 99;
+          (g.state().powerUsed as Record<string, boolean>).human = true;
+          (p.options as unknown[]).push('NOPE');
+          if (p.kind === 'clutch') {
+            p.zones.AGGRESSIVE.center = 0;
+            p.zones.AGGRESSIVE.green = 1;
+          }
+          (g.log() as unknown as { points: number }[]).forEach((d) => (d.points = 50));
+          g.pending()!.options = [];
+        }
+        g.apply(p.kind === 'clutch' ? { kind: 'clutch', option: 'AGGRESSIVE', meter: 0.5, tapMs: 300 } : defaultCall(p.offense));
+      }
+      const r = g.result()!;
+      if (mutate) {
+        r.score.human = 500;
+        r.drives.forEach((d) => {
+          d.points = 77;
+          if (d.clutch) d.clutch.grade = 'MISS';
+        });
+      }
+      return g.result();
+    };
+    expect(run(true)).toEqual(run(false));
+  });
+
+  it('rejects malformed decisions', () => {
+    const g = new Game({ human, opponent }, 1);
+    const p = g.pending()!;
+    const call = p.options[0] as string;
+    const bad = (d: unknown) => expect(() => g.apply(d as Decision)).toThrow(GameError);
+    bad(null);
+    bad('call');
+    bad({ kind: 'nope' });
+    bad({ kind: 'call', call, power: 'false' });
+    bad({ kind: 'call', call: 5, power: false });
+    for (let seed = 0; seed < 200; seed++) {
+      const h = new Game({ human, opponent }, seed);
+      for (let q = h.pending(); q; q = h.pending()) {
+        if (q.kind === 'clutch') {
+          const c = (meter: unknown, tapMs: unknown) =>
+            expect(() => h.apply({ kind: 'clutch', option: 'AGGRESSIVE', meter, tapMs } as Decision)).toThrow(GameError);
+          c(Number.NaN, 300);
+          c(0.5, Number.NaN);
+          c(null, 300);
+          c(0.5, null);
+          c(Infinity, 300);
+          c(0.5, Infinity);
+          c('0.5', 300);
+          return;
+        }
+        h.apply(defaultCall(q.offense));
+      }
+    }
+    throw new Error('no clutch moment found');
+  });
+
+  it('gives the second half to the team that did not start', () => {
+    for (let seed = 0; seed < 50; seed++) {
+      const { result } = autoPlay(human, opponent, seed);
+      const first = result.drives[0].offense;
+      const second = result.drives.find((d) => d.quarter !== 5 && d.clockStart >= 1800);
+      expect(second!.offense).not.toBe(first);
+    }
+  });
+
+  it('alternates overtime possessions and ends once scores differ after two', () => {
+    const even = makeTeam('E', 70);
+    let checked = 0;
+    for (let seed = 0; seed < 3000 && checked < 5; seed++) {
+      const { result } = autoPlay(even, even, seed);
+      if (!result.overtime) continue;
+      checked++;
+      const ot = result.drives.filter((d) => d.quarter === 5);
+      expect(ot.length).toBeGreaterThanOrEqual(2);
+      expect(ot[0].offense).not.toBe(ot[1].offense);
+      let h = result.drives.filter((d) => d.quarter !== 5).reduce((a, d) => a + (d.offense === 'human' ? d.points : 0), 0);
+      let o = result.drives.filter((d) => d.quarter !== 5).reduce((a, d) => a + (d.offense === 'opponent' ? d.points : 0), 0);
+      ot.forEach((d, i) => {
+        if (d.offense === 'human') h += d.points;
+        else o += d.points;
+        if (i < ot.length - 1 && i >= 1) expect(h).toBe(o);
+      });
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it('round-trips replays with random play including powers', () => {
+    for (let seed = 0; seed < 50; seed++) {
+      const live = autoPlay(human, opponent, seed, randomPolicy);
+      expect(simulate(human, opponent, seed, live.inputs)).toEqual(live.result);
+    }
+  });
+
+  it('changing an input changes or invalidates the replay', () => {
+    let different = 0;
+    for (let seed = 0; seed < 20; seed++) {
+      const live = autoPlay(human, opponent, seed);
+      const first = live.inputs[0] as Extract<Decision, { kind: 'call' }>;
+      const offense = live.result.drives[0].offense;
+      const options = offense === 'human' ? ['FEED', 'AIR', 'BLEED'] : ['BLITZ', 'COVER', 'BASE'];
+      const call = options.find((c) => c !== first.call)!;
+      const changed = [{ ...first, call } as Decision, ...live.inputs.slice(1)];
+      try {
+        if (JSON.stringify(simulate(human, opponent, seed, changed)) !== JSON.stringify(live.result)) different++;
+      } catch (e) {
+        expect(e).toBeInstanceOf(GameError);
+        different++;
+      }
+    }
+    expect(different).toBeGreaterThan(0);
   });
 });

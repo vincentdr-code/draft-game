@@ -60,7 +60,7 @@ export interface DriveLog {
   quarter: number;
   /** seconds of game clock elapsed (0..3600) */
   clockStart: number;
-  /** seconds of game clock elapsed (0..3600) */
+  /** seconds of game clock this drive used */
   duration: number;
   call: OffCall;
   defCall: DefCall;

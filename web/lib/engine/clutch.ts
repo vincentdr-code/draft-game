@@ -6,7 +6,7 @@ export const MAX_CLUTCH = 3;
 export const BIG_MOMENT_CHANCE = 0.12;
 export const MIN_TAP_MS = 120;
 export const YELLOW_EXTRA = 0.12;
-export const CLUTCH_OPTIONS: readonly ClutchOption[] = ['AGGRESSIVE', 'CONSERVATIVE'];
+export const CLUTCH_OPTIONS: readonly ClutchOption[] = Object.freeze(['AGGRESSIVE', 'CONSERVATIVE'] as const);
 
 /** Outcomes are always from the offense's point of view. */
 export const CLUTCH_OUTCOMES: Record<

@@ -2,8 +2,8 @@ import type { DefCall, OffCall, PlayableOutcome } from './types';
 
 export type OutcomeWeights = Record<PlayableOutcome, number>;
 
-export const OFF_CALLS: readonly OffCall[] = ['FEED', 'AIR', 'BLEED'];
-export const DEF_CALLS: readonly DefCall[] = ['BLITZ', 'COVER', 'BASE'];
+export const OFF_CALLS: readonly OffCall[] = Object.freeze(['FEED', 'AIR', 'BLEED'] as const);
+export const DEF_CALLS: readonly DefCall[] = Object.freeze(['BLITZ', 'COVER', 'BASE'] as const);
 export const DEFAULT_OFF_CALL: OffCall = 'FEED';
 export const DEFAULT_DEF_CALL: DefCall = 'BASE';
 

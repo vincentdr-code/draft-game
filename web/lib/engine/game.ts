@@ -98,41 +98,45 @@ export class Game {
   }
 
   pending(): Pending | null {
-    return this.pendingDecision;
+    return this.pendingDecision ? structuredClone(this.pendingDecision) : null;
   }
 
   state(): Readonly<GameState> {
-    return this.st;
+    return structuredClone(this.st);
   }
 
   log(): readonly DriveLog[] {
-    return this.drives;
+    return structuredClone(this.drives);
   }
 
   result(): GameResult | null {
     if (!this.st.done) return null;
     const { human, opponent } = this.st.score;
     const winner: Side = human > opponent ? 'human' : opponent > human ? 'opponent' : this.tiebreakWinner!;
-    return { score: { ...this.st.score }, winner, overtime: this.st.overtime, drives: [...this.drives] };
+    return { score: { ...this.st.score }, winner, overtime: this.st.overtime, drives: structuredClone(this.drives) };
   }
 
   apply(d: Decision): void {
     const p = this.pendingDecision;
     if (!p) throw new GameError('The game is over');
+    if (typeof d !== 'object' || d === null) throw new GameError('Decision must be an object');
 
     if (p.kind === 'call') {
       if (d.kind !== 'call') throw new GameError('Expected a call decision');
-      if (!p.options.includes(d.call)) throw new GameError(`Call ${d.call} is not on offer`);
+      if (typeof d.power !== 'boolean') throw new GameError('power must be a boolean');
+      if (typeof d.call !== 'string' || !p.options.includes(d.call)) throw new GameError(`Call ${String(d.call)} is not on offer`);
       if (d.power && !p.powerAvailable) throw new GameError('Coach power is not available');
       this.startDrive(p.offense, d.call, d.power);
       return;
     }
 
     if (d.kind !== 'clutch') throw new GameError('Expected a clutch decision');
-    if (!p.options.includes(d.option)) throw new GameError(`Option ${d.option} is not on offer`);
+    if (typeof d.option !== 'string' || !p.options.includes(d.option)) throw new GameError(`Option ${String(d.option)} is not on offer`);
     if ((d.meter === null) !== (d.tapMs === null)) throw new GameError('meter and tapMs must both be set or both be null');
-    if (d.meter !== null && (d.meter < 0 || d.meter > 1)) throw new GameError('meter must be between 0 and 1');
-    if (d.tapMs !== null && d.tapMs < MIN_TAP_MS) throw new GameError('Tap time is faster than a human can react');
+    if (d.meter !== null && !(typeof d.meter === 'number' && Number.isFinite(d.meter) && d.meter >= 0 && d.meter <= 1))
+      throw new GameError('meter must be a number between 0 and 1');
+    if (d.tapMs !== null && !(typeof d.tapMs === 'number' && Number.isFinite(d.tapMs) && d.tapMs >= MIN_TAP_MS))
+      throw new GameError('Tap time is missing or faster than a human can react');
     this.finishDrive({ option: d.option, grade: gradeMeter(p.zones[d.option], d.meter) });
   }
 
