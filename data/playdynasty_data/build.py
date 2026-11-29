@@ -15,7 +15,7 @@ from .units import coach_cards, dst_cards, ol_cards
 
 SLOT_ORDER = ["QB", "RB", "WR", "TE", "OL", "DST", "COACH"]
 DATA_DIR = Path(__file__).resolve().parents[1]
-ROSTER_VOLUME = {"QB": "attempts", "RB": "carries", "WR": "targets", "TE": "targets"}
+ROSTER_VOLUME = {"QB": "attempts", "RB": "carries", "WR": "receptions", "TE": "receptions"}
 OFFENSE_WEIGHTS = {"QB": 0.35, "OL": 0.2, "WR": 0.2, "RB": 0.15, "TE": 0.1}
 
 

@@ -37,8 +37,8 @@ PLAYERS = [
     player("LVWR", "Tim Brown", "WR", "LV", targets=140, receptions=76, receiving_yards=1128, receiving_tds=11, receiving_epa=30),
     player("BALTE", "Shannon Sharpe", "TE", "BAL", targets=40, receptions=30, receiving_yards=400, receiving_tds=3, receiving_epa=3),
     player("NYGTE", "Pete Mitchell", "TE", "NYG", targets=70, receptions=40, receiving_yards=300, receiving_tds=1, receiving_epa=0),
-    player("LATE", "Roland Williams", "TE", "LA", targets=65, receptions=30, receiving_yards=250, receiving_tds=2, receiving_epa=2),
-    player("LVTE", "Ricky Dudley", "TE", "LV", targets=80, receptions=29, receiving_yards=350, receiving_tds=4, receiving_epa=4),
+    player("LATE", "Roland Williams", "TE", "LA", targets=65, receptions=45, receiving_yards=250, receiving_tds=2, receiving_epa=2),
+    player("LVTE", "Ricky Dudley", "TE", "LV", targets=80, receptions=44, receiving_yards=350, receiving_tds=4, receiving_epa=4),
 ]
 
 # team: attempts, carries, sacks_suffered, rushing_yards, rushing_epa, def_interceptions, fumble_recovery_opp, def_sacks, special_teams_tds

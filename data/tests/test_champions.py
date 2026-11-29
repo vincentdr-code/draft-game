@@ -23,7 +23,7 @@ def test_champion_teams_normalize_codes(raw):
 
 def test_pick_player_takes_the_volume_leader_even_if_ineligible(raw):
     assert pick_player(rate_qbs(raw.player_stats), 2000, "BAL", "attempts") == "QB-2000-BALQB"
-    assert pick_player(rate_tes(raw.player_stats), 2000, "BAL", "targets") == "TE-2000-BALTE"
+    assert pick_player(rate_tes(raw.player_stats), 2000, "BAL", "receptions") == "TE-2000-BALTE"
 
 
 def test_pick_player_raises_when_missing(raw):

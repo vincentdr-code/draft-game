@@ -52,3 +52,12 @@ def test_fullback_counts_as_rb(raw):
 def test_dropbacks_include_sacks(raw):
     qbs = by_name(rate_qbs(raw.player_stats))
     assert qbs["Trent Dilfer"]["epa_per_dropback"] == pytest.approx(20 / (400 + 30))
+
+
+def test_receivers_are_rated_without_targets_or_receiving_epa(raw):
+    stats = raw.player_stats.with_columns(
+        pl.lit(0.0).alias("targets"), pl.lit(0.0).alias("receiving_epa")
+    )
+    wrs = rate_wrs(stats)
+    assert wrs["rating"].null_count() == 0
+    assert wrs.filter(pl.col("id") == "WR-2000-LAWR")["rating"][0] == rate_wrs(raw.player_stats).filter(pl.col("id") == "WR-2000-LAWR")["rating"][0]
