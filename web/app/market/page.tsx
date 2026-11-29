@@ -3,18 +3,13 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { fetchJson } from '@/lib/client/fetchJson';
-import type { Mover } from '@/lib/market/service';
+import { SLOTS } from '@/lib/engine/types';
+import { SLOT_LABEL } from '@/lib/draft/labels';
+import type { Mover, marketMovers } from '@/lib/market/service';
 import { ArcadeCard } from '../draft/ArcadeCard';
 import styles from '../draft/draft.module.css';
 
-const SLOTS = ['QB', 'RB', 'WR', 'TE', 'OL', 'DST', 'COACH'] as const;
-const SLOT_LABEL: Record<string, string> = { DST: 'D/ST' };
-
-interface Movers {
-  week: string;
-  risers: Mover[];
-  fallers: Mover[];
-}
+type Movers = Awaited<ReturnType<typeof marketMovers>>;
 
 export default function MarketPage() {
   const [slot, setSlot] = useState<(typeof SLOTS)[number]>('QB');
@@ -59,13 +54,12 @@ export default function MarketPage() {
   return (
     <main className={styles.screen}>
       <h1 className={styles.title}>MARKET{data ? ` - WEEK OF ${data.week}` : ''}</h1>
-      <div className={styles.slots} role="tablist" aria-label="Position">
+      <div className={styles.slots} role="group" aria-label="Position">
         {SLOTS.map((s) => (
           <button
             key={s}
             type="button"
-            role="tab"
-            aria-selected={s === slot}
+            aria-pressed={s === slot}
             className={`${styles.slot} ${s === slot ? styles.slotCurrent : ''}`}
             onClick={() => setSlot(s)}
           >

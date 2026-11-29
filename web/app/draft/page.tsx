@@ -3,11 +3,10 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { fetchJson } from '@/lib/client/fetchJson';
+import { SLOT_LABEL } from '@/lib/draft/labels';
 import type { DraftView } from '@/lib/draft/view';
 import { ArcadeCard } from './ArcadeCard';
 import styles from './draft.module.css';
-
-const SLOT_LABEL: Record<string, string> = { DST: 'D/ST' };
 
 function send(url: string, body?: unknown): Promise<DraftView> {
   return fetchJson<DraftView>(url, {

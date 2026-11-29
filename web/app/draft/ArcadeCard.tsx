@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
+import { SLOT_LABEL } from '@/lib/draft/labels';
 import type { CardFace } from '@/lib/draft/view';
 import styles from './draft.module.css';
 
-const SLOT_LABEL: Record<string, string> = { DST: 'D/ST', COACH: 'COACH' };
 const SCHEME_LABEL: Record<string, string> = {
   AIR_RAID: 'AIR RAID', GROUND_POUND: 'GROUND & POUND', BALANCED: 'BALANCED', DEFENSIVE: 'DEFENSIVE',
 };
