@@ -14,6 +14,16 @@ const defaultCall = (offense: string): Decision => ({
 });
 
 describe('Game', () => {
+  it('keeps its own copy of the teams', () => {
+    const { inputs, result } = autoPlay(human, opponent, 5);
+    const mutable = structuredClone(human);
+    const game = new Game({ human: mutable, opponent }, 5);
+    mutable.cards.QB.rating = 99;
+    let i = 0;
+    for (let p = game.pending(); p; p = game.pending()) game.apply(inputs[i++]);
+    expect(game.result()).toEqual(result);
+  });
+
   it('replays to the same result from the same seed and inputs', () => {
     const live = autoPlay(human, opponent, 123);
     expect(simulate(human, opponent, 123, live.inputs)).toEqual(live.result);

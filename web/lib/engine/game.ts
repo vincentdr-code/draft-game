@@ -74,12 +74,13 @@ export class Game {
   private otPossessions = 0;
   private tiebreakWinner: Side | null = null;
 
-  constructor(
-    private readonly teams: Record<Side, Team>,
-    seed: number,
-  ) {
+  private readonly teams: Record<Side, Team>;
+
+  constructor(teams: Record<Side, Team>, seed: number) {
     assertValidTeam(teams.human);
     assertValidTeam(teams.opponent);
+    // Own copy, so a caller editing a team mid-game cannot make live play differ from replay.
+    this.teams = structuredClone(teams);
     this.rng = createRng(seed);
     const firstReceiver: Side = this.rng.chance(0.5) ? 'human' : 'opponent';
     this.secondHalfReceiver = other(firstReceiver);
