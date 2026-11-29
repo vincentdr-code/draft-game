@@ -69,9 +69,17 @@ def build(raw: RawData) -> tuple[list[dict], list[dict]]:
         rows.extend(df.to_dicts())
     for df in units.values():
         rows.extend(df.to_dicts())
+    unit_slots = set(units)
+    unrated = sorted(r["id"] for r in rows if r["rating"] is None and r["slot"] in unit_slots)
+    if unrated:
+        raise ValueError(f"Unit cards with null ratings: {unrated}")
     rows = [r for r in rows if r["rating"] is not None]
 
     cards = assign_tiers_and_prices([_to_card(r) for r in rows])
+    ids = [c["id"] for c in cards]
+    if len(ids) != len(set(ids)):
+        dupes = sorted({i for i in ids if ids.count(i) > 1})
+        raise ValueError(f"Card ids are not unique: {dupes}")
     for c in cards:
         del c["z"]
     cards.sort(key=lambda c: (SLOT_ORDER.index(c["slot"]), c["season"], -c["rating"], c["id"]))
@@ -116,7 +124,7 @@ def make_fixture(cards: list[dict], champions: list[dict], seasons=(2000, 2007),
 
 def write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    path.write_text(json.dumps(data, indent=1, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
 
 
 def main(argv: list[str] | None = None) -> None:

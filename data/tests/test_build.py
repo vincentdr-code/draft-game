@@ -68,3 +68,33 @@ def test_write_json_round_trips(tmp_path, raw):
     path = tmp_path / "cards.json"
     write_json(path, cards)
     assert json.loads(path.read_text(encoding="utf-8")) == cards
+
+
+def test_dropped_unit_fails_loudly(raw):
+    import dataclasses
+
+    import polars as pl
+    import pytest
+
+    weekly = raw.team_weekly.filter(pl.col("opponent_team") != "LV")
+    with pytest.raises(ValueError, match="DST-2000-LV"):
+        build(dataclasses.replace(raw, team_weekly=weekly))
+
+
+def test_duplicate_card_ids_fail_loudly(raw):
+    import dataclasses
+
+    import polars as pl
+    import pytest
+
+    warner = raw.player_stats.filter(pl.col("player_display_name") == "Kurt Warner")
+    stats = pl.concat([raw.player_stats, warner])
+    with pytest.raises(ValueError, match="not unique"):
+        build(dataclasses.replace(raw, player_stats=stats))
+
+
+def test_write_json_rejects_nan(tmp_path):
+    import pytest
+
+    with pytest.raises(ValueError):
+        write_json(tmp_path / "x.json", [{"v": float("nan")}])
