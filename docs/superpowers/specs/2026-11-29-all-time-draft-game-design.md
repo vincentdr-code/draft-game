@@ -45,6 +45,8 @@ One Next.js app on Railway with one Postgres database.
 | Weekly market job | Railway cron service running a Node script | Reprices all cards every Monday |
 | Data build | Python script (`data/`), run offline | nflverse data to cards, ratings, tiers, prices, schemes, loaded into Postgres |
 
+Repository layout: `web/` holds the Next.js app (engine in `web/lib/engine`), `data/` holds the Python data build. Each is its own Railway service folder, as in the Beacon repo.
+
 Boundaries:
 
 - React and Phaser talk only through a small bridge: React passes `{ teamA, teamB, seed }` into the Phaser scene and receives `{ inputs, result }` back by event. Phaser never calls the server.
@@ -134,7 +136,9 @@ Each coach-season gets one scheme from the team's tendencies that season (pass r
 - Outcome odds come from offense strength against defense strength.
   - Offense strength: QB 35%, OL 20%, WR 20%, RB 15%, TE 10%, plus scheme bonus.
   - Defense strength: D/ST rating plus scheme bonus.
-- Overtime: each team gets one possession, then the next score wins. No ties.
+  - Coach rating adds (rating - 70) / 10 to both offense and defense strength, so a better coach-season is worth its price.
+- A possession cut short by the end of a half still counts its result; there is no separate "end of half" outcome. A half with under 30 seconds left ends without another possession.
+- Overtime: each team gets one possession, then the next score wins. If 12 overtime possessions pass with the score still level, a seeded coin flip decides the winner (the score stays level; recaps show it as won on a tiebreak).
 
 ### Player interaction
 
@@ -146,7 +150,11 @@ Each coach-season gets one scheme from the team's tendencies that season (pass r
    - Green zone width scales with the rating of the player involved (QB on throws, RB on runs, K is folded into D/ST for field goals).
    - Needle speed rises with pressure (time left, score).
    - Green is the best outcome, yellow is neutral, miss or no tap is the worst.
-4. Coach power: one button, usable once per game at any point it applies.
+   - In the engine, the "4th-and-short" and "goal-line stand" triggers are represented by a 12% "big moment" chance per possession from the 2nd quarter on, alongside the late-and-close trigger.
+   - Option outcomes: on offense, Aggressive is green TD / yellow punt / miss turnover, and Conservative is green FG / yellow FG / miss punt. On defense, Aggressive is the gamble (green takeaway, otherwise touchdown allowed), and Conservative is green stop / yellow FG allowed / miss touchdown allowed.
+4. Coach power: one button, usable once per game at the start of a possession on the side of the ball its scheme applies to. Only one power affects a given possession.
+   - Hail Mary (Air Raid) also raises touchdown odds for that possession, and its wider green zone applies only to the throw (Aggressive) option.
+   - Powers that change possession odds (Takeaway, Timeout) do not change a clutch moment's result; Lockdown still caps a clutch touchdown at a field goal.
 5. Speed controls: 1x, 2x, and skip-to-next-decision.
 
 ### Determinism and replay checking
@@ -229,6 +237,8 @@ Run once at launch and once a year after each season. nflverse and FTN data are 
 
 ## 14. Open items to settle during planning
 
+- Anti-cheat protocol, before the game-screen and server plan. The Plan 1 engine review found two gaps that replay checking cannot catch: a client that knows the seed can try every call offline and pick the best one, and the meter value is reported by the client rather than derived from the tap time. Options: the server resolves each possession and reveals results as the game is played (client never holds the seed), per-possession seeds derived from a server secret and revealed after each decision, or accept a casual leaderboard.
+- Whether schemes should feel more distinct: in balance runs every scheme wins 50–51% against Balanced at equal ratings.
 - Final game name.
 - Exact rating weights per position, tuned during the data build.
 - Market constant `k`, tuned during balance testing.
