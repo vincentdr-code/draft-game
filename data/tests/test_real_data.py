@@ -46,3 +46,11 @@ def test_every_season_has_one_unit_card_per_team(built):
             teams = [c["team"] for c in cards if c["slot"] == slot and c["season"] == season]
             assert len(teams) == expected, (slot, season, len(teams))
             assert len(set(teams)) == expected, (slot, season)
+
+
+def test_tier_shares_per_slot(built):
+    cards, _ = built
+    for slot in ("QB", "RB", "WR", "TE", "OL", "DST", "COACH"):
+        pool = [c for c in cards if c["slot"] == slot and c["draftable"]]
+        s_share = sum(c["tier"] == "S" for c in pool) / len(pool)
+        assert 0.02 <= s_share <= 0.04, (slot, s_share)

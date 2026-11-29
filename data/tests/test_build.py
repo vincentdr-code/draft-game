@@ -112,3 +112,18 @@ def test_champion_qb_is_the_starter_not_the_attempts_leader(raw):
     )
     _, champions = build(dataclasses.replace(raw, schedules=sched))
     assert champions[0]["cards"]["QB"] == "QB-2000-BALQB2"
+
+
+def test_unknown_starting_qb_fails_loudly(raw):
+    import dataclasses
+
+    import polars as pl
+    import pytest
+
+    sched = raw.schedules.with_columns(
+        pl.when(pl.col("home_team") == "BAL").then(pl.lit("NOPE")).otherwise(pl.col("home_qb_id")).alias("home_qb_id")
+    ).with_columns(
+        pl.when(pl.col("away_team") == "BAL").then(pl.lit("NOPE")).otherwise(pl.col("away_qb_id")).alias("away_qb_id")
+    )
+    with pytest.raises(ValueError, match="NOPE of BAL 2000"):
+        build(dataclasses.replace(raw, schedules=sched))

@@ -61,7 +61,9 @@ def build(raw: RawData) -> tuple[list[dict], list[dict]]:
     for season, team in champion_teams(raw.schedules):
         cards = {slot: pick_player(players[slot], season, team, ROSTER_VOLUME[slot]) for slot in ROSTER_VOLUME}
         starter = starting_qb(raw.schedules, season, team)
-        if starter is not None and f"QB-{season}-{starter}" in qb_ids:
+        if starter is not None:
+            if f"QB-{season}-{starter}" not in qb_ids:
+                raise ValueError(f"Starting QB {starter} of {team} {season} has no rated QB card")
             cards["QB"] = f"QB-{season}-{starter}"
         cards.update({slot: f"{slot}-{season}-{team}" for slot in ("OL", "DST", "COACH")})
         rosters.append((season, team, cards))
