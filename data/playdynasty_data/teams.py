@@ -23,7 +23,7 @@ _COLORS = {
     "CIN": ("#ff8a2e", "#c9d6e3", "#ffd8b8"), "CLE": ("#ff7a2e", "#c98a4a", "#ffe0c8"),
     "DAL": ("#3a7bff", "#c9d6e3", "#d8e2ff"), "DEN": ("#ff7a2e", "#3a5bff", "#ffe0c8"),
     "DET": ("#1fb6ff", "#c9d6e3", "#9fe7ff"), "GB": ("#2ee07a", "#ffd23a", "#c8ffd8"),
-    "HOU": ("#3a5bff", "#ff3b4e", "#d0d8ff"), "IND": ("#3a7bff", "#e8f7ff", "#cfe0ff"),
+    "HOU": ("#4a3bff", "#ff5a4e", "#c8c0ff"), "IND": ("#3a7bff", "#e8f7ff", "#cfe0ff"),
     "JAX": ("#1fd6d6", "#ffd23a", "#c8fff8"), "KC": ("#ff3030", "#ffcc2e", "#fff3b0"),
     "LA": ("#2e6bff", "#ffd23a", "#cfe0ff"), "LAC": ("#2ec4ff", "#ffd23a", "#c8f0ff"),
     "LV": ("#c9d6e3", "#7d7d9a", "#ffffff"), "MIA": ("#1fd6c4", "#ff8a2e", "#c8fff4"),
