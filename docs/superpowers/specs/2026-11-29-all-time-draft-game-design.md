@@ -117,13 +117,21 @@ Each coach-season gets one scheme from the team's tendencies that season. Within
 - Unspent cap is lost.
 - Drafts are server-side state, so a refresh or dropped connection resumes the draft where it was.
 - Prices used are the market prices at draft start, locked for the whole draft.
+- How it is implemented:
+  - Each draft stores a random seed. The slot order and every deal come from it, so a draft can be reproduced.
+  - Each dealt option's price is stored with the draft when it is dealt.
+  - The cheapest draftable price of every slot is captured when the draft starts. Each round's budget (the most the pick may cost) is the cap left minus those cheapest prices for the remaining slots, so a draft can always be finished even if the market moves mid-draft.
+  - The C-tier option is drawn from C cards within the budget. If none qualifies (only possible after a mid-draft price rise), the cheapest C card is offered at the budget.
+  - A tier with no draftable cards for the slot is skipped.
+  - A player has at most one active draft (enforced by the database). Starting a draft resumes it.
 
 ## 6. The salary market
 
-- Runs every Monday at 06:00 US Eastern.
-- For each card: offers and picks over the past week. Expected pick rate is 25% (one of 4 options).
-- New price moves toward `base * (1 + k * (pickRate - 0.25))`, with k tuned in testing.
-- Limits: at most $3 change per week, and never more than 20% away from base price. Cards with fewer than 20 offers in the week do not move.
+- A market week starts Monday 06:00 America/New_York and is keyed by that Monday's date. The job (`npm run market:update`) runs each Monday after 06:00.
+- For each card: offers and picks over the past week. An offer counts only when the player could afford the card. Expected pick rate is 25% (one of 4 options).
+- New price moves toward `base × (1 + 2 × (pickRate − 0.25))`.
+- Limits: at most $3 change per week, never outside `[ceil(0.8 × base), floor(1.2 × base)]`, never below $1. Cards with fewer than 20 offers in the week do not move.
+- The job writes a price row only when a price changes. A card's current price is its latest row at or before the week, otherwise its base price. Rerunning the job in the same week gives the same result. If a week is skipped, prices carry forward.
 - Tiers never change; only prices move.
 - The market page shows the week's 10 biggest risers and fallers per slot.
 
@@ -221,9 +229,9 @@ Run once at launch and once a year after each season. nflverse data is credited 
 | `cards` | id, slot, name, full name, season, team code (internal key only, never displayed: it is today's franchise code even for old seasons), city label, rating, tier, base price, colors, stat line, draftable (false for champion-roster cards below the eligibility minimums), scheme (coach only). Display names can repeat, so always key on id and show the city label |
 | `market_prices` | card id, week, price |
 | `card_stats` | card id, week, offers, picks |
-| `drafts` | id, player, slot order, current round, options dealt, reroll used, status |
+| `drafts` | id, player, market week, seed, slot order, round, cap left, budget, cheapest price per slot at start, reroll used, dealt options with locked prices, picks, status (one active per player) |
 | `champions` | id, season, team code, city label, name, title label, 7 card ids, team rating (the average of offense and defense strength computed exactly as the engine does, including scheme bonuses and the coach adjustment) |
-| `teams` | id, player (or bot), 7 card ids, prices paid, team rating |
+| `teams` | id, player (or bot), draft, 7 card ids, prices paid, team rating (engine strength, same scale as champions) |
 | `runs` | id, team, mode (champions or shuffle), opponent list, wins, status, started at, ended at |
 | `games` | id, run, opponent (champion or team), seed (server only), decisions, result, status |
 | `recaps` | id, run, headline, payload for the page and image |
