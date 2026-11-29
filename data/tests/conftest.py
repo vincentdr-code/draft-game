@@ -75,9 +75,11 @@ def _schedules():
                      "home_team": SCHEDULE_CODE[home], "away_team": SCHEDULE_CODE[away],
                      "home_score": OFFENSE_POINTS[home] + DEFENSE_ADJ[away],
                      "away_score": OFFENSE_POINTS[away] + DEFENSE_ADJ[home],
-                     "home_coach": COACH[home], "away_coach": COACH[away]})
+                     "home_coach": COACH[home], "away_coach": COACH[away],
+                     "home_qb_id": f"{home}QB", "away_qb_id": f"{away}QB"})
     rows.append({"season": SEASON, "game_type": "SB", "home_team": "NYG", "away_team": "BAL", "home_score": 7,
-                 "away_score": 34, "home_coach": "Jim Fassel", "away_coach": "Brian Billick"})
+                 "away_score": 34, "home_coach": "Jim Fassel", "away_coach": "Brian Billick",
+                 "home_qb_id": "NYGQB", "away_qb_id": "BALQB"})
     return pl.DataFrame(rows)
 
 

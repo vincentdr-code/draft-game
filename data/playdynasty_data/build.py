@@ -4,7 +4,7 @@ from pathlib import Path
 
 import polars as pl
 
-from .champions import champion_teams, pick_player, title_label
+from .champions import champion_teams, pick_player, starting_qb, title_label
 from .fetch import RawData
 from .players import rate_qbs, rate_rbs, rate_tes, rate_wrs
 from .statline import stat_line
@@ -56,9 +56,13 @@ def build(raw: RawData) -> tuple[list[dict], list[dict]]:
     ts = team_seasons(raw.team_stats, raw.team_weekly, raw.schedules)
     units = {"OL": ol_cards(ts), "DST": dst_cards(ts), "COACH": coach_cards(ts)}
 
+    qb_ids = set(players["QB"]["id"].to_list())
     rosters = []
     for season, team in champion_teams(raw.schedules):
         cards = {slot: pick_player(players[slot], season, team, ROSTER_VOLUME[slot]) for slot in ROSTER_VOLUME}
+        starter = starting_qb(raw.schedules, season, team)
+        if starter is not None and f"QB-{season}-{starter}" in qb_ids:
+            cards["QB"] = f"QB-{season}-{starter}"
         cards.update({slot: f"{slot}-{season}-{team}" for slot in ("OL", "DST", "COACH")})
         rosters.append((season, team, cards))
     picked = {cid for _, _, cards in rosters for cid in cards.values()}

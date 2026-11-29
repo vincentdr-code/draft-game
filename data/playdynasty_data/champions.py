@@ -40,3 +40,18 @@ def pick_player(rated: pl.DataFrame, season: int, team: str, volume_col: str) ->
     if rows.height == 0:
         raise ValueError(f"No player for {team} {season} by {volume_col}")
     return rows["id"][0]
+
+
+def starting_qb(schedules: pl.DataFrame, season: int, team: str) -> str | None:
+    """The gsis id of the QB with the most starts for the team in a season (regular season and playoffs)."""
+    if not {"home_qb_id", "away_qb_id"} <= set(schedules.columns):
+        return None
+    starts: dict[str, int] = {}
+    for g in schedules.filter(pl.col("season") == season).to_dicts():
+        for side in ("home", "away"):
+            qb = g[f"{side}_qb_id"]
+            if qb is not None and normalize_team(g[f"{side}_team"]) == team:
+                starts[qb] = starts.get(qb, 0) + 1
+    if not starts:
+        return None
+    return sorted(starts, key=lambda qb: (-starts[qb], qb))[0]

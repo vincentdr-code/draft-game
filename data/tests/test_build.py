@@ -98,3 +98,17 @@ def test_write_json_rejects_nan(tmp_path):
 
     with pytest.raises(ValueError):
         write_json(tmp_path / "x.json", [{"v": float("nan")}])
+
+
+def test_champion_qb_is_the_starter_not_the_attempts_leader(raw):
+    import dataclasses
+
+    import polars as pl
+
+    sched = raw.schedules.with_columns(
+        pl.when(pl.col("home_team") == "BAL").then(pl.lit("BALQB2")).otherwise(pl.col("home_qb_id")).alias("home_qb_id")
+    ).with_columns(
+        pl.when(pl.col("away_team") == "BAL").then(pl.lit("BALQB2")).otherwise(pl.col("away_qb_id")).alias("away_qb_id")
+    )
+    _, champions = build(dataclasses.replace(raw, schedules=sched))
+    assert champions[0]["cards"]["QB"] == "QB-2000-BALQB2"
