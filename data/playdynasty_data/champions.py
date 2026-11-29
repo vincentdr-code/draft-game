@@ -45,7 +45,7 @@ def pick_player(rated: pl.DataFrame, season: int, team: str, volume_col: str) ->
 def starting_qb(schedules: pl.DataFrame, season: int, team: str) -> str | None:
     """The gsis id of the QB with the most starts for the team in a season (regular season and playoffs)."""
     if not {"home_qb_id", "away_qb_id"} <= set(schedules.columns):
-        return None
+        raise ValueError("schedules frame lacks home_qb_id/away_qb_id columns")
     starts: dict[str, int] = {}
     for g in schedules.filter(pl.col("season") == season).to_dicts():
         for side in ("home", "away"):

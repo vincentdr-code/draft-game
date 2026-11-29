@@ -51,7 +51,8 @@ def test_starting_qb_ties_break_by_id_and_handles_missing():
     games = _games([("REG", "BAL", "CLE", "B", "x"), ("REG", "CLE", "BAL", "x", "A")])
     assert starting_qb(games, 2000, "BAL") == "A"
     assert starting_qb(games, 2000, "ZZZ") is None
-    assert starting_qb(games.drop("home_qb_id", "away_qb_id"), 2000, "BAL") is None
+    with pytest.raises(ValueError, match="home_qb_id"):
+        starting_qb(games.drop("home_qb_id", "away_qb_id"), 2000, "BAL")
 
 
 def test_starting_qb_normalizes_historical_codes():
