@@ -10,6 +10,19 @@ export const randomPolicy: Policy = (p, driver) =>
     ? { kind: 'call', call: driver.pick(p.options), power: p.powerAvailable && driver.chance(0.3) }
     : { kind: 'clutch', option: driver.pick(p.options), meter: driver.next(), tapMs: 300 };
 
+export const DEFAULT_TAP_ERROR = 0.2;
+export const TYPICAL_TAP_MS = 300;
+
+/** Random calls and clutch options; taps land within ±tapError of the zone center, like a decent human. */
+export function decentPolicy(tapError = DEFAULT_TAP_ERROR): Policy {
+  return (p, driver) => {
+    if (p.kind === 'call') return randomPolicy(p, driver);
+    const option = driver.pick(p.options);
+    const meter = Math.min(1, Math.max(0, p.zones[option].center + (driver.next() - 0.5) * 2 * tapError));
+    return { kind: 'clutch', option, meter, tapMs: TYPICAL_TAP_MS };
+  };
+}
+
 /** Plays a whole game for the human side with a policy. The policy's rng is separate from the game's. */
 export function autoPlay(
   human: Team,
