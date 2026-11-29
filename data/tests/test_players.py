@@ -1,3 +1,6 @@
+import polars as pl
+import pytest
+
 from playdynasty_data.players import rate_qbs, rate_rbs, rate_tes, rate_wrs
 
 
@@ -37,3 +40,15 @@ def test_rows_with_missing_team_or_position_are_dropped(raw):
     extra = raw.player_stats.head(1).with_columns(pl.lit(None, dtype=pl.String).alias("recent_team"), pl.lit("X1").alias("player_id"))
     qbs = rate_qbs(pl.concat([raw.player_stats, extra]))
     assert "QB-2000-X1" not in qbs["id"].to_list()
+
+
+def test_fullback_counts_as_rb(raw):
+    row = raw.player_stats.filter(pl.col("player_display_name") == "Jamal Lewis").with_columns(
+        position=pl.lit("FB"), player_id=pl.lit("BALFB"), player_display_name=pl.lit("Test Fullback"))
+    stats = pl.concat([raw.player_stats, row], how="diagonal_relaxed")
+    assert "RB-2000-BALFB" in rate_rbs(stats)["id"].to_list()
+
+
+def test_dropbacks_include_sacks(raw):
+    qbs = by_name(rate_qbs(raw.player_stats))
+    assert qbs["Trent Dilfer"]["epa_per_dropback"] == pytest.approx(20 / (400 + 30))
