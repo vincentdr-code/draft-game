@@ -3428,7 +3428,7 @@
   "season": 2000,
   "team": "BAL",
   "cityLabel": "Baltimore",
-  "rating": 82,
+  "rating": 83,
   "statLine": "12-4 | +168 PT DIFF",
   "colors": {
    "primary": "#a24bff",
@@ -3437,6 +3437,26 @@
   },
   "draftable": true,
   "scheme": "DEFENSIVE",
+  "tier": "A",
+  "basePrice": 16
+ },
+ {
+  "id": "COACH-2000-LV",
+  "slot": "COACH",
+  "name": "J. Gruden",
+  "fullName": "Jon Gruden",
+  "season": 2000,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 83,
+  "statLine": "12-4 | +180 PT DIFF",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
   "tier": "A",
   "basePrice": 16
  },
@@ -3461,24 +3481,24 @@
   "basePrice": 12
  },
  {
-  "id": "COACH-2000-MIA",
+  "id": "COACH-2000-PHI",
   "slot": "COACH",
-  "name": "D. Wannstedt",
-  "fullName": "Dave Wannstedt",
+  "name": "A. Reid",
+  "fullName": "Andy Reid",
   "season": 2000,
-  "team": "MIA",
-  "cityLabel": "Miami",
-  "rating": 78,
-  "statLine": "11-5 | +97 PT DIFF",
+  "team": "PHI",
+  "cityLabel": "Philadelphia",
+  "rating": 79,
+  "statLine": "11-5 | +106 PT DIFF",
   "colors": {
-   "primary": "#1fd6c4",
-   "secondary": "#ff8a2e",
-   "accent": "#c8fff4"
+   "primary": "#1fc4a0",
+   "secondary": "#c9d6e3",
+   "accent": "#c8fff0"
   },
   "draftable": true,
   "scheme": "DEFENSIVE",
   "tier": "B",
-  "basePrice": 11
+  "basePrice": 12
  },
  {
   "id": "COACH-2000-LA",
@@ -3541,26 +3561,6 @@
   "basePrice": 10
  },
  {
-  "id": "COACH-2000-NYJ",
-  "slot": "COACH",
-  "name": "A. Groh",
-  "fullName": "Al Groh",
-  "season": 2000,
-  "team": "NYJ",
-  "cityLabel": "New York (AFC)",
-  "rating": 72,
-  "statLine": "9-7 | +0 PT DIFF",
-  "colors": {
-   "primary": "#2ee07a",
-   "secondary": "#e8f7ff",
-   "accent": "#c8ffd8"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "B",
-  "basePrice": 10
- },
- {
   "id": "COACH-2000-WAS",
   "slot": "COACH",
   "name": "T. Robiskie",
@@ -3568,8 +3568,8 @@
   "season": 2000,
   "team": "WAS",
   "cityLabel": "Washington",
-  "rating": 70,
-  "statLine": "8-8 | +12 PT DIFF",
+  "rating": 72,
+  "statLine": "7-6 | +20 PT DIFF",
   "colors": {
    "primary": "#d6334f",
    "secondary": "#ffd23a",
@@ -3578,25 +3578,45 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "B",
-  "basePrice": 9
+  "basePrice": 10
  },
  {
-  "id": "COACH-2000-CAR",
+  "id": "COACH-2000-JAX",
   "slot": "COACH",
-  "name": "G. Seifert",
-  "fullName": "George Seifert",
+  "name": "T. Coughlin",
+  "fullName": "Tom Coughlin",
   "season": 2000,
-  "team": "CAR",
-  "cityLabel": "Carolina",
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 69,
+  "statLine": "7-9 | +40 PT DIFF",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "COACH-2000-DET",
+  "slot": "COACH",
+  "name": "G. Moeller",
+  "fullName": "Gary Moeller",
+  "season": 2000,
+  "team": "DET",
+  "cityLabel": "Detroit",
   "rating": 68,
-  "statLine": "7-9 | +0 PT DIFF",
+  "statLine": "4-5 | -9 PT DIFF",
   "colors": {
    "primary": "#1fb6ff",
    "secondary": "#c9d6e3",
-   "accent": "#bdf2ff"
+   "accent": "#9fe7ff"
   },
   "draftable": true,
-  "scheme": "AIR_RAID",
+  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 7
  },
@@ -3628,7 +3648,7 @@
   "season": 2000,
   "team": "NE",
   "cityLabel": "New England",
-  "rating": 63,
+  "rating": 62,
   "statLine": "5-11 | -62 PT DIFF",
   "colors": {
    "primary": "#3a7bff",
@@ -3641,6 +3661,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2000-CIN",
+  "slot": "COACH",
+  "name": "D. LeBeau",
+  "fullName": "Dick LeBeau",
+  "season": 2000,
+  "team": "CIN",
+  "cityLabel": "Cincinnati",
+  "rating": 60,
+  "statLine": "4-9 | -107 PT DIFF",
+  "colors": {
+   "primary": "#ff8a2e",
+   "secondary": "#c9d6e3",
+   "accent": "#ffd8b8"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2000-ATL",
   "slot": "COACH",
   "name": "D. Reeves",
@@ -3648,32 +3688,12 @@
   "season": 2000,
   "team": "ATL",
   "cityLabel": "Atlanta",
-  "rating": 58,
+  "rating": 57,
   "statLine": "4-12 | -161 PT DIFF",
   "colors": {
    "primary": "#ff2e4d",
    "secondary": "#c9d6e3",
    "accent": "#ffb3bf"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 5
- },
- {
-  "id": "COACH-2000-ARI",
-  "slot": "COACH",
-  "name": "V. Tobin",
-  "fullName": "Vince Tobin",
-  "season": 2000,
-  "team": "ARI",
-  "cityLabel": "Arizona",
-  "rating": 54,
-  "statLine": "3-13 | -233 PT DIFF",
-  "colors": {
-   "primary": "#ff2e4d",
-   "secondary": "#ffd23a",
-   "accent": "#ffe0e6"
   },
   "draftable": true,
   "scheme": "AIR_RAID",
@@ -3688,7 +3708,7 @@
   "season": 2000,
   "team": "LAC",
   "cityLabel": "San Diego",
-  "rating": 52,
+  "rating": 51,
   "statLine": "1-15 | -171 PT DIFF",
   "colors": {
    "primary": "#2ec4ff",
@@ -3708,7 +3728,7 @@
   "season": 2007,
   "team": "NE",
   "cityLabel": "New England",
-  "rating": 93,
+  "rating": 94,
   "statLine": "16-0 | +315 PT DIFF",
   "colors": {
    "primary": "#3a7bff",
@@ -3941,22 +3961,22 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2007-LV",
+  "id": "COACH-2007-NYJ",
   "slot": "COACH",
-  "name": "L. Kiffin",
-  "fullName": "Lane Kiffin",
+  "name": "E. Mangini",
+  "fullName": "Eric Mangini",
   "season": 2007,
-  "team": "LV",
-  "cityLabel": "Oakland",
+  "team": "NYJ",
+  "cityLabel": "New York (AFC)",
   "rating": 60,
-  "statLine": "4-12 | -115 PT DIFF",
+  "statLine": "4-12 | -87 PT DIFF",
   "colors": {
-   "primary": "#c9d6e3",
-   "secondary": "#7d7d9a",
-   "accent": "#ffffff"
+   "primary": "#2ee07a",
+   "secondary": "#e8f7ff",
+   "accent": "#c8ffd8"
   },
   "draftable": true,
-  "scheme": "GROUND_POUND",
+  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 6
  },
@@ -3968,8 +3988,8 @@
   "season": 2007,
   "team": "ATL",
   "cityLabel": "Atlanta",
-  "rating": 58,
-  "statLine": "4-12 | -155 PT DIFF",
+  "rating": 59,
+  "statLine": "3-9 | -101 PT DIFF",
   "colors": {
    "primary": "#ff2e4d",
    "secondary": "#c9d6e3",
@@ -3978,7 +3998,7 @@
   "draftable": true,
   "scheme": "AIR_RAID",
   "tier": "C",
-  "basePrice": 5
+  "basePrice": 6
  },
  {
   "id": "COACH-2007-MIA",

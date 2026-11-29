@@ -15,7 +15,7 @@
    "DST": "DST-1999-LA",
    "COACH": "COACH-1999-LA"
   },
-  "teamRating": 86.9
+  "teamRating": 88.9
  },
  {
   "id": "CHAMP-2000-BAL",
@@ -33,7 +33,7 @@
    "DST": "DST-2000-BAL",
    "COACH": "COACH-2000-BAL"
   },
-  "teamRating": 81.2
+  "teamRating": 83.8
  },
  {
   "id": "CHAMP-2001-NE",
@@ -51,7 +51,7 @@
    "DST": "DST-2001-NE",
    "COACH": "COACH-2001-NE"
   },
-  "teamRating": 74.7
+  "teamRating": 75.5
  },
  {
   "id": "CHAMP-2002-TB",
@@ -69,7 +69,7 @@
    "DST": "DST-2002-TB",
    "COACH": "COACH-2002-TB"
   },
-  "teamRating": 83.9
+  "teamRating": 86.4
  },
  {
   "id": "CHAMP-2003-NE",
@@ -87,7 +87,7 @@
    "DST": "DST-2003-NE",
    "COACH": "COACH-2003-NE"
   },
-  "teamRating": 79.1
+  "teamRating": 81.6
  },
  {
   "id": "CHAMP-2004-NE",
@@ -105,7 +105,7 @@
    "DST": "DST-2004-NE",
    "COACH": "COACH-2004-NE"
   },
-  "teamRating": 80.0
+  "teamRating": 80.9
  },
  {
   "id": "CHAMP-2005-PIT",
@@ -123,7 +123,7 @@
    "DST": "DST-2005-PIT",
    "COACH": "COACH-2005-PIT"
   },
-  "teamRating": 80.0
+  "teamRating": 80.7
  },
  {
   "id": "CHAMP-2006-IND",
@@ -141,7 +141,7 @@
    "DST": "DST-2006-IND",
    "COACH": "COACH-2006-IND"
   },
-  "teamRating": 72.2
+  "teamRating": 74.2
  },
  {
   "id": "CHAMP-2007-NYG",
@@ -159,7 +159,7 @@
    "DST": "DST-2007-NYG",
    "COACH": "COACH-2007-NYG"
   },
-  "teamRating": 71.8
+  "teamRating": 73.8
  },
  {
   "id": "CHAMP-2008-PIT",
@@ -177,7 +177,7 @@
    "DST": "DST-2008-PIT",
    "COACH": "COACH-2008-PIT"
   },
-  "teamRating": 77.1
+  "teamRating": 79.6
  },
  {
   "id": "CHAMP-2009-NO",
@@ -195,7 +195,7 @@
    "DST": "DST-2009-NO",
    "COACH": "COACH-2009-NO"
   },
-  "teamRating": 77.9
+  "teamRating": 79.9
  },
  {
   "id": "CHAMP-2010-GB",
@@ -213,7 +213,7 @@
    "DST": "DST-2010-GB",
    "COACH": "COACH-2010-GB"
   },
-  "teamRating": 80.7
+  "teamRating": 82.7
  },
  {
   "id": "CHAMP-2011-NYG",
@@ -231,7 +231,7 @@
    "DST": "DST-2011-NYG",
    "COACH": "COACH-2011-NYG"
   },
-  "teamRating": 70.2
+  "teamRating": 72.2
  },
  {
   "id": "CHAMP-2012-BAL",
@@ -249,7 +249,7 @@
    "DST": "DST-2012-BAL",
    "COACH": "COACH-2012-BAL"
   },
-  "teamRating": 73.3
+  "teamRating": 75.3
  },
  {
   "id": "CHAMP-2013-SEA",
@@ -267,7 +267,7 @@
    "DST": "DST-2013-SEA",
    "COACH": "COACH-2013-SEA"
   },
-  "teamRating": 84.6
+  "teamRating": 85.5
  },
  {
   "id": "CHAMP-2014-NE",
@@ -285,7 +285,7 @@
    "DST": "DST-2014-NE",
    "COACH": "COACH-2014-NE"
   },
-  "teamRating": 77.5
+  "teamRating": 79.5
  },
  {
   "id": "CHAMP-2015-DEN",
@@ -303,7 +303,7 @@
    "DST": "DST-2015-DEN",
    "COACH": "COACH-2015-DEN"
   },
-  "teamRating": 75.3
+  "teamRating": 77.8
  },
  {
   "id": "CHAMP-2016-NE",
@@ -321,7 +321,7 @@
    "DST": "DST-2016-NE",
    "COACH": "COACH-2016-NE"
   },
-  "teamRating": 83.0
+  "teamRating": 83.8
  },
  {
   "id": "CHAMP-2017-PHI",
@@ -339,7 +339,7 @@
    "DST": "DST-2017-PHI",
    "COACH": "COACH-2017-PHI"
   },
-  "teamRating": 81.7
+  "teamRating": 83.7
  },
  {
   "id": "CHAMP-2018-NE",
@@ -357,7 +357,7 @@
    "DST": "DST-2018-NE",
    "COACH": "COACH-2018-NE"
   },
-  "teamRating": 77.1
+  "teamRating": 79.1
  },
  {
   "id": "CHAMP-2019-KC",
@@ -375,7 +375,7 @@
    "DST": "DST-2019-KC",
    "COACH": "COACH-2019-KC"
   },
-  "teamRating": 77.5
+  "teamRating": 79.5
  },
  {
   "id": "CHAMP-2020-TB",
@@ -393,7 +393,7 @@
    "DST": "DST-2020-TB",
    "COACH": "COACH-2020-TB"
   },
-  "teamRating": 77.7
+  "teamRating": 79.1
  },
  {
   "id": "CHAMP-2021-LA",
@@ -411,7 +411,7 @@
    "DST": "DST-2021-LA",
    "COACH": "COACH-2021-LA"
   },
-  "teamRating": 77.2
+  "teamRating": 79.2
  },
  {
   "id": "CHAMP-2022-KC",
@@ -429,7 +429,7 @@
    "DST": "DST-2022-KC",
    "COACH": "COACH-2022-KC"
   },
-  "teamRating": 77.7
+  "teamRating": 79.1
  },
  {
   "id": "CHAMP-2023-KC",
@@ -447,7 +447,7 @@
    "DST": "DST-2023-KC",
    "COACH": "COACH-2023-KC"
   },
-  "teamRating": 76.9
+  "teamRating": 79.4
  },
  {
   "id": "CHAMP-2024-PHI",
@@ -465,7 +465,7 @@
    "DST": "DST-2024-PHI",
    "COACH": "COACH-2024-PHI"
   },
-  "teamRating": 81.0
+  "teamRating": 81.9
  },
  {
   "id": "CHAMP-2025-SEA",
@@ -483,6 +483,6 @@
    "DST": "DST-2025-SEA",
    "COACH": "COACH-2025-SEA"
   },
-  "teamRating": 82.2
+  "teamRating": 83.1
  }
 ]

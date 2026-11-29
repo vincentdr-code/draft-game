@@ -105622,7 +105622,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-1999-BUF",
@@ -106162,7 +106162,7 @@
   "draftable": true,
   "scheme": "AIR_RAID",
   "tier": "C",
-  "basePrice": 4
+  "basePrice": 5
  },
  {
   "id": "COACH-2000-TEN",
@@ -106185,6 +106185,26 @@
   "basePrice": 17
  },
  {
+  "id": "COACH-2000-BAL",
+  "slot": "COACH",
+  "name": "B. Billick",
+  "fullName": "Brian Billick",
+  "season": 2000,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 83,
+  "statLine": "12-4 | +168 PT DIFF",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "scheme": "DEFENSIVE",
+  "tier": "A",
+  "basePrice": 16
+ },
+ {
   "id": "COACH-2000-LV",
   "slot": "COACH",
   "name": "J. Gruden",
@@ -106201,26 +106221,6 @@
   },
   "draftable": true,
   "scheme": "GROUND_POUND",
-  "tier": "A",
-  "basePrice": 16
- },
- {
-  "id": "COACH-2000-BAL",
-  "slot": "COACH",
-  "name": "B. Billick",
-  "fullName": "Brian Billick",
-  "season": 2000,
-  "team": "BAL",
-  "cityLabel": "Baltimore",
-  "rating": 82,
-  "statLine": "12-4 | +168 PT DIFF",
-  "colors": {
-   "primary": "#a24bff",
-   "secondary": "#ffcf3a",
-   "accent": "#e3c8ff"
-  },
-  "draftable": true,
-  "scheme": "DEFENSIVE",
   "tier": "A",
   "basePrice": 16
  },
@@ -106265,6 +106265,26 @@
   "basePrice": 12
  },
  {
+  "id": "COACH-2000-MIA",
+  "slot": "COACH",
+  "name": "D. Wannstedt",
+  "fullName": "Dave Wannstedt",
+  "season": 2000,
+  "team": "MIA",
+  "cityLabel": "Miami",
+  "rating": 79,
+  "statLine": "11-5 | +97 PT DIFF",
+  "colors": {
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
+  },
+  "draftable": true,
+  "scheme": "DEFENSIVE",
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
   "id": "COACH-2000-PHI",
   "slot": "COACH",
   "name": "A. Reid",
@@ -106283,26 +106303,6 @@
   "scheme": "DEFENSIVE",
   "tier": "B",
   "basePrice": 12
- },
- {
-  "id": "COACH-2000-MIA",
-  "slot": "COACH",
-  "name": "D. Wannstedt",
-  "fullName": "Dave Wannstedt",
-  "season": 2000,
-  "team": "MIA",
-  "cityLabel": "Miami",
-  "rating": 78,
-  "statLine": "11-5 | +97 PT DIFF",
-  "colors": {
-   "primary": "#1fd6c4",
-   "secondary": "#ff8a2e",
-   "accent": "#c8fff4"
-  },
-  "draftable": true,
-  "scheme": "DEFENSIVE",
-  "tier": "B",
-  "basePrice": 11
  },
  {
   "id": "COACH-2000-IND",
@@ -106445,26 +106445,6 @@
   "basePrice": 10
  },
  {
-  "id": "COACH-2000-DET",
-  "slot": "COACH",
-  "name": "G. Moeller",
-  "fullName": "Gary Moeller",
-  "season": 2000,
-  "team": "DET",
-  "cityLabel": "Detroit",
-  "rating": 72,
-  "statLine": "9-7 | +0 PT DIFF",
-  "colors": {
-   "primary": "#1fb6ff",
-   "secondary": "#c9d6e3",
-   "accent": "#9fe7ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "B",
-  "basePrice": 10
- },
- {
   "id": "COACH-2000-NYJ",
   "slot": "COACH",
   "name": "A. Groh",
@@ -106485,26 +106465,6 @@
   "basePrice": 10
  },
  {
-  "id": "COACH-2000-JAX",
-  "slot": "COACH",
-  "name": "T. Coughlin",
-  "fullName": "Tom Coughlin",
-  "season": 2000,
-  "team": "JAX",
-  "cityLabel": "Jacksonville",
-  "rating": 70,
-  "statLine": "7-9 | +40 PT DIFF",
-  "colors": {
-   "primary": "#1fd6d6",
-   "secondary": "#ffd23a",
-   "accent": "#c8fff8"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 7
- },
- {
   "id": "COACH-2000-WAS",
   "slot": "COACH",
   "name": "T. Robiskie",
@@ -106512,8 +106472,8 @@
   "season": 2000,
   "team": "WAS",
   "cityLabel": "Washington",
-  "rating": 70,
-  "statLine": "8-8 | +12 PT DIFF",
+  "rating": 72,
+  "statLine": "7-6 | +20 PT DIFF",
   "colors": {
    "primary": "#d6334f",
    "secondary": "#ffd23a",
@@ -106522,7 +106482,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "B",
-  "basePrice": 9
+  "basePrice": 10
  },
  {
   "id": "COACH-2000-BUF",
@@ -106538,6 +106498,26 @@
    "primary": "#2e6bff",
    "secondary": "#ff3b4e",
    "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "COACH-2000-JAX",
+  "slot": "COACH",
+  "name": "T. Coughlin",
+  "fullName": "Tom Coughlin",
+  "season": 2000,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 69,
+  "statLine": "7-9 | +40 PT DIFF",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -106561,6 +106541,26 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "COACH-2000-DET",
+  "slot": "COACH",
+  "name": "G. Moeller",
+  "fullName": "Gary Moeller",
+  "season": 2000,
+  "team": "DET",
+  "cityLabel": "Detroit",
+  "rating": 68,
+  "statLine": "4-5 | -9 PT DIFF",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#9fe7ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 7
  },
@@ -106612,7 +106612,7 @@
   "season": 2000,
   "team": "SEA",
   "cityLabel": "Seattle",
-  "rating": 64,
+  "rating": 63,
   "statLine": "6-10 | -85 PT DIFF",
   "colors": {
    "primary": "#2e8bff",
@@ -106632,7 +106632,7 @@
   "season": 2000,
   "team": "DAL",
   "cityLabel": "Dallas",
-  "rating": 63,
+  "rating": 62,
   "statLine": "5-11 | -67 PT DIFF",
   "colors": {
    "primary": "#3a7bff",
@@ -106652,7 +106652,7 @@
   "season": 2000,
   "team": "NE",
   "cityLabel": "New England",
-  "rating": 63,
+  "rating": 62,
   "statLine": "5-11 | -62 PT DIFF",
   "colors": {
    "primary": "#3a7bff",
@@ -106685,26 +106685,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2000-ATL",
-  "slot": "COACH",
-  "name": "D. Reeves",
-  "fullName": "Dan Reeves",
-  "season": 2000,
-  "team": "ATL",
-  "cityLabel": "Atlanta",
-  "rating": 58,
-  "statLine": "4-12 | -161 PT DIFF",
-  "colors": {
-   "primary": "#ff2e4d",
-   "secondary": "#c9d6e3",
-   "accent": "#ffb3bf"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 5
- },
- {
   "id": "COACH-2000-CIN",
   "slot": "COACH",
   "name": "D. LeBeau",
@@ -106712,8 +106692,8 @@
   "season": 2000,
   "team": "CIN",
   "cityLabel": "Cincinnati",
-  "rating": 57,
-  "statLine": "4-12 | -174 PT DIFF",
+  "rating": 60,
+  "statLine": "4-9 | -107 PT DIFF",
   "colors": {
    "primary": "#ff8a2e",
    "secondary": "#c9d6e3",
@@ -106722,7 +106702,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "C",
-  "basePrice": 5
+  "basePrice": 6
  },
  {
   "id": "COACH-2000-ARI",
@@ -106732,12 +106712,32 @@
   "season": 2000,
   "team": "ARI",
   "cityLabel": "Arizona",
-  "rating": 54,
-  "statLine": "3-13 | -233 PT DIFF",
+  "rating": 59,
+  "statLine": "3-6 | -99 PT DIFF",
   "colors": {
    "primary": "#ff2e4d",
    "secondary": "#ffd23a",
    "accent": "#ffe0e6"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2000-ATL",
+  "slot": "COACH",
+  "name": "D. Reeves",
+  "fullName": "Dan Reeves",
+  "season": 2000,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 57,
+  "statLine": "4-12 | -161 PT DIFF",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
   },
   "draftable": true,
   "scheme": "AIR_RAID",
@@ -106752,7 +106752,7 @@
   "season": 2000,
   "team": "CLE",
   "cityLabel": "Cleveland",
-  "rating": 53,
+  "rating": 52,
   "statLine": "3-13 | -258 PT DIFF",
   "colors": {
    "primary": "#ff7a2e",
@@ -106772,7 +106772,7 @@
   "season": 2000,
   "team": "LAC",
   "cityLabel": "San Diego",
-  "rating": 52,
+  "rating": 51,
   "statLine": "1-15 | -171 PT DIFF",
   "colors": {
    "primary": "#2ec4ff",
@@ -106862,7 +106862,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2001-SF",
@@ -106882,7 +106882,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2001-PHI",
@@ -107305,6 +107305,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2001-MIN",
+  "slot": "COACH",
+  "name": "D. Green",
+  "fullName": "Dennis Green",
+  "season": 2001,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 62,
+  "statLine": "5-10 | -84 PT DIFF",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2001-DAL",
   "slot": "COACH",
   "name": "D. Campo",
@@ -107325,26 +107345,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2001-MIN",
-  "slot": "COACH",
-  "name": "D. Green",
-  "fullName": "Dennis Green",
-  "season": 2001,
-  "team": "MIN",
-  "cityLabel": "Minnesota",
-  "rating": 61,
-  "statLine": "5-11 | -100 PT DIFF",
-  "colors": {
-   "primary": "#a24bff",
-   "secondary": "#ffd23a",
-   "accent": "#e3c8ff"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 6
- },
- {
   "id": "COACH-2001-BUF",
   "slot": "COACH",
   "name": "G. Williams",
@@ -107352,7 +107352,7 @@
   "season": 2001,
   "team": "BUF",
   "cityLabel": "Buffalo",
-  "rating": 56,
+  "rating": 55,
   "statLine": "3-13 | -155 PT DIFF",
   "colors": {
    "primary": "#2e6bff",
@@ -107442,7 +107442,7 @@
   "draftable": true,
   "scheme": "DEFENSIVE",
   "tier": "A",
-  "basePrice": 18
+  "basePrice": 17
  },
  {
   "id": "COACH-2002-LV",
@@ -108062,7 +108062,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 18
+  "basePrice": 17
  },
  {
   "id": "COACH-2003-NE",
@@ -108082,27 +108082,7 @@
   "draftable": true,
   "scheme": "DEFENSIVE",
   "tier": "A",
-  "basePrice": 18
- },
- {
-  "id": "COACH-2003-IND",
-  "slot": "COACH",
-  "name": "T. Dungy",
-  "fullName": "Tony Dungy",
-  "season": 2003,
-  "team": "IND",
-  "cityLabel": "Indianapolis",
-  "rating": 82,
-  "statLine": "12-4 | +111 PT DIFF",
-  "colors": {
-   "primary": "#3a7bff",
-   "secondary": "#e8f7ff",
-   "accent": "#cfe0ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "A",
-  "basePrice": 16
+  "basePrice": 17
  },
  {
   "id": "COACH-2003-LA",
@@ -108122,27 +108102,27 @@
   "draftable": true,
   "scheme": "AIR_RAID",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
-  "id": "COACH-2003-TEN",
+  "id": "COACH-2003-IND",
   "slot": "COACH",
-  "name": "J. Fisher",
-  "fullName": "Jeff Fisher",
+  "name": "T. Dungy",
+  "fullName": "Tony Dungy",
   "season": 2003,
-  "team": "TEN",
-  "cityLabel": "Tennessee",
-  "rating": 82,
+  "team": "IND",
+  "cityLabel": "Indianapolis",
+  "rating": 81,
   "statLine": "12-4 | +111 PT DIFF",
   "colors": {
-   "primary": "#4ab8ff",
-   "secondary": "#ff3b4e",
-   "accent": "#d0eeff"
+   "primary": "#3a7bff",
+   "secondary": "#e8f7ff",
+   "accent": "#cfe0ff"
   },
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2003-PHI",
@@ -108158,6 +108138,26 @@
    "primary": "#1fc4a0",
    "secondary": "#c9d6e3",
    "accent": "#c8fff0"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "A",
+  "basePrice": 15
+ },
+ {
+  "id": "COACH-2003-TEN",
+  "slot": "COACH",
+  "name": "J. Fisher",
+  "fullName": "Jeff Fisher",
+  "season": 2003,
+  "team": "TEN",
+  "cityLabel": "Tennessee",
+  "rating": 81,
+  "statLine": "12-4 | +111 PT DIFF",
+  "colors": {
+   "primary": "#4ab8ff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0eeff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -108485,6 +108485,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2003-JAX",
+  "slot": "COACH",
+  "name": "J. Del Rio",
+  "fullName": "Jack Del Rio",
+  "season": 2003,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 63,
+  "statLine": "5-11 | -55 PT DIFF",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2003-CLE",
   "slot": "COACH",
   "name": "B. Davis",
@@ -108505,22 +108525,22 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2003-JAX",
+  "id": "COACH-2003-DET",
   "slot": "COACH",
-  "name": "J. Del Rio",
-  "fullName": "Jack Del Rio",
+  "name": "S. Mariucci",
+  "fullName": "Steve Mariucci",
   "season": 2003,
-  "team": "JAX",
-  "cityLabel": "Jacksonville",
-  "rating": 62,
-  "statLine": "5-11 | -55 PT DIFF",
+  "team": "DET",
+  "cityLabel": "Detroit",
+  "rating": 61,
+  "statLine": "5-11 | -109 PT DIFF",
   "colors": {
-   "primary": "#1fd6d6",
-   "secondary": "#ffd23a",
-   "accent": "#c8fff8"
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#9fe7ff"
   },
   "draftable": true,
-  "scheme": "BALANCED",
+  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 6
  },
@@ -108541,46 +108561,6 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2003-ATL",
-  "slot": "COACH",
-  "name": "D. Reeves",
-  "fullName": "Dan Reeves",
-  "season": 2003,
-  "team": "ATL",
-  "cityLabel": "Atlanta",
-  "rating": 60,
-  "statLine": "5-11 | -123 PT DIFF",
-  "colors": {
-   "primary": "#ff2e4d",
-   "secondary": "#c9d6e3",
-   "accent": "#ffb3bf"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2003-DET",
-  "slot": "COACH",
-  "name": "S. Mariucci",
-  "fullName": "Steve Mariucci",
-  "season": 2003,
-  "team": "DET",
-  "cityLabel": "Detroit",
-  "rating": 60,
-  "statLine": "5-11 | -109 PT DIFF",
-  "colors": {
-   "primary": "#1fb6ff",
-   "secondary": "#c9d6e3",
-   "accent": "#9fe7ff"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 6
  },
@@ -108623,6 +108603,26 @@
   "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 6
+ },
+ {
+  "id": "COACH-2003-ATL",
+  "slot": "COACH",
+  "name": "D. Reeves",
+  "fullName": "Dan Reeves",
+  "season": 2003,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 58,
+  "statLine": "3-10 | -101 PT DIFF",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 5
  },
  {
   "id": "COACH-2003-LAC",
@@ -109125,6 +109125,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2004-TB",
+  "slot": "COACH",
+  "name": "J. Gruden",
+  "fullName": "Jon Gruden",
+  "season": 2004,
+  "team": "TB",
+  "cityLabel": "Tampa Bay",
+  "rating": 65,
+  "statLine": "5-11 | -3 PT DIFF",
+  "colors": {
+   "primary": "#ff3b4e",
+   "secondary": "#ff8a2e",
+   "accent": "#ffd8dc"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2004-WAS",
   "slot": "COACH",
   "name": "J. Gibbs",
@@ -109165,26 +109185,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2004-TB",
-  "slot": "COACH",
-  "name": "J. Gruden",
-  "fullName": "Jon Gruden",
-  "season": 2004,
-  "team": "TB",
-  "cityLabel": "Tampa Bay",
-  "rating": 64,
-  "statLine": "5-11 | -3 PT DIFF",
-  "colors": {
-   "primary": "#ff3b4e",
-   "secondary": "#ff8a2e",
-   "accent": "#ffd8dc"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
   "id": "COACH-2004-DAL",
   "slot": "COACH",
   "name": "B. Parcells",
@@ -109198,6 +109198,46 @@
    "primary": "#3a7bff",
    "secondary": "#c9d6e3",
    "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2004-CHI",
+  "slot": "COACH",
+  "name": "L. Smith",
+  "fullName": "Lovie Smith",
+  "season": 2004,
+  "team": "CHI",
+  "cityLabel": "Chicago",
+  "rating": 61,
+  "statLine": "5-11 | -100 PT DIFF",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff8a2e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2004-CLE",
+  "slot": "COACH",
+  "name": "B. Davis",
+  "fullName": "Butch Davis",
+  "season": 2004,
+  "team": "CLE",
+  "cityLabel": "Cleveland",
+  "rating": 61,
+  "statLine": "3-8 | -41 PT DIFF",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#c98a4a",
+   "accent": "#ffe0c8"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -109225,26 +109265,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2004-CHI",
-  "slot": "COACH",
-  "name": "L. Smith",
-  "fullName": "Lovie Smith",
-  "season": 2004,
-  "team": "CHI",
-  "cityLabel": "Chicago",
-  "rating": 60,
-  "statLine": "5-11 | -100 PT DIFF",
-  "colors": {
-   "primary": "#3a5bff",
-   "secondary": "#ff8a2e",
-   "accent": "#d0d8ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
   "id": "COACH-2004-LV",
   "slot": "COACH",
   "name": "N. Turner",
@@ -109252,7 +109272,7 @@
   "season": 2004,
   "team": "LV",
   "cityLabel": "Oakland",
-  "rating": 59,
+  "rating": 60,
   "statLine": "5-11 | -122 PT DIFF",
   "colors": {
    "primary": "#c9d6e3",
@@ -109272,8 +109292,8 @@
   "season": 2004,
   "team": "MIA",
   "cityLabel": "Miami",
-  "rating": 59,
-  "statLine": "4-12 | -79 PT DIFF",
+  "rating": 54,
+  "statLine": "1-8 | -63 PT DIFF",
   "colors": {
    "primary": "#1fd6c4",
    "secondary": "#ff8a2e",
@@ -109281,26 +109301,6 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2004-CLE",
-  "slot": "COACH",
-  "name": "B. Davis",
-  "fullName": "Butch Davis",
-  "season": 2004,
-  "team": "CLE",
-  "cityLabel": "Cleveland",
-  "rating": 58,
-  "statLine": "4-12 | -114 PT DIFF",
-  "colors": {
-   "primary": "#ff7a2e",
-   "secondary": "#c98a4a",
-   "accent": "#ffe0c8"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 5
  },
@@ -109322,7 +109322,7 @@
   "draftable": true,
   "scheme": "AIR_RAID",
   "tier": "C",
-  "basePrice": 4
+  "basePrice": 5
  },
  {
   "id": "COACH-2005-IND",
@@ -109362,7 +109362,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "A",
-  "basePrice": 18
+  "basePrice": 17
  },
  {
   "id": "COACH-2005-DEN",
@@ -109425,26 +109425,6 @@
   "basePrice": 12
  },
  {
-  "id": "COACH-2005-PIT",
-  "slot": "COACH",
-  "name": "B. Cowher",
-  "fullName": "Bill Cowher",
-  "season": 2005,
-  "team": "PIT",
-  "cityLabel": "Pittsburgh",
-  "rating": 80,
-  "statLine": "11-5 | +131 PT DIFF",
-  "colors": {
-   "primary": "#ffd23a",
-   "secondary": "#c9d6e3",
-   "accent": "#fff3b0"
-  },
-  "draftable": true,
-  "scheme": "GROUND_POUND",
-  "tier": "B",
-  "basePrice": 12
- },
- {
   "id": "COACH-2005-NYG",
   "slot": "COACH",
   "name": "T. Coughlin",
@@ -109461,6 +109441,26 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "COACH-2005-PIT",
+  "slot": "COACH",
+  "name": "B. Cowher",
+  "fullName": "Bill Cowher",
+  "season": 2005,
+  "team": "PIT",
+  "cityLabel": "Pittsburgh",
+  "rating": 79,
+  "statLine": "11-5 | +131 PT DIFF",
+  "colors": {
+   "primary": "#ffd23a",
+   "secondary": "#c9d6e3",
+   "accent": "#fff3b0"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
   "tier": "B",
   "basePrice": 12
  },
@@ -109692,7 +109692,7 @@
   "season": 2005,
   "team": "BAL",
   "cityLabel": "Baltimore",
-  "rating": 66,
+  "rating": 65,
   "statLine": "6-10 | -34 PT DIFF",
   "colors": {
    "primary": "#a24bff",
@@ -109725,6 +109725,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2005-DET",
+  "slot": "COACH",
+  "name": "S. Mariucci",
+  "fullName": "Steve Mariucci",
+  "season": 2005,
+  "team": "DET",
+  "cityLabel": "Detroit",
+  "rating": 64,
+  "statLine": "4-7 | -46 PT DIFF",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#9fe7ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2005-LA",
   "slot": "COACH",
   "name": "J. Vitt",
@@ -109733,7 +109753,7 @@
   "team": "LA",
   "cityLabel": "St. Louis",
   "rating": 64,
-  "statLine": "6-10 | -66 PT DIFF",
+  "statLine": "4-7 | -46 PT DIFF",
   "colors": {
    "primary": "#2e6bff",
    "secondary": "#ffd23a",
@@ -109798,26 +109818,6 @@
    "primary": "#2e6bff",
    "secondary": "#ff3b4e",
    "accent": "#cfe0ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2005-DET",
-  "slot": "COACH",
-  "name": "S. Mariucci",
-  "fullName": "Steve Mariucci",
-  "season": 2005,
-  "team": "DET",
-  "cityLabel": "Detroit",
-  "rating": 62,
-  "statLine": "5-11 | -91 PT DIFF",
-  "colors": {
-   "primary": "#1fb6ff",
-   "secondary": "#c9d6e3",
-   "accent": "#9fe7ff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -110612,7 +110612,7 @@
   "season": 2007,
   "team": "NE",
   "cityLabel": "New England",
-  "rating": 93,
+  "rating": 94,
   "statLine": "16-0 | +315 PT DIFF",
   "colors": {
    "primary": "#3a7bff",
@@ -110921,8 +110921,8 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
-  "tier": "B",
-  "basePrice": 9
+  "tier": "C",
+  "basePrice": 7
  },
  {
   "id": "COACH-2007-HOU",
@@ -111105,26 +111105,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2007-NYJ",
-  "slot": "COACH",
-  "name": "E. Mangini",
-  "fullName": "Eric Mangini",
-  "season": 2007,
-  "team": "NYJ",
-  "cityLabel": "New York (AFC)",
-  "rating": 61,
-  "statLine": "4-12 | -87 PT DIFF",
-  "colors": {
-   "primary": "#2ee07a",
-   "secondary": "#e8f7ff",
-   "accent": "#c8ffd8"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
   "id": "COACH-2007-KC",
   "slot": "COACH",
   "name": "H. Edwards",
@@ -111165,6 +111145,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2007-NYJ",
+  "slot": "COACH",
+  "name": "E. Mangini",
+  "fullName": "Eric Mangini",
+  "season": 2007,
+  "team": "NYJ",
+  "cityLabel": "New York (AFC)",
+  "rating": 60,
+  "statLine": "4-12 | -87 PT DIFF",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#e8f7ff",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2007-SF",
   "slot": "COACH",
   "name": "M. Nolan",
@@ -111192,8 +111192,8 @@
   "season": 2007,
   "team": "ATL",
   "cityLabel": "Atlanta",
-  "rating": 58,
-  "statLine": "4-12 | -155 PT DIFF",
+  "rating": 59,
+  "statLine": "3-9 | -101 PT DIFF",
   "colors": {
    "primary": "#ff2e4d",
    "secondary": "#c9d6e3",
@@ -111202,7 +111202,7 @@
   "draftable": true,
   "scheme": "AIR_RAID",
   "tier": "C",
-  "basePrice": 5
+  "basePrice": 6
  },
  {
   "id": "COACH-2007-LA",
@@ -111321,8 +111321,8 @@
   },
   "draftable": true,
   "scheme": "DEFENSIVE",
-  "tier": "B",
-  "basePrice": 12
+  "tier": "A",
+  "basePrice": 14
  },
  {
   "id": "COACH-2008-CAR",
@@ -111352,7 +111352,7 @@
   "season": 2008,
   "team": "IND",
   "cityLabel": "Indianapolis",
-  "rating": 80,
+  "rating": 79,
   "statLine": "12-4 | +79 PT DIFF",
   "colors": {
    "primary": "#3a7bff",
@@ -111465,26 +111465,6 @@
   "basePrice": 10
  },
  {
-  "id": "COACH-2008-CHI",
-  "slot": "COACH",
-  "name": "L. Smith",
-  "fullName": "Lovie Smith",
-  "season": 2008,
-  "team": "CHI",
-  "cityLabel": "Chicago",
-  "rating": 73,
-  "statLine": "9-7 | +25 PT DIFF",
-  "colors": {
-   "primary": "#3a5bff",
-   "secondary": "#ff8a2e",
-   "accent": "#d0d8ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "B",
-  "basePrice": 10
- },
- {
   "id": "COACH-2008-LAC",
   "slot": "COACH",
   "name": "N. Turner",
@@ -111565,19 +111545,19 @@
   "basePrice": 10
  },
  {
-  "id": "COACH-2008-DAL",
+  "id": "COACH-2008-CHI",
   "slot": "COACH",
-  "name": "W. Phillips",
-  "fullName": "Wade Phillips",
+  "name": "L. Smith",
+  "fullName": "Lovie Smith",
   "season": 2008,
-  "team": "DAL",
-  "cityLabel": "Dallas",
+  "team": "CHI",
+  "cityLabel": "Chicago",
   "rating": 72,
-  "statLine": "9-7 | -3 PT DIFF",
+  "statLine": "9-7 | +25 PT DIFF",
   "colors": {
-   "primary": "#3a7bff",
-   "secondary": "#c9d6e3",
-   "accent": "#d8e2ff"
+   "primary": "#3a5bff",
+   "secondary": "#ff8a2e",
+   "accent": "#d0d8ff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -111603,6 +111583,46 @@
   "scheme": "AIR_RAID",
   "tier": "B",
   "basePrice": 10
+ },
+ {
+  "id": "COACH-2008-DAL",
+  "slot": "COACH",
+  "name": "W. Phillips",
+  "fullName": "Wade Phillips",
+  "season": 2008,
+  "team": "DAL",
+  "cityLabel": "Dallas",
+  "rating": 71,
+  "statLine": "9-7 | -3 PT DIFF",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#c9d6e3",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 9
+ },
+ {
+  "id": "COACH-2008-SF",
+  "slot": "COACH",
+  "name": "M. Singletary",
+  "fullName": "Mike Singletary",
+  "season": 2008,
+  "team": "SF",
+  "cityLabel": "San Francisco",
+  "rating": 71,
+  "statLine": "5-4 | -4 PT DIFF",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#e0c46a",
+   "accent": "#ffd8d8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 9
  },
  {
   "id": "COACH-2008-HOU",
@@ -111705,26 +111725,6 @@
   "basePrice": 7
  },
  {
-  "id": "COACH-2008-SF",
-  "slot": "COACH",
-  "name": "M. Singletary",
-  "fullName": "Mike Singletary",
-  "season": 2008,
-  "team": "SF",
-  "cityLabel": "San Francisco",
-  "rating": 67,
-  "statLine": "7-9 | -42 PT DIFF",
-  "colors": {
-   "primary": "#ff3030",
-   "secondary": "#e0c46a",
-   "accent": "#ffd8d8"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 7
- },
- {
   "id": "COACH-2008-JAX",
   "slot": "COACH",
   "name": "J. Del Rio",
@@ -111732,7 +111732,7 @@
   "season": 2008,
   "team": "JAX",
   "cityLabel": "Jacksonville",
-  "rating": 63,
+  "rating": 62,
   "statLine": "5-11 | -65 PT DIFF",
   "colors": {
    "primary": "#1fd6d6",
@@ -111752,8 +111752,8 @@
   "season": 2008,
   "team": "LV",
   "cityLabel": "Oakland",
-  "rating": 61,
-  "statLine": "5-11 | -125 PT DIFF",
+  "rating": 60,
+  "statLine": "4-8 | -102 PT DIFF",
   "colors": {
    "primary": "#c9d6e3",
    "secondary": "#7d7d9a",
@@ -111761,26 +111761,6 @@
   },
   "draftable": true,
   "scheme": "GROUND_POUND",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2008-SEA",
-  "slot": "COACH",
-  "name": "M. Holmgren",
-  "fullName": "Mike Holmgren",
-  "season": 2008,
-  "team": "SEA",
-  "cityLabel": "Seattle",
-  "rating": 60,
-  "statLine": "4-12 | -98 PT DIFF",
-  "colors": {
-   "primary": "#2e8bff",
-   "secondary": "#7dff8a",
-   "accent": "#d0e8ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 6
  },
@@ -111798,6 +111778,26 @@
    "primary": "#ff7a2e",
    "secondary": "#c98a4a",
    "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2008-SEA",
+  "slot": "COACH",
+  "name": "M. Holmgren",
+  "fullName": "Mike Holmgren",
+  "season": 2008,
+  "team": "SEA",
+  "cityLabel": "Seattle",
+  "rating": 59,
+  "statLine": "4-12 | -98 PT DIFF",
+  "colors": {
+   "primary": "#2e8bff",
+   "secondary": "#7dff8a",
+   "accent": "#d0e8ff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -111832,7 +111832,7 @@
   "season": 2008,
   "team": "KC",
   "cityLabel": "Kansas City",
-  "rating": 55,
+  "rating": 54,
   "statLine": "2-14 | -149 PT DIFF",
   "colors": {
    "primary": "#ff3030",
@@ -111852,8 +111852,8 @@
   "season": 2008,
   "team": "LA",
   "cityLabel": "St. Louis",
-  "rating": 52,
-  "statLine": "2-14 | -233 PT DIFF",
+  "rating": 54,
+  "statLine": "2-10 | -129 PT DIFF",
   "colors": {
    "primary": "#2e6bff",
    "secondary": "#ffd23a",
@@ -111872,7 +111872,7 @@
   "season": 2008,
   "team": "DET",
   "cityLabel": "Detroit",
-  "rating": 48,
+  "rating": 47,
   "statLine": "0-16 | -249 PT DIFF",
   "colors": {
    "primary": "#1fb6ff",
@@ -111962,7 +111962,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2009-GB",
@@ -112125,6 +112125,26 @@
   "basePrice": 10
  },
  {
+  "id": "COACH-2009-HOU",
+  "slot": "COACH",
+  "name": "G. Kubiak",
+  "fullName": "Gary Kubiak",
+  "season": 2009,
+  "team": "HOU",
+  "cityLabel": "Houston",
+  "rating": 74,
+  "statLine": "9-7 | +55 PT DIFF",
+  "colors": {
+   "primary": "#4a3bff",
+   "secondary": "#ff5a4e",
+   "accent": "#c8c0ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 10
+ },
+ {
   "id": "COACH-2009-ATL",
   "slot": "COACH",
   "name": "M. Smith",
@@ -112138,26 +112158,6 @@
    "primary": "#ff2e4d",
    "secondary": "#c9d6e3",
    "accent": "#ffb3bf"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "B",
-  "basePrice": 10
- },
- {
-  "id": "COACH-2009-HOU",
-  "slot": "COACH",
-  "name": "G. Kubiak",
-  "fullName": "Gary Kubiak",
-  "season": 2009,
-  "team": "HOU",
-  "cityLabel": "Houston",
-  "rating": 73,
-  "statLine": "9-7 | +55 PT DIFF",
-  "colors": {
-   "primary": "#4a3bff",
-   "secondary": "#ff5a4e",
-   "accent": "#c8c0ff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -112332,7 +112332,7 @@
   "season": 2009,
   "team": "JAX",
   "cityLabel": "Jacksonville",
-  "rating": 65,
+  "rating": 66,
   "statLine": "7-9 | -90 PT DIFF",
   "colors": {
    "primary": "#1fd6d6",
@@ -112352,8 +112352,8 @@
   "season": 2009,
   "team": "BUF",
   "cityLabel": "Buffalo",
-  "rating": 64,
-  "statLine": "6-10 | -68 PT DIFF",
+  "rating": 62,
+  "statLine": "3-6 | -70 PT DIFF",
   "colors": {
    "primary": "#2e6bff",
    "secondary": "#ff3b4e",
@@ -112361,6 +112361,26 @@
   },
   "draftable": true,
   "scheme": "GROUND_POUND",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2009-SEA",
+  "slot": "COACH",
+  "name": "J. Mora",
+  "fullName": "Jim Mora",
+  "season": 2009,
+  "team": "SEA",
+  "cityLabel": "Seattle",
+  "rating": 62,
+  "statLine": "5-11 | -110 PT DIFF",
+  "colors": {
+   "primary": "#2e8bff",
+   "secondary": "#7dff8a",
+   "accent": "#d0e8ff"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 6
  },
@@ -112381,26 +112401,6 @@
   },
   "draftable": true,
   "scheme": "GROUND_POUND",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2009-SEA",
-  "slot": "COACH",
-  "name": "J. Mora",
-  "fullName": "Jim Mora",
-  "season": 2009,
-  "team": "SEA",
-  "cityLabel": "Seattle",
-  "rating": 61,
-  "statLine": "5-11 | -110 PT DIFF",
-  "colors": {
-   "primary": "#2e8bff",
-   "secondary": "#7dff8a",
-   "accent": "#d0e8ff"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 6
  },
@@ -112472,7 +112472,7 @@
   "season": 2009,
   "team": "TB",
   "cityLabel": "Tampa Bay",
-  "rating": 56,
+  "rating": 57,
   "statLine": "3-13 | -156 PT DIFF",
   "colors": {
    "primary": "#ff3b4e",
@@ -112492,7 +112492,7 @@
   "season": 2009,
   "team": "DET",
   "cityLabel": "Detroit",
-  "rating": 52,
+  "rating": 53,
   "statLine": "2-14 | -232 PT DIFF",
   "colors": {
    "primary": "#1fb6ff",
@@ -112632,7 +112632,7 @@
   "season": 2010,
   "team": "NO",
   "cityLabel": "New Orleans",
-  "rating": 79,
+  "rating": 78,
   "statLine": "11-5 | +77 PT DIFF",
   "colors": {
    "primary": "#e0c46a",
@@ -112642,7 +112642,7 @@
   "draftable": true,
   "scheme": "AIR_RAID",
   "tier": "B",
-  "basePrice": 12
+  "basePrice": 11
  },
  {
   "id": "COACH-2010-NYJ",
@@ -112685,22 +112685,22 @@
   "basePrice": 11
  },
  {
-  "id": "COACH-2010-IND",
+  "id": "COACH-2010-DAL",
   "slot": "COACH",
-  "name": "J. Caldwell",
-  "fullName": "Jim Caldwell",
+  "name": "J. Garrett",
+  "fullName": "Jason Garrett",
   "season": 2010,
-  "team": "IND",
-  "cityLabel": "Indianapolis",
+  "team": "DAL",
+  "cityLabel": "Dallas",
   "rating": 76,
-  "statLine": "10-6 | +47 PT DIFF",
+  "statLine": "5-3 | +29 PT DIFF",
   "colors": {
    "primary": "#3a7bff",
-   "secondary": "#e8f7ff",
-   "accent": "#cfe0ff"
+   "secondary": "#c9d6e3",
+   "accent": "#d8e2ff"
   },
   "draftable": true,
-  "scheme": "AIR_RAID",
+  "scheme": "BALANCED",
   "tier": "B",
   "basePrice": 11
  },
@@ -112718,26 +112718,6 @@
    "primary": "#2ec4ff",
    "secondary": "#ffd23a",
    "accent": "#c8f0ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "B",
-  "basePrice": 11
- },
- {
-  "id": "COACH-2010-NYG",
-  "slot": "COACH",
-  "name": "T. Coughlin",
-  "fullName": "Tom Coughlin",
-  "season": 2010,
-  "team": "NYG",
-  "cityLabel": "New York (NFC)",
-  "rating": 76,
-  "statLine": "10-6 | +47 PT DIFF",
-  "colors": {
-   "primary": "#3a5bff",
-   "secondary": "#ff3b4e",
-   "accent": "#d0d8ff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -112765,6 +112745,26 @@
   "basePrice": 11
  },
  {
+  "id": "COACH-2010-IND",
+  "slot": "COACH",
+  "name": "J. Caldwell",
+  "fullName": "Jim Caldwell",
+  "season": 2010,
+  "team": "IND",
+  "cityLabel": "Indianapolis",
+  "rating": 75,
+  "statLine": "10-6 | +47 PT DIFF",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#e8f7ff",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "B",
+  "basePrice": 10
+ },
+ {
   "id": "COACH-2010-KC",
   "slot": "COACH",
   "name": "T. Haley",
@@ -112785,6 +112785,26 @@
   "basePrice": 10
  },
  {
+  "id": "COACH-2010-NYG",
+  "slot": "COACH",
+  "name": "T. Coughlin",
+  "fullName": "Tom Coughlin",
+  "season": 2010,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 75,
+  "statLine": "10-6 | +47 PT DIFF",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 10
+ },
+ {
   "id": "COACH-2010-TB",
   "slot": "COACH",
   "name": "R. Morris",
@@ -112792,7 +112812,7 @@
   "season": 2010,
   "team": "TB",
   "cityLabel": "Tampa Bay",
-  "rating": 75,
+  "rating": 74,
   "statLine": "10-6 | +23 PT DIFF",
   "colors": {
    "primary": "#ff3b4e",
@@ -112812,7 +112832,7 @@
   "season": 2010,
   "team": "LV",
   "cityLabel": "Oakland",
-  "rating": 72,
+  "rating": 71,
   "statLine": "8-8 | +39 PT DIFF",
   "colors": {
    "primary": "#c9d6e3",
@@ -112822,7 +112842,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "B",
-  "basePrice": 10
+  "basePrice": 9
  },
  {
   "id": "COACH-2010-JAX",
@@ -112841,26 +112861,6 @@
   },
   "draftable": true,
   "scheme": "GROUND_POUND",
-  "tier": "C",
-  "basePrice": 7
- },
- {
-  "id": "COACH-2010-LA",
-  "slot": "COACH",
-  "name": "S. Spagnuolo",
-  "fullName": "Steve Spagnuolo",
-  "season": 2010,
-  "team": "LA",
-  "cityLabel": "St. Louis",
-  "rating": 67,
-  "statLine": "7-9 | -39 PT DIFF",
-  "colors": {
-   "primary": "#2e6bff",
-   "secondary": "#ffd23a",
-   "accent": "#cfe0ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 7
  },
@@ -112905,6 +112905,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2010-LA",
+  "slot": "COACH",
+  "name": "S. Spagnuolo",
+  "fullName": "Steve Spagnuolo",
+  "season": 2010,
+  "team": "LA",
+  "cityLabel": "St. Louis",
+  "rating": 66,
+  "statLine": "7-9 | -39 PT DIFF",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ffd23a",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2010-MIA",
   "slot": "COACH",
   "name": "T. Sparano",
@@ -112925,26 +112945,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2010-DAL",
-  "slot": "COACH",
-  "name": "J. Garrett",
-  "fullName": "Jason Garrett",
-  "season": 2010,
-  "team": "DAL",
-  "cityLabel": "Dallas",
-  "rating": 65,
-  "statLine": "6-10 | -42 PT DIFF",
-  "colors": {
-   "primary": "#3a7bff",
-   "secondary": "#c9d6e3",
-   "accent": "#d8e2ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
   "id": "COACH-2010-HOU",
   "slot": "COACH",
   "name": "G. Kubiak",
@@ -112958,46 +112958,6 @@
    "primary": "#4a3bff",
    "secondary": "#ff5a4e",
    "accent": "#c8c0ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2010-SF",
-  "slot": "COACH",
-  "name": "M. Singletary",
-  "fullName": "Mike Singletary",
-  "season": 2010,
-  "team": "SF",
-  "cityLabel": "San Francisco",
-  "rating": 65,
-  "statLine": "6-10 | -41 PT DIFF",
-  "colors": {
-   "primary": "#ff3030",
-   "secondary": "#e0c46a",
-   "accent": "#ffd8d8"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2010-MIN",
-  "slot": "COACH",
-  "name": "B. Childress",
-  "fullName": "Brad Childress",
-  "season": 2010,
-  "team": "MIN",
-  "cityLabel": "Minnesota",
-  "rating": 64,
-  "statLine": "6-10 | -67 PT DIFF",
-  "colors": {
-   "primary": "#a24bff",
-   "secondary": "#ffd23a",
-   "accent": "#e3c8ff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -113065,6 +113025,46 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2010-SF",
+  "slot": "COACH",
+  "name": "M. Singletary",
+  "fullName": "Mike Singletary",
+  "season": 2010,
+  "team": "SF",
+  "cityLabel": "San Francisco",
+  "rating": 62,
+  "statLine": "5-10 | -72 PT DIFF",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#e0c46a",
+   "accent": "#ffd8d8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2010-MIN",
+  "slot": "COACH",
+  "name": "B. Childress",
+  "fullName": "Brad Childress",
+  "season": 2010,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 61,
+  "statLine": "3-7 | -54 PT DIFF",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2010-CIN",
   "slot": "COACH",
   "name": "M. Lewis",
@@ -113113,7 +113113,7 @@
   "team": "DEN",
   "cityLabel": "Denver",
   "rating": 58,
-  "statLine": "4-12 | -127 PT DIFF",
+  "statLine": "3-9 | -77 PT DIFF",
   "colors": {
    "primary": "#ff7a2e",
    "secondary": "#3a5bff",
@@ -113162,7 +113162,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "C",
-  "basePrice": 4
+  "basePrice": 5
  },
  {
   "id": "COACH-2011-GB",
@@ -113201,8 +113201,8 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
-  "tier": "S",
-  "basePrice": 20
+  "tier": "A",
+  "basePrice": 18
  },
  {
   "id": "COACH-2011-NE",
@@ -113352,7 +113352,7 @@
   "season": 2011,
   "team": "CIN",
   "cityLabel": "Cincinnati",
-  "rating": 72,
+  "rating": 73,
   "statLine": "9-7 | +21 PT DIFF",
   "colors": {
    "primary": "#ff8a2e",
@@ -113425,6 +113425,26 @@
   "basePrice": 10
  },
  {
+  "id": "COACH-2011-CHI",
+  "slot": "COACH",
+  "name": "L. Smith",
+  "fullName": "Lovie Smith",
+  "season": 2011,
+  "team": "CHI",
+  "cityLabel": "Chicago",
+  "rating": 71,
+  "statLine": "8-8 | +12 PT DIFF",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff8a2e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "B",
+  "basePrice": 9
+ },
+ {
   "id": "COACH-2011-DAL",
   "slot": "COACH",
   "name": "J. Garrett",
@@ -113465,26 +113485,6 @@
   "basePrice": 9
  },
  {
-  "id": "COACH-2011-CHI",
-  "slot": "COACH",
-  "name": "L. Smith",
-  "fullName": "Lovie Smith",
-  "season": 2011,
-  "team": "CHI",
-  "cityLabel": "Chicago",
-  "rating": 70,
-  "statLine": "8-8 | +12 PT DIFF",
-  "colors": {
-   "primary": "#3a5bff",
-   "secondary": "#ff8a2e",
-   "accent": "#d0d8ff"
-  },
-  "draftable": true,
-  "scheme": "GROUND_POUND",
-  "tier": "B",
-  "basePrice": 9
- },
- {
   "id": "COACH-2011-NYJ",
   "slot": "COACH",
   "name": "R. Ryan",
@@ -113492,7 +113492,7 @@
   "season": 2011,
   "team": "NYJ",
   "cityLabel": "New York (AFC)",
-  "rating": 70,
+  "rating": 71,
   "statLine": "8-8 | +14 PT DIFF",
   "colors": {
    "primary": "#2ee07a",
@@ -113532,12 +113532,32 @@
   "season": 2011,
   "team": "SEA",
   "cityLabel": "Seattle",
-  "rating": 68,
+  "rating": 69,
   "statLine": "7-9 | +6 PT DIFF",
   "colors": {
    "primary": "#2e8bff",
    "secondary": "#7dff8a",
    "accent": "#d0e8ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "COACH-2011-LV",
+  "slot": "COACH",
+  "name": "H. Jackson",
+  "fullName": "Hue Jackson",
+  "season": 2011,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 68,
+  "statLine": "8-8 | -74 PT DIFF",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -113561,46 +113581,6 @@
   },
   "draftable": true,
   "scheme": "GROUND_POUND",
-  "tier": "C",
-  "basePrice": 7
- },
- {
-  "id": "COACH-2011-LV",
-  "slot": "COACH",
-  "name": "H. Jackson",
-  "fullName": "Hue Jackson",
-  "season": 2011,
-  "team": "LV",
-  "cityLabel": "Oakland",
-  "rating": 67,
-  "statLine": "8-8 | -74 PT DIFF",
-  "colors": {
-   "primary": "#c9d6e3",
-   "secondary": "#7d7d9a",
-   "accent": "#ffffff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 7
- },
- {
-  "id": "COACH-2011-MIA",
-  "slot": "COACH",
-  "name": "T. Sparano",
-  "fullName": "Tony Sparano",
-  "season": 2011,
-  "team": "MIA",
-  "cityLabel": "Miami",
-  "rating": 67,
-  "statLine": "6-10 | +16 PT DIFF",
-  "colors": {
-   "primary": "#1fd6c4",
-   "secondary": "#ff8a2e",
-   "accent": "#c8fff4"
-  },
-  "draftable": true,
-  "scheme": "DEFENSIVE",
   "tier": "C",
   "basePrice": 7
  },
@@ -113632,7 +113612,7 @@
   "season": 2011,
   "team": "BUF",
   "cityLabel": "Buffalo",
-  "rating": 64,
+  "rating": 65,
   "statLine": "6-10 | -62 PT DIFF",
   "colors": {
    "primary": "#2e6bff",
@@ -113645,6 +113625,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2011-MIA",
+  "slot": "COACH",
+  "name": "T. Sparano",
+  "fullName": "Tony Sparano",
+  "season": 2011,
+  "team": "MIA",
+  "cityLabel": "Miami",
+  "rating": 65,
+  "statLine": "4-9 | +10 PT DIFF",
+  "colors": {
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
+  },
+  "draftable": true,
+  "scheme": "DEFENSIVE",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2011-KC",
   "slot": "COACH",
   "name": "T. Haley",
@@ -113652,32 +113652,12 @@
   "season": 2011,
   "team": "KC",
   "cityLabel": "Kansas City",
-  "rating": 64,
-  "statLine": "7-9 | -126 PT DIFF",
+  "rating": 62,
+  "statLine": "5-8 | -132 PT DIFF",
   "colors": {
    "primary": "#ff3030",
    "secondary": "#ffcc2e",
    "accent": "#fff3b0"
-  },
-  "draftable": true,
-  "scheme": "GROUND_POUND",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2011-JAX",
-  "slot": "COACH",
-  "name": "J. Del Rio",
-  "fullName": "Jack Del Rio",
-  "season": 2011,
-  "team": "JAX",
-  "cityLabel": "Jacksonville",
-  "rating": 62,
-  "statLine": "5-11 | -86 PT DIFF",
-  "colors": {
-   "primary": "#1fd6d6",
-   "secondary": "#ffd23a",
-   "accent": "#c8fff8"
   },
   "draftable": true,
   "scheme": "GROUND_POUND",
@@ -113701,6 +113681,26 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2011-JAX",
+  "slot": "COACH",
+  "name": "J. Del Rio",
+  "fullName": "Jack Del Rio",
+  "season": 2011,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 61,
+  "statLine": "3-8 | -62 PT DIFF",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
   "tier": "C",
   "basePrice": 6
  },
@@ -113752,7 +113752,7 @@
   "season": 2011,
   "team": "TB",
   "cityLabel": "Tampa Bay",
-  "rating": 56,
+  "rating": 57,
   "statLine": "4-12 | -207 PT DIFF",
   "colors": {
    "primary": "#ff3b4e",
@@ -113772,7 +113772,7 @@
   "season": 2011,
   "team": "IND",
   "cityLabel": "Indianapolis",
-  "rating": 53,
+  "rating": 54,
   "statLine": "2-14 | -187 PT DIFF",
   "colors": {
    "primary": "#3a7bff",
@@ -113822,7 +113822,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 18
+  "basePrice": 17
  },
  {
   "id": "COACH-2012-NE",
@@ -113842,7 +113842,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 18
+  "basePrice": 17
  },
  {
   "id": "COACH-2012-ATL",
@@ -114085,6 +114085,26 @@
   "basePrice": 10
  },
  {
+  "id": "COACH-2012-NO",
+  "slot": "COACH",
+  "name": "J. Vitt",
+  "fullName": "Joe Vitt",
+  "season": 2012,
+  "team": "NO",
+  "cityLabel": "New Orleans",
+  "rating": 71,
+  "statLine": "5-5 | +13 PT DIFF",
+  "colors": {
+   "primary": "#e0c46a",
+   "secondary": "#c9d6e3",
+   "accent": "#fff3c8"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "B",
+  "basePrice": 9
+ },
+ {
   "id": "COACH-2012-PIT",
   "slot": "COACH",
   "name": "M. Tomlin",
@@ -114161,26 +114181,6 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 7
- },
- {
-  "id": "COACH-2012-NO",
-  "slot": "COACH",
-  "name": "J. Vitt",
-  "fullName": "Joe Vitt",
-  "season": 2012,
-  "team": "NO",
-  "cityLabel": "New Orleans",
-  "rating": 68,
-  "statLine": "7-9 | +7 PT DIFF",
-  "colors": {
-   "primary": "#e0c46a",
-   "secondary": "#c9d6e3",
-   "accent": "#fff3c8"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 7
  },
@@ -114502,7 +114502,7 @@
   "draftable": true,
   "scheme": "DEFENSIVE",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2013-SF",
@@ -114522,7 +114522,7 @@
   "draftable": true,
   "scheme": "DEFENSIVE",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2013-NE",
@@ -114685,26 +114685,6 @@
   "basePrice": 10
  },
  {
-  "id": "COACH-2013-GB",
-  "slot": "COACH",
-  "name": "M. McCarthy",
-  "fullName": "Mike McCarthy",
-  "season": 2013,
-  "team": "GB",
-  "cityLabel": "Green Bay",
-  "rating": 71,
-  "statLine": "8-7-1 | -11 PT DIFF",
-  "colors": {
-   "primary": "#2ee07a",
-   "secondary": "#ffd23a",
-   "accent": "#c8ffd8"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "B",
-  "basePrice": 9
- },
- {
   "id": "COACH-2013-DAL",
   "slot": "COACH",
   "name": "J. Garrett",
@@ -114721,6 +114701,26 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
+  "tier": "B",
+  "basePrice": 9
+ },
+ {
+  "id": "COACH-2013-GB",
+  "slot": "COACH",
+  "name": "M. McCarthy",
+  "fullName": "Mike McCarthy",
+  "season": 2013,
+  "team": "GB",
+  "cityLabel": "Green Bay",
+  "rating": 70,
+  "statLine": "8-7-1 | -11 PT DIFF",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#ffd23a",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
   "tier": "B",
   "basePrice": 9
  },
@@ -114852,7 +114852,7 @@
   "season": 2013,
   "team": "TEN",
   "cityLabel": "Tennessee",
-  "rating": 68,
+  "rating": 67,
   "statLine": "7-9 | -19 PT DIFF",
   "colors": {
    "primary": "#4ab8ff",
@@ -114872,7 +114872,7 @@
   "season": 2013,
   "team": "NYJ",
   "cityLabel": "New York (AFC)",
-  "rating": 67,
+  "rating": 66,
   "statLine": "8-8 | -97 PT DIFF",
   "colors": {
    "primary": "#2ee07a",
@@ -114882,7 +114882,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "C",
-  "basePrice": 7
+  "basePrice": 6
  },
  {
   "id": "COACH-2013-BUF",
@@ -114952,7 +114952,7 @@
   "season": 2013,
   "team": "ATL",
   "cityLabel": "Atlanta",
-  "rating": 60,
+  "rating": 59,
   "statLine": "4-12 | -90 PT DIFF",
   "colors": {
    "primary": "#ff2e4d",
@@ -115025,26 +115025,6 @@
   "basePrice": 5
  },
  {
-  "id": "COACH-2013-JAX",
-  "slot": "COACH",
-  "name": "G. Bradley",
-  "fullName": "Gus Bradley",
-  "season": 2013,
-  "team": "JAX",
-  "cityLabel": "Jacksonville",
-  "rating": 56,
-  "statLine": "4-12 | -202 PT DIFF",
-  "colors": {
-   "primary": "#1fd6d6",
-   "secondary": "#ffd23a",
-   "accent": "#c8fff8"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 5
- },
- {
   "id": "COACH-2013-WAS",
   "slot": "COACH",
   "name": "M. Shanahan",
@@ -115072,8 +115052,8 @@
   "season": 2013,
   "team": "HOU",
   "cityLabel": "Houston",
-  "rating": 54,
-  "statLine": "2-14 | -152 PT DIFF",
+  "rating": 55,
+  "statLine": "2-11 | -100 PT DIFF",
   "colors": {
    "primary": "#4a3bff",
    "secondary": "#ff5a4e",
@@ -115081,6 +115061,26 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 5
+ },
+ {
+  "id": "COACH-2013-JAX",
+  "slot": "COACH",
+  "name": "G. Bradley",
+  "fullName": "Gus Bradley",
+  "season": 2013,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 55,
+  "statLine": "4-12 | -202 PT DIFF",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 5
  },
@@ -115122,7 +115122,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2014-GB",
@@ -115142,7 +115142,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2014-SEA",
@@ -115162,7 +115162,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2014-DAL",
@@ -115412,7 +115412,7 @@
   "season": 2014,
   "team": "MIA",
   "cityLabel": "Miami",
-  "rating": 71,
+  "rating": 70,
   "statLine": "8-8 | +15 PT DIFF",
   "colors": {
    "primary": "#1fd6c4",
@@ -115465,26 +115465,6 @@
   "basePrice": 7
  },
  {
-  "id": "COACH-2014-MIN",
-  "slot": "COACH",
-  "name": "M. Zimmer",
-  "fullName": "Mike Zimmer",
-  "season": 2014,
-  "team": "MIN",
-  "cityLabel": "Minnesota",
-  "rating": 68,
-  "statLine": "7-9 | -18 PT DIFF",
-  "colors": {
-   "primary": "#a24bff",
-   "secondary": "#ffd23a",
-   "accent": "#e3c8ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 7
- },
- {
   "id": "COACH-2014-CLE",
   "slot": "COACH",
   "name": "M. Pettine",
@@ -115501,6 +115481,26 @@
   },
   "draftable": true,
   "scheme": "GROUND_POUND",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "COACH-2014-MIN",
+  "slot": "COACH",
+  "name": "M. Zimmer",
+  "fullName": "Mike Zimmer",
+  "season": 2014,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 67,
+  "statLine": "7-9 | -18 PT DIFF",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 7
  },
@@ -115612,7 +115612,7 @@
   "season": 2014,
   "team": "NYJ",
   "cityLabel": "New York (AFC)",
-  "rating": 59,
+  "rating": 58,
   "statLine": "4-12 | -118 PT DIFF",
   "colors": {
    "primary": "#2ee07a",
@@ -115622,7 +115622,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "C",
-  "basePrice": 6
+  "basePrice": 5
  },
  {
   "id": "COACH-2014-WAS",
@@ -115641,6 +115641,26 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 5
+ },
+ {
+  "id": "COACH-2014-LV",
+  "slot": "COACH",
+  "name": "T. Sparano",
+  "fullName": "Tony Sparano",
+  "season": 2014,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 56,
+  "statLine": "3-9 | -147 PT DIFF",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 5
  },
@@ -115672,7 +115692,7 @@
   "season": 2014,
   "team": "TB",
   "cityLabel": "Tampa Bay",
-  "rating": 55,
+  "rating": 54,
   "statLine": "2-14 | -133 PT DIFF",
   "colors": {
    "primary": "#ff3b4e",
@@ -115685,26 +115705,6 @@
   "basePrice": 5
  },
  {
-  "id": "COACH-2014-LV",
-  "slot": "COACH",
-  "name": "T. Sparano",
-  "fullName": "Tony Sparano",
-  "season": 2014,
-  "team": "LV",
-  "cityLabel": "Oakland",
-  "rating": 54,
-  "statLine": "3-13 | -199 PT DIFF",
-  "colors": {
-   "primary": "#c9d6e3",
-   "secondary": "#7d7d9a",
-   "accent": "#ffffff"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 5
- },
- {
   "id": "COACH-2014-TEN",
   "slot": "COACH",
   "name": "K. Whisenhunt",
@@ -115712,7 +115712,7 @@
   "season": 2014,
   "team": "TEN",
   "cityLabel": "Tennessee",
-  "rating": 53,
+  "rating": 52,
   "statLine": "2-14 | -184 PT DIFF",
   "colors": {
    "primary": "#4ab8ff",
@@ -115742,7 +115742,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "S",
-  "basePrice": 23
+  "basePrice": 22
  },
  {
   "id": "COACH-2015-ARI",
@@ -116152,8 +116152,8 @@
   "season": 2015,
   "team": "PHI",
   "cityLabel": "Philadelphia",
-  "rating": 66,
-  "statLine": "7-9 | -53 PT DIFF",
+  "rating": 65,
+  "statLine": "6-9 | -58 PT DIFF",
   "colors": {
    "primary": "#1fc4a0",
    "secondary": "#c9d6e3",
@@ -116185,6 +116185,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2015-TB",
+  "slot": "COACH",
+  "name": "L. Smith",
+  "fullName": "Lovie Smith",
+  "season": 2015,
+  "team": "TB",
+  "cityLabel": "Tampa Bay",
+  "rating": 64,
+  "statLine": "6-10 | -75 PT DIFF",
+  "colors": {
+   "primary": "#ff3b4e",
+   "secondary": "#ff8a2e",
+   "accent": "#ffd8dc"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2015-MIA",
   "slot": "COACH",
   "name": "J. Philbin",
@@ -116201,26 +116221,6 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2015-TB",
-  "slot": "COACH",
-  "name": "L. Smith",
-  "fullName": "Lovie Smith",
-  "season": 2015,
-  "team": "TB",
-  "cityLabel": "Tampa Bay",
-  "rating": 63,
-  "statLine": "6-10 | -75 PT DIFF",
-  "colors": {
-   "primary": "#ff3b4e",
-   "secondary": "#ff8a2e",
-   "accent": "#ffd8dc"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 6
  },
@@ -116645,6 +116645,26 @@
   "basePrice": 9
  },
  {
+  "id": "COACH-2016-BUF",
+  "slot": "COACH",
+  "name": "R. Ryan",
+  "fullName": "Rex Ryan",
+  "season": 2016,
+  "team": "BUF",
+  "cityLabel": "Buffalo",
+  "rating": 71,
+  "statLine": "7-8 | +41 PT DIFF",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ff3b4e",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "B",
+  "basePrice": 9
+ },
+ {
   "id": "COACH-2016-DET",
   "slot": "COACH",
   "name": "J. Caldwell",
@@ -116785,26 +116805,6 @@
   "basePrice": 7
  },
  {
-  "id": "COACH-2016-BUF",
-  "slot": "COACH",
-  "name": "R. Ryan",
-  "fullName": "Rex Ryan",
-  "season": 2016,
-  "team": "BUF",
-  "cityLabel": "Buffalo",
-  "rating": 69,
-  "statLine": "7-9 | +21 PT DIFF",
-  "colors": {
-   "primary": "#2e6bff",
-   "secondary": "#ff3b4e",
-   "accent": "#cfe0ff"
-  },
-  "draftable": true,
-  "scheme": "GROUND_POUND",
-  "tier": "C",
-  "basePrice": 7
- },
- {
   "id": "COACH-2016-NO",
   "slot": "COACH",
   "name": "S. Payton",
@@ -116905,26 +116905,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2016-JAX",
-  "slot": "COACH",
-  "name": "G. Bradley",
-  "fullName": "Gus Bradley",
-  "season": 2016,
-  "team": "JAX",
-  "cityLabel": "Jacksonville",
-  "rating": 58,
-  "statLine": "3-13 | -82 PT DIFF",
-  "colors": {
-   "primary": "#1fd6d6",
-   "secondary": "#ffd23a",
-   "accent": "#c8fff8"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 5
- },
- {
   "id": "COACH-2016-CHI",
   "slot": "COACH",
   "name": "J. Fox",
@@ -116952,7 +116932,7 @@
   "season": 2016,
   "team": "LA",
   "cityLabel": "Los Angeles (NFC)",
-  "rating": 55,
+  "rating": 56,
   "statLine": "4-12 | -170 PT DIFF",
   "colors": {
    "primary": "#2e6bff",
@@ -116961,6 +116941,26 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 5
+ },
+ {
+  "id": "COACH-2016-JAX",
+  "slot": "COACH",
+  "name": "G. Bradley",
+  "fullName": "Gus Bradley",
+  "season": 2016,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 55,
+  "statLine": "2-12 | -99 PT DIFF",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 5
  },
@@ -116992,7 +116992,7 @@
   "season": 2016,
   "team": "CLE",
   "cityLabel": "Cleveland",
-  "rating": 49,
+  "rating": 50,
   "statLine": "1-15 | -188 PT DIFF",
   "colors": {
    "primary": "#ff7a2e",
@@ -117022,7 +117022,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 18
+  "basePrice": 17
  },
  {
   "id": "COACH-2017-PHI",
@@ -117042,7 +117042,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 18
+  "basePrice": 17
  },
  {
   "id": "COACH-2017-MIN",
@@ -117082,7 +117082,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2017-LA",
@@ -117613,7 +117613,7 @@
   "team": "NYG",
   "cityLabel": "New York (NFC)",
   "rating": 56,
-  "statLine": "3-13 | -142 PT DIFF",
+  "statLine": "2-10 | -102 PT DIFF",
   "colors": {
    "primary": "#3a5bff",
    "secondary": "#ff3b4e",
@@ -117662,7 +117662,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 18
+  "basePrice": 17
  },
  {
   "id": "COACH-2018-NO",
@@ -117682,7 +117682,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "A",
-  "basePrice": 18
+  "basePrice": 17
  },
  {
   "id": "COACH-2018-CHI",
@@ -117732,7 +117732,7 @@
   "season": 2018,
   "team": "LAC",
   "cityLabel": "Los Angeles (AFC)",
-  "rating": 82,
+  "rating": 81,
   "statLine": "12-4 | +99 PT DIFF",
   "colors": {
    "primary": "#2ec4ff",
@@ -117742,7 +117742,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2018-NE",
@@ -117852,7 +117852,7 @@
   "season": 2018,
   "team": "PIT",
   "cityLabel": "Pittsburgh",
-  "rating": 76,
+  "rating": 75,
   "statLine": "9-6-1 | +68 PT DIFF",
   "colors": {
    "primary": "#ffd23a",
@@ -117862,7 +117862,27 @@
   "draftable": true,
   "scheme": "AIR_RAID",
   "tier": "B",
-  "basePrice": 11
+  "basePrice": 10
+ },
+ {
+  "id": "COACH-2018-CLE",
+  "slot": "COACH",
+  "name": "G. Williams",
+  "fullName": "Gregg Williams",
+  "season": 2018,
+  "team": "CLE",
+  "cityLabel": "Cleveland",
+  "rating": 74,
+  "statLine": "5-3 | +8 PT DIFF",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#c98a4a",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 10
  },
  {
   "id": "COACH-2018-DAL",
@@ -117892,7 +117912,7 @@
   "season": 2018,
   "team": "PHI",
   "cityLabel": "Philadelphia",
-  "rating": 73,
+  "rating": 72,
   "statLine": "9-7 | +19 PT DIFF",
   "colors": {
    "primary": "#1fc4a0",
@@ -117901,26 +117921,6 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
-  "tier": "B",
-  "basePrice": 10
- },
- {
-  "id": "COACH-2018-MIN",
-  "slot": "COACH",
-  "name": "M. Zimmer",
-  "fullName": "Mike Zimmer",
-  "season": 2018,
-  "team": "MIN",
-  "cityLabel": "Minnesota",
-  "rating": 72,
-  "statLine": "8-7-1 | +19 PT DIFF",
-  "colors": {
-   "primary": "#a24bff",
-   "secondary": "#ffd23a",
-   "accent": "#e3c8ff"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
   "tier": "B",
   "basePrice": 10
  },
@@ -117943,6 +117943,26 @@
   "scheme": "DEFENSIVE",
   "tier": "B",
   "basePrice": 10
+ },
+ {
+  "id": "COACH-2018-MIN",
+  "slot": "COACH",
+  "name": "M. Zimmer",
+  "fullName": "Mike Zimmer",
+  "season": 2018,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 71,
+  "statLine": "8-7-1 | +19 PT DIFF",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "B",
+  "basePrice": 9
  },
  {
   "id": "COACH-2018-ATL",
@@ -117985,26 +118005,6 @@
   "basePrice": 7
  },
  {
-  "id": "COACH-2018-CLE",
-  "slot": "COACH",
-  "name": "G. Williams",
-  "fullName": "Gregg Williams",
-  "season": 2018,
-  "team": "CLE",
-  "cityLabel": "Cleveland",
-  "rating": 68,
-  "statLine": "7-8-1 | -33 PT DIFF",
-  "colors": {
-   "primary": "#ff7a2e",
-   "secondary": "#c98a4a",
-   "accent": "#ffe0c8"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 7
- },
- {
   "id": "COACH-2018-GB",
   "slot": "COACH",
   "name": "M. McCarthy",
@@ -118013,7 +118013,7 @@
   "team": "GB",
   "cityLabel": "Green Bay",
   "rating": 66,
-  "statLine": "6-9-1 | -24 PT DIFF",
+  "statLine": "4-7-1 | -6 PT DIFF",
   "colors": {
    "primary": "#2ee07a",
    "secondary": "#ffd23a",
@@ -118085,26 +118085,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2018-MIA",
-  "slot": "COACH",
-  "name": "A. Gase",
-  "fullName": "Adam Gase",
-  "season": 2018,
-  "team": "MIA",
-  "cityLabel": "Miami",
-  "rating": 64,
-  "statLine": "7-9 | -114 PT DIFF",
-  "colors": {
-   "primary": "#1fd6c4",
-   "secondary": "#ff8a2e",
-   "accent": "#c8fff4"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
   "id": "COACH-2018-CIN",
   "slot": "COACH",
   "name": "M. Lewis",
@@ -118125,22 +118105,22 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2018-NYG",
+  "id": "COACH-2018-MIA",
   "slot": "COACH",
-  "name": "P. Shurmur",
-  "fullName": "Pat Shurmur",
+  "name": "A. Gase",
+  "fullName": "Adam Gase",
   "season": 2018,
-  "team": "NYG",
-  "cityLabel": "New York (NFC)",
+  "team": "MIA",
+  "cityLabel": "Miami",
   "rating": 63,
-  "statLine": "5-11 | -43 PT DIFF",
+  "statLine": "7-9 | -114 PT DIFF",
   "colors": {
-   "primary": "#3a5bff",
-   "secondary": "#ff3b4e",
-   "accent": "#d0d8ff"
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
   },
   "draftable": true,
-  "scheme": "AIR_RAID",
+  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 6
  },
@@ -118165,19 +118145,19 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2018-TB",
+  "id": "COACH-2018-NYG",
   "slot": "COACH",
-  "name": "D. Koetter",
-  "fullName": "Dirk Koetter",
+  "name": "P. Shurmur",
+  "fullName": "Pat Shurmur",
   "season": 2018,
-  "team": "TB",
-  "cityLabel": "Tampa Bay",
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
   "rating": 62,
-  "statLine": "5-11 | -68 PT DIFF",
+  "statLine": "5-11 | -43 PT DIFF",
   "colors": {
-   "primary": "#ff3b4e",
-   "secondary": "#ff8a2e",
-   "accent": "#ffd8dc"
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
   },
   "draftable": true,
   "scheme": "AIR_RAID",
@@ -118201,6 +118181,26 @@
   },
   "draftable": true,
   "scheme": "DEFENSIVE",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2018-TB",
+  "slot": "COACH",
+  "name": "D. Koetter",
+  "fullName": "Dirk Koetter",
+  "season": 2018,
+  "team": "TB",
+  "cityLabel": "Tampa Bay",
+  "rating": 61,
+  "statLine": "5-11 | -68 PT DIFF",
+  "colors": {
+   "primary": "#ff3b4e",
+   "secondary": "#ff8a2e",
+   "accent": "#ffd8dc"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 6
  },
@@ -118292,7 +118292,7 @@
   "season": 2019,
   "team": "BAL",
   "cityLabel": "Baltimore",
-  "rating": 89,
+  "rating": 90,
   "statLine": "14-2 | +249 PT DIFF",
   "colors": {
    "primary": "#a24bff",
@@ -118322,7 +118322,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "A",
-  "basePrice": 18
+  "basePrice": 17
  },
  {
   "id": "COACH-2019-NE",
@@ -118382,7 +118382,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2019-GB",
@@ -118565,26 +118565,6 @@
   "basePrice": 10
  },
  {
-  "id": "COACH-2019-PIT",
-  "slot": "COACH",
-  "name": "M. Tomlin",
-  "fullName": "Mike Tomlin",
-  "season": 2019,
-  "team": "PIT",
-  "cityLabel": "Pittsburgh",
-  "rating": 70,
-  "statLine": "8-8 | -14 PT DIFF",
-  "colors": {
-   "primary": "#ffd23a",
-   "secondary": "#c9d6e3",
-   "accent": "#fff3b0"
-  },
-  "draftable": true,
-  "scheme": "DEFENSIVE",
-  "tier": "C",
-  "basePrice": 7
- },
- {
   "id": "COACH-2019-CHI",
   "slot": "COACH",
   "name": "M. Nagy",
@@ -118605,42 +118585,22 @@
   "basePrice": 7
  },
  {
-  "id": "COACH-2019-TB",
+  "id": "COACH-2019-PIT",
   "slot": "COACH",
-  "name": "B. Arians",
-  "fullName": "Bruce Arians",
+  "name": "M. Tomlin",
+  "fullName": "Mike Tomlin",
   "season": 2019,
-  "team": "TB",
-  "cityLabel": "Tampa Bay",
+  "team": "PIT",
+  "cityLabel": "Pittsburgh",
   "rating": 69,
-  "statLine": "7-9 | +9 PT DIFF",
+  "statLine": "8-8 | -14 PT DIFF",
   "colors": {
-   "primary": "#ff3b4e",
-   "secondary": "#ff8a2e",
-   "accent": "#ffd8dc"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 7
- },
- {
-  "id": "COACH-2019-ATL",
-  "slot": "COACH",
-  "name": "D. Quinn",
-  "fullName": "Dan Quinn",
-  "season": 2019,
-  "team": "ATL",
-  "cityLabel": "Atlanta",
-  "rating": 68,
-  "statLine": "7-9 | -18 PT DIFF",
-  "colors": {
-   "primary": "#ff2e4d",
+   "primary": "#ffd23a",
    "secondary": "#c9d6e3",
-   "accent": "#ffb3bf"
+   "accent": "#fff3b0"
   },
   "draftable": true,
-  "scheme": "AIR_RAID",
+  "scheme": "DEFENSIVE",
   "tier": "C",
   "basePrice": 7
  },
@@ -118665,6 +118625,46 @@
   "basePrice": 7
  },
  {
+  "id": "COACH-2019-TB",
+  "slot": "COACH",
+  "name": "B. Arians",
+  "fullName": "Bruce Arians",
+  "season": 2019,
+  "team": "TB",
+  "cityLabel": "Tampa Bay",
+  "rating": 68,
+  "statLine": "7-9 | +9 PT DIFF",
+  "colors": {
+   "primary": "#ff3b4e",
+   "secondary": "#ff8a2e",
+   "accent": "#ffd8dc"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "COACH-2019-ATL",
+  "slot": "COACH",
+  "name": "D. Quinn",
+  "fullName": "Dan Quinn",
+  "season": 2019,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 67,
+  "statLine": "7-9 | -18 PT DIFF",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
   "id": "COACH-2019-DEN",
   "slot": "COACH",
   "name": "V. Fangio",
@@ -118683,26 +118683,6 @@
   "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 7
- },
- {
-  "id": "COACH-2019-LV",
-  "slot": "COACH",
-  "name": "J. Gruden",
-  "fullName": "Jon Gruden",
-  "season": 2019,
-  "team": "LV",
-  "cityLabel": "Oakland",
-  "rating": 65,
-  "statLine": "7-9 | -106 PT DIFF",
-  "colors": {
-   "primary": "#c9d6e3",
-   "secondary": "#7d7d9a",
-   "accent": "#ffffff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
  },
  {
   "id": "COACH-2019-NYJ",
@@ -118765,19 +118745,19 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2019-ARI",
+  "id": "COACH-2019-LV",
   "slot": "COACH",
-  "name": "K. Kingsbury",
-  "fullName": "Kliff Kingsbury",
+  "name": "J. Gruden",
+  "fullName": "Jon Gruden",
   "season": 2019,
-  "team": "ARI",
-  "cityLabel": "Arizona",
-  "rating": 63,
-  "statLine": "5-10-1 | -81 PT DIFF",
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 64,
+  "statLine": "7-9 | -106 PT DIFF",
   "colors": {
-   "primary": "#ff2e4d",
-   "secondary": "#ffd23a",
-   "accent": "#ffe0e6"
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -118798,6 +118778,26 @@
    "primary": "#1fd6d6",
    "secondary": "#ffd23a",
    "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2019-ARI",
+  "slot": "COACH",
+  "name": "K. Kingsbury",
+  "fullName": "Kliff Kingsbury",
+  "season": 2019,
+  "team": "ARI",
+  "cityLabel": "Arizona",
+  "rating": 62,
+  "statLine": "5-10-1 | -81 PT DIFF",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#ffd23a",
+   "accent": "#ffe0e6"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -118865,6 +118865,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2019-WAS",
+  "slot": "COACH",
+  "name": "B. Callahan",
+  "fullName": "Bill Callahan",
+  "season": 2019,
+  "team": "WAS",
+  "cityLabel": "Washington",
+  "rating": 59,
+  "statLine": "3-8 | -91 PT DIFF",
+  "colors": {
+   "primary": "#d6334f",
+   "secondary": "#ffd23a",
+   "accent": "#ffd8e0"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2019-MIA",
   "slot": "COACH",
   "name": "B. Flores",
@@ -118881,26 +118901,6 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 5
- },
- {
-  "id": "COACH-2019-WAS",
-  "slot": "COACH",
-  "name": "B. Callahan",
-  "fullName": "Bill Callahan",
-  "season": 2019,
-  "team": "WAS",
-  "cityLabel": "Washington",
-  "rating": 55,
-  "statLine": "3-13 | -169 PT DIFF",
-  "colors": {
-   "primary": "#d6334f",
-   "secondary": "#ffd23a",
-   "accent": "#ffd8e0"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 5
  },
@@ -119002,7 +119002,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2020-BAL",
@@ -119152,7 +119152,7 @@
   "season": 2020,
   "team": "MIA",
   "cityLabel": "Miami",
-  "rating": 76,
+  "rating": 75,
   "statLine": "10-6 | +66 PT DIFF",
   "colors": {
    "primary": "#1fd6c4",
@@ -119162,7 +119162,7 @@
   "draftable": true,
   "scheme": "DEFENSIVE",
   "tier": "B",
-  "basePrice": 11
+  "basePrice": 10
  },
  {
   "id": "COACH-2020-CLE",
@@ -119192,7 +119192,7 @@
   "season": 2020,
   "team": "ARI",
   "cityLabel": "Arizona",
-  "rating": 72,
+  "rating": 71,
   "statLine": "8-8 | +43 PT DIFF",
   "colors": {
    "primary": "#ff2e4d",
@@ -119202,7 +119202,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "B",
-  "basePrice": 10
+  "basePrice": 9
  },
  {
   "id": "COACH-2020-CHI",
@@ -119221,26 +119221,6 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 7
- },
- {
-  "id": "COACH-2020-WAS",
-  "slot": "COACH",
-  "name": "R. Rivera",
-  "fullName": "Ron Rivera",
-  "season": 2020,
-  "team": "WAS",
-  "cityLabel": "Washington",
-  "rating": 69,
-  "statLine": "7-9 | +6 PT DIFF",
-  "colors": {
-   "primary": "#d6334f",
-   "secondary": "#ffd23a",
-   "accent": "#ffd8e0"
-  },
-  "draftable": true,
-  "scheme": "DEFENSIVE",
   "tier": "C",
   "basePrice": 7
  },
@@ -119265,42 +119245,42 @@
   "basePrice": 7
  },
  {
-  "id": "COACH-2020-LAC",
+  "id": "COACH-2020-WAS",
   "slot": "COACH",
-  "name": "A. Lynn",
-  "fullName": "Anthony Lynn",
+  "name": "R. Rivera",
+  "fullName": "Ron Rivera",
   "season": 2020,
-  "team": "LAC",
-  "cityLabel": "Los Angeles (AFC)",
-  "rating": 67,
-  "statLine": "7-9 | -42 PT DIFF",
+  "team": "WAS",
+  "cityLabel": "Washington",
+  "rating": 68,
+  "statLine": "7-9 | +6 PT DIFF",
   "colors": {
-   "primary": "#2ec4ff",
+   "primary": "#d6334f",
    "secondary": "#ffd23a",
-   "accent": "#c8f0ff"
+   "accent": "#ffd8e0"
   },
   "draftable": true,
-  "scheme": "BALANCED",
+  "scheme": "DEFENSIVE",
   "tier": "C",
   "basePrice": 7
  },
  {
-  "id": "COACH-2020-MIN",
+  "id": "COACH-2020-ATL",
   "slot": "COACH",
-  "name": "M. Zimmer",
-  "fullName": "Mike Zimmer",
+  "name": "R. Morris",
+  "fullName": "Raheem Morris",
   "season": 2020,
-  "team": "MIN",
-  "cityLabel": "Minnesota",
+  "team": "ATL",
+  "cityLabel": "Atlanta",
   "rating": 67,
-  "statLine": "7-9 | -45 PT DIFF",
+  "statLine": "4-7 | +21 PT DIFF",
   "colors": {
-   "primary": "#a24bff",
-   "secondary": "#ffd23a",
-   "accent": "#e3c8ff"
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
   },
   "draftable": true,
-  "scheme": "GROUND_POUND",
+  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 7
  },
@@ -119325,6 +119305,46 @@
   "basePrice": 7
  },
  {
+  "id": "COACH-2020-LAC",
+  "slot": "COACH",
+  "name": "A. Lynn",
+  "fullName": "Anthony Lynn",
+  "season": 2020,
+  "team": "LAC",
+  "cityLabel": "Los Angeles (AFC)",
+  "rating": 66,
+  "statLine": "7-9 | -42 PT DIFF",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2020-MIN",
+  "slot": "COACH",
+  "name": "M. Zimmer",
+  "fullName": "Mike Zimmer",
+  "season": 2020,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 66,
+  "statLine": "7-9 | -45 PT DIFF",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2020-SF",
   "slot": "COACH",
   "name": "K. Shanahan",
@@ -119341,66 +119361,6 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2020-DAL",
-  "slot": "COACH",
-  "name": "M. McCarthy",
-  "fullName": "Mike McCarthy",
-  "season": 2020,
-  "team": "DAL",
-  "cityLabel": "Dallas",
-  "rating": 64,
-  "statLine": "6-10 | -78 PT DIFF",
-  "colors": {
-   "primary": "#3a7bff",
-   "secondary": "#c9d6e3",
-   "accent": "#d8e2ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2020-NYG",
-  "slot": "COACH",
-  "name": "J. Judge",
-  "fullName": "Joe Judge",
-  "season": 2020,
-  "team": "NYG",
-  "cityLabel": "New York (NFC)",
-  "rating": 64,
-  "statLine": "6-10 | -77 PT DIFF",
-  "colors": {
-   "primary": "#3a5bff",
-   "secondary": "#ff3b4e",
-   "accent": "#d0d8ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2020-ATL",
-  "slot": "COACH",
-  "name": "R. Morris",
-  "fullName": "Raheem Morris",
-  "season": 2020,
-  "team": "ATL",
-  "cityLabel": "Atlanta",
-  "rating": 63,
-  "statLine": "4-12 | -18 PT DIFF",
-  "colors": {
-   "primary": "#ff2e4d",
-   "secondary": "#c9d6e3",
-   "accent": "#ffb3bf"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 6
  },
@@ -119425,19 +119385,19 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2020-DEN",
+  "id": "COACH-2020-DAL",
   "slot": "COACH",
-  "name": "V. Fangio",
-  "fullName": "Vic Fangio",
+  "name": "M. McCarthy",
+  "fullName": "Mike McCarthy",
   "season": 2020,
-  "team": "DEN",
-  "cityLabel": "Denver",
-  "rating": 61,
-  "statLine": "5-11 | -123 PT DIFF",
+  "team": "DAL",
+  "cityLabel": "Dallas",
+  "rating": 63,
+  "statLine": "6-10 | -78 PT DIFF",
   "colors": {
-   "primary": "#ff7a2e",
-   "secondary": "#3a5bff",
-   "accent": "#ffe0c8"
+   "primary": "#3a7bff",
+   "secondary": "#c9d6e3",
+   "accent": "#d8e2ff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -119452,12 +119412,52 @@
   "season": 2020,
   "team": "HOU",
   "cityLabel": "Houston",
-  "rating": 61,
-  "statLine": "4-12 | -80 PT DIFF",
+  "rating": 63,
+  "statLine": "4-8 | -34 PT DIFF",
   "colors": {
    "primary": "#4a3bff",
    "secondary": "#ff5a4e",
    "accent": "#c8c0ff"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2020-NYG",
+  "slot": "COACH",
+  "name": "J. Judge",
+  "fullName": "Joe Judge",
+  "season": 2020,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 63,
+  "statLine": "6-10 | -77 PT DIFF",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2020-DET",
+  "slot": "COACH",
+  "name": "M. Patricia",
+  "fullName": "Matt Patricia",
+  "season": 2020,
+  "team": "DET",
+  "cityLabel": "Detroit",
+  "rating": 62,
+  "statLine": "4-7 | -76 PT DIFF",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#9fe7ff"
   },
   "draftable": true,
   "scheme": "AIR_RAID",
@@ -119505,44 +119505,24 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2020-DET",
+  "id": "COACH-2020-DEN",
   "slot": "COACH",
-  "name": "M. Patricia",
-  "fullName": "Matt Patricia",
+  "name": "V. Fangio",
+  "fullName": "Vic Fangio",
   "season": 2020,
-  "team": "DET",
-  "cityLabel": "Detroit",
+  "team": "DEN",
+  "cityLabel": "Denver",
   "rating": 60,
-  "statLine": "5-11 | -142 PT DIFF",
+  "statLine": "5-11 | -123 PT DIFF",
   "colors": {
-   "primary": "#1fb6ff",
-   "secondary": "#c9d6e3",
-   "accent": "#9fe7ff"
+   "primary": "#ff7a2e",
+   "secondary": "#3a5bff",
+   "accent": "#ffe0c8"
   },
   "draftable": true,
-  "scheme": "AIR_RAID",
+  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 6
- },
- {
-  "id": "COACH-2020-JAX",
-  "slot": "COACH",
-  "name": "D. Marrone",
-  "fullName": "Doug Marrone",
-  "season": 2020,
-  "team": "JAX",
-  "cityLabel": "Jacksonville",
-  "rating": 52,
-  "statLine": "1-15 | -186 PT DIFF",
-  "colors": {
-   "primary": "#1fd6d6",
-   "secondary": "#ffd23a",
-   "accent": "#c8fff8"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 5
  },
  {
   "id": "COACH-2020-NYJ",
@@ -119561,6 +119541,26 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 5
+ },
+ {
+  "id": "COACH-2020-JAX",
+  "slot": "COACH",
+  "name": "D. Marrone",
+  "fullName": "Doug Marrone",
+  "season": 2020,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 51,
+  "statLine": "1-15 | -186 PT DIFF",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 5
  },
@@ -119825,6 +119825,26 @@
   "basePrice": 10
  },
  {
+  "id": "COACH-2021-LAC",
+  "slot": "COACH",
+  "name": "B. Staley",
+  "fullName": "Brandon Staley",
+  "season": 2021,
+  "team": "LAC",
+  "cityLabel": "Los Angeles (AFC)",
+  "rating": 72,
+  "statLine": "9-8 | +15 PT DIFF",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "B",
+  "basePrice": 10
+ },
+ {
   "id": "COACH-2021-NO",
   "slot": "COACH",
   "name": "S. Payton",
@@ -119845,26 +119865,6 @@
   "basePrice": 10
  },
  {
-  "id": "COACH-2021-LAC",
-  "slot": "COACH",
-  "name": "B. Staley",
-  "fullName": "Brandon Staley",
-  "season": 2021,
-  "team": "LAC",
-  "cityLabel": "Los Angeles (AFC)",
-  "rating": 71,
-  "statLine": "9-8 | +15 PT DIFF",
-  "colors": {
-   "primary": "#2ec4ff",
-   "secondary": "#ffd23a",
-   "accent": "#c8f0ff"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "B",
-  "basePrice": 9
- },
- {
   "id": "COACH-2021-LV",
   "slot": "COACH",
   "name": "R. Bisaccia",
@@ -119872,8 +119872,8 @@
   "season": 2021,
   "team": "LV",
   "cityLabel": "Las Vegas",
-  "rating": 71,
-  "statLine": "10-7 | -65 PT DIFF",
+  "rating": 70,
+  "statLine": "7-5 | -58 PT DIFF",
   "colors": {
    "primary": "#c9d6e3",
    "secondary": "#7d7d9a",
@@ -119881,8 +119881,8 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
-  "tier": "B",
-  "basePrice": 9
+  "tier": "C",
+  "basePrice": 7
  },
  {
   "id": "COACH-2021-MIA",
@@ -119985,6 +119985,26 @@
   "basePrice": 7
  },
  {
+  "id": "COACH-2021-DEN",
+  "slot": "COACH",
+  "name": "V. Fangio",
+  "fullName": "Vic Fangio",
+  "season": 2021,
+  "team": "DEN",
+  "cityLabel": "Denver",
+  "rating": 68,
+  "statLine": "7-10 | +13 PT DIFF",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#3a5bff",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "scheme": "DEFENSIVE",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
   "id": "COACH-2021-SEA",
   "slot": "COACH",
   "name": "P. Carroll",
@@ -120001,26 +120021,6 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 7
- },
- {
-  "id": "COACH-2021-DEN",
-  "slot": "COACH",
-  "name": "V. Fangio",
-  "fullName": "Vic Fangio",
-  "season": 2021,
-  "team": "DEN",
-  "cityLabel": "Denver",
-  "rating": 67,
-  "statLine": "7-10 | +13 PT DIFF",
-  "colors": {
-   "primary": "#ff7a2e",
-   "secondary": "#3a5bff",
-   "accent": "#ffe0c8"
-  },
-  "draftable": true,
-  "scheme": "DEFENSIVE",
   "tier": "C",
   "basePrice": 7
  },
@@ -120105,26 +120105,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2021-NYG",
-  "slot": "COACH",
-  "name": "J. Judge",
-  "fullName": "Joe Judge",
-  "season": 2021,
-  "team": "NYG",
-  "cityLabel": "New York (NFC)",
-  "rating": 56,
-  "statLine": "4-13 | -158 PT DIFF",
-  "colors": {
-   "primary": "#3a5bff",
-   "secondary": "#ff3b4e",
-   "accent": "#d0d8ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 5
- },
- {
   "id": "COACH-2021-DET",
   "slot": "COACH",
   "name": "D. Campbell",
@@ -120132,7 +120112,7 @@
   "season": 2021,
   "team": "DET",
   "cityLabel": "Detroit",
-  "rating": 55,
+  "rating": 56,
   "statLine": "3-13-1 | -142 PT DIFF",
   "colors": {
    "primary": "#1fb6ff",
@@ -120152,12 +120132,32 @@
   "season": 2021,
   "team": "HOU",
   "cityLabel": "Houston",
-  "rating": 55,
+  "rating": 56,
   "statLine": "4-13 | -172 PT DIFF",
   "colors": {
    "primary": "#4a3bff",
    "secondary": "#ff5a4e",
    "accent": "#c8c0ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 5
+ },
+ {
+  "id": "COACH-2021-NYG",
+  "slot": "COACH",
+  "name": "J. Judge",
+  "fullName": "Joe Judge",
+  "season": 2021,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 56,
+  "statLine": "4-13 | -158 PT DIFF",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -120193,7 +120193,7 @@
   "team": "JAX",
   "cityLabel": "Jacksonville",
   "rating": 52,
-  "statLine": "3-14 | -204 PT DIFF",
+  "statLine": "2-11 | -160 PT DIFF",
   "colors": {
    "primary": "#1fd6d6",
    "secondary": "#ffd23a",
@@ -120223,6 +120223,26 @@
   "scheme": "BALANCED",
   "tier": "S",
   "basePrice": 21
+ },
+ {
+  "id": "COACH-2022-KC",
+  "slot": "COACH",
+  "name": "A. Reid",
+  "fullName": "Andy Reid",
+  "season": 2022,
+  "team": "KC",
+  "cityLabel": "Kansas City",
+  "rating": 86,
+  "statLine": "14-3 | +127 PT DIFF",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#ffcc2e",
+   "accent": "#fff3b0"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "S",
+  "basePrice": 20
  },
  {
   "id": "COACH-2022-PHI",
@@ -120265,26 +120285,6 @@
   "basePrice": 20
  },
  {
-  "id": "COACH-2022-KC",
-  "slot": "COACH",
-  "name": "A. Reid",
-  "fullName": "Andy Reid",
-  "season": 2022,
-  "team": "KC",
-  "cityLabel": "Kansas City",
-  "rating": 85,
-  "statLine": "14-3 | +127 PT DIFF",
-  "colors": {
-   "primary": "#ff3030",
-   "secondary": "#ffcc2e",
-   "accent": "#fff3b0"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "A",
-  "basePrice": 18
- },
- {
   "id": "COACH-2022-CIN",
   "slot": "COACH",
   "name": "Z. Taylor",
@@ -120302,7 +120302,7 @@
   "draftable": true,
   "scheme": "AIR_RAID",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2022-DAL",
@@ -120322,7 +120322,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2022-MIN",
@@ -120425,26 +120425,6 @@
   "basePrice": 10
  },
  {
-  "id": "COACH-2022-MIA",
-  "slot": "COACH",
-  "name": "M. McDaniel",
-  "fullName": "Mike McDaniel",
-  "season": 2022,
-  "team": "MIA",
-  "cityLabel": "Miami",
-  "rating": 71,
-  "statLine": "9-8 | -2 PT DIFF",
-  "colors": {
-   "primary": "#1fd6c4",
-   "secondary": "#ff8a2e",
-   "accent": "#c8fff4"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "B",
-  "basePrice": 9
- },
- {
   "id": "COACH-2022-NYG",
   "slot": "COACH",
   "name": "B. Daboll",
@@ -120481,6 +120461,46 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 9
+ },
+ {
+  "id": "COACH-2022-CAR",
+  "slot": "COACH",
+  "name": "S. Wilks",
+  "fullName": "Steve Wilks",
+  "season": 2022,
+  "team": "CAR",
+  "cityLabel": "Carolina",
+  "rating": 70,
+  "statLine": "6-6 | +2 PT DIFF",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#bdf2ff"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "COACH-2022-MIA",
+  "slot": "COACH",
+  "name": "M. McDaniel",
+  "fullName": "Mike McDaniel",
+  "season": 2022,
+  "team": "MIA",
+  "cityLabel": "Miami",
+  "rating": 70,
+  "statLine": "9-8 | -2 PT DIFF",
+  "colors": {
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
   "tier": "B",
   "basePrice": 9
  },
@@ -120565,26 +120585,6 @@
   "basePrice": 7
  },
  {
-  "id": "COACH-2022-NO",
-  "slot": "COACH",
-  "name": "D. Allen",
-  "fullName": "Dennis Allen",
-  "season": 2022,
-  "team": "NO",
-  "cityLabel": "New Orleans",
-  "rating": 67,
-  "statLine": "7-10 | -15 PT DIFF",
-  "colors": {
-   "primary": "#e0c46a",
-   "secondary": "#c9d6e3",
-   "accent": "#fff3c8"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 7
- },
- {
   "id": "COACH-2022-TB",
   "slot": "COACH",
   "name": "T. Bowles",
@@ -120625,26 +120625,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2022-CAR",
-  "slot": "COACH",
-  "name": "S. Wilks",
-  "fullName": "Steve Wilks",
-  "season": 2022,
-  "team": "CAR",
-  "cityLabel": "Carolina",
-  "rating": 66,
-  "statLine": "7-10 | -27 PT DIFF",
-  "colors": {
-   "primary": "#1fb6ff",
-   "secondary": "#c9d6e3",
-   "accent": "#bdf2ff"
-  },
-  "draftable": true,
-  "scheme": "GROUND_POUND",
-  "tier": "C",
-  "basePrice": 6
- },
- {
   "id": "COACH-2022-CLE",
   "slot": "COACH",
   "name": "K. Stefanski",
@@ -120661,6 +120641,26 @@
   },
   "draftable": true,
   "scheme": "GROUND_POUND",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2022-NO",
+  "slot": "COACH",
+  "name": "D. Allen",
+  "fullName": "Dennis Allen",
+  "season": 2022,
+  "team": "NO",
+  "cityLabel": "New Orleans",
+  "rating": 66,
+  "statLine": "7-10 | -15 PT DIFF",
+  "colors": {
+   "primary": "#e0c46a",
+   "secondary": "#c9d6e3",
+   "accent": "#fff3c8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 6
  },
@@ -120685,26 +120685,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2022-TEN",
-  "slot": "COACH",
-  "name": "M. Vrabel",
-  "fullName": "Mike Vrabel",
-  "season": 2022,
-  "team": "TEN",
-  "cityLabel": "Tennessee",
-  "rating": 65,
-  "statLine": "7-10 | -61 PT DIFF",
-  "colors": {
-   "primary": "#4ab8ff",
-   "secondary": "#ff3b4e",
-   "accent": "#d0eeff"
-  },
-  "draftable": true,
-  "scheme": "GROUND_POUND",
-  "tier": "C",
-  "basePrice": 6
- },
- {
   "id": "COACH-2022-LV",
   "slot": "COACH",
   "name": "J. McDaniels",
@@ -120725,19 +120705,39 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2022-DEN",
+  "id": "COACH-2022-TEN",
   "slot": "COACH",
-  "name": "N. Hackett",
-  "fullName": "Nathaniel Hackett",
+  "name": "M. Vrabel",
+  "fullName": "Mike Vrabel",
   "season": 2022,
-  "team": "DEN",
-  "cityLabel": "Denver",
-  "rating": 60,
-  "statLine": "5-12 | -72 PT DIFF",
+  "team": "TEN",
+  "cityLabel": "Tennessee",
+  "rating": 64,
+  "statLine": "7-10 | -61 PT DIFF",
   "colors": {
-   "primary": "#ff7a2e",
-   "secondary": "#3a5bff",
-   "accent": "#ffe0c8"
+   "primary": "#4ab8ff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0eeff"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2022-IND",
+  "slot": "COACH",
+  "name": "F. Reich",
+  "fullName": "Frank Reich",
+  "season": 2022,
+  "team": "IND",
+  "cityLabel": "Indianapolis",
+  "rating": 62,
+  "statLine": "3-5-1 | -51 PT DIFF",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#e8f7ff",
+   "accent": "#cfe0ff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -120765,6 +120765,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2022-DEN",
+  "slot": "COACH",
+  "name": "N. Hackett",
+  "fullName": "Nathaniel Hackett",
+  "season": 2022,
+  "team": "DEN",
+  "cityLabel": "Denver",
+  "rating": 59,
+  "statLine": "4-11 | -72 PT DIFF",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#3a5bff",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2022-ARI",
   "slot": "COACH",
   "name": "K. Kingsbury",
@@ -120772,7 +120792,7 @@
   "season": 2022,
   "team": "ARI",
   "cityLabel": "Arizona",
-  "rating": 57,
+  "rating": 56,
   "statLine": "4-13 | -109 PT DIFF",
   "colors": {
    "primary": "#ff2e4d",
@@ -120781,26 +120801,6 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 5
- },
- {
-  "id": "COACH-2022-IND",
-  "slot": "COACH",
-  "name": "F. Reich",
-  "fullName": "Frank Reich",
-  "season": 2022,
-  "team": "IND",
-  "cityLabel": "Indianapolis",
-  "rating": 57,
-  "statLine": "4-12-1 | -138 PT DIFF",
-  "colors": {
-   "primary": "#3a7bff",
-   "secondary": "#e8f7ff",
-   "accent": "#cfe0ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 5
  },
@@ -120832,7 +120832,7 @@
   "season": 2022,
   "team": "CHI",
   "cityLabel": "Chicago",
-  "rating": 54,
+  "rating": 53,
   "statLine": "3-14 | -137 PT DIFF",
   "colors": {
    "primary": "#3a5bff",
@@ -120852,7 +120852,7 @@
   "season": 2023,
   "team": "BAL",
   "cityLabel": "Baltimore",
-  "rating": 87,
+  "rating": 86,
   "statLine": "13-4 | +203 PT DIFF",
   "colors": {
    "primary": "#a24bff",
@@ -120862,7 +120862,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "S",
-  "basePrice": 21
+  "basePrice": 20
  },
  {
   "id": "COACH-2023-DAL",
@@ -120921,8 +120921,8 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
-  "tier": "A",
-  "basePrice": 14
+  "tier": "B",
+  "basePrice": 12
  },
  {
   "id": "COACH-2023-DET",
@@ -120932,7 +120932,7 @@
   "season": 2023,
   "team": "DET",
   "cityLabel": "Detroit",
-  "rating": 80,
+  "rating": 79,
   "statLine": "12-5 | +66 PT DIFF",
   "colors": {
    "primary": "#1fb6ff",
@@ -120998,6 +120998,26 @@
    "primary": "#ff7a2e",
    "secondary": "#c98a4a",
    "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 11
+ },
+ {
+  "id": "COACH-2023-LV",
+  "slot": "COACH",
+  "name": "A. Pierce",
+  "fullName": "Antonio Pierce",
+  "season": 2023,
+  "team": "LV",
+  "cityLabel": "Las Vegas",
+  "rating": 76,
+  "statLine": "5-4 | +62 PT DIFF",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
   },
   "draftable": true,
   "scheme": "BALANCED",
@@ -121181,8 +121201,8 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
-  "tier": "B",
-  "basePrice": 9
+  "tier": "C",
+  "basePrice": 7
  },
  {
   "id": "COACH-2023-IND",
@@ -121201,8 +121221,8 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
-  "tier": "B",
-  "basePrice": 9
+  "tier": "C",
+  "basePrice": 7
  },
  {
   "id": "COACH-2023-SEA",
@@ -121212,7 +121232,7 @@
   "season": 2023,
   "team": "SEA",
   "cityLabel": "Seattle",
-  "rating": 70,
+  "rating": 69,
   "statLine": "9-8 | -38 PT DIFF",
   "colors": {
    "primary": "#2e8bff",
@@ -121221,26 +121241,6 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 7
- },
- {
-  "id": "COACH-2023-LV",
-  "slot": "COACH",
-  "name": "A. Pierce",
-  "fullName": "Antonio Pierce",
-  "season": 2023,
-  "team": "LV",
-  "cityLabel": "Las Vegas",
-  "rating": 69,
-  "statLine": "8-9 | +1 PT DIFF",
-  "colors": {
-   "primary": "#c9d6e3",
-   "secondary": "#7d7d9a",
-   "accent": "#ffffff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 7
  },
@@ -121325,6 +121325,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2023-LAC",
+  "slot": "COACH",
+  "name": "B. Staley",
+  "fullName": "Brandon Staley",
+  "season": 2023,
+  "team": "LAC",
+  "cityLabel": "Los Angeles (AFC)",
+  "rating": 63,
+  "statLine": "5-9 | -42 PT DIFF",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2023-NYJ",
   "slot": "COACH",
   "name": "R. Saleh",
@@ -121332,7 +121352,7 @@
   "season": 2023,
   "team": "NYJ",
   "cityLabel": "New York (AFC)",
-  "rating": 64,
+  "rating": 63,
   "statLine": "7-10 | -87 PT DIFF",
   "colors": {
    "primary": "#2ee07a",
@@ -121352,7 +121372,7 @@
   "season": 2023,
   "team": "TEN",
   "cityLabel": "Tennessee",
-  "rating": 63,
+  "rating": 62,
   "statLine": "6-11 | -62 PT DIFF",
   "colors": {
    "primary": "#4ab8ff",
@@ -121365,26 +121385,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2023-LAC",
-  "slot": "COACH",
-  "name": "B. Staley",
-  "fullName": "Brandon Staley",
-  "season": 2023,
-  "team": "LAC",
-  "cityLabel": "Los Angeles (AFC)",
-  "rating": 61,
-  "statLine": "5-12 | -52 PT DIFF",
-  "colors": {
-   "primary": "#2ec4ff",
-   "secondary": "#ffd23a",
-   "accent": "#c8f0ff"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 6
- },
- {
   "id": "COACH-2023-NYG",
   "slot": "COACH",
   "name": "B. Daboll",
@@ -121392,7 +121392,7 @@
   "season": 2023,
   "team": "NYG",
   "cityLabel": "New York (NFC)",
-  "rating": 60,
+  "rating": 59,
   "statLine": "6-11 | -141 PT DIFF",
   "colors": {
    "primary": "#3a5bff",
@@ -121472,8 +121472,8 @@
   "season": 2023,
   "team": "CAR",
   "cityLabel": "Carolina",
-  "rating": 50,
-  "statLine": "2-15 | -180 PT DIFF",
+  "rating": 49,
+  "statLine": "1-10 | -119 PT DIFF",
   "colors": {
    "primary": "#1fb6ff",
    "secondary": "#c9d6e3",
@@ -121542,7 +121542,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2024-KC",
@@ -121562,7 +121562,7 @@
   "draftable": true,
   "scheme": "DEFENSIVE",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2024-MIN",
@@ -121582,7 +121582,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2024-BAL",
@@ -122162,7 +122162,7 @@
   "draftable": true,
   "scheme": "GROUND_POUND",
   "tier": "A",
-  "basePrice": 18
+  "basePrice": 17
  },
  {
   "id": "COACH-2025-DEN",
@@ -122182,7 +122182,7 @@
   "draftable": true,
   "scheme": "DEFENSIVE",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2025-JAX",
@@ -122202,7 +122202,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2025-LA",
@@ -122222,7 +122222,7 @@
   "draftable": true,
   "scheme": "BALANCED",
   "tier": "A",
-  "basePrice": 16
+  "basePrice": 15
  },
  {
   "id": "COACH-2025-BUF",
@@ -122461,8 +122461,8 @@
   },
   "draftable": true,
   "scheme": "GROUND_POUND",
-  "tier": "B",
-  "basePrice": 9
+  "tier": "C",
+  "basePrice": 7
  },
  {
   "id": "COACH-2025-ATL",
