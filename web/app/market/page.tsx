@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { fetchJson } from '@/lib/client/fetchJson';
 import type { Mover } from '@/lib/market/service';
 import { ArcadeCard } from '../draft/ArcadeCard';
 import styles from '../draft/draft.module.css';
@@ -22,12 +23,7 @@ export default function MarketPage() {
 
   useEffect(() => {
     let alive = true;
-    fetch(`/api/market?slot=${slot}`)
-      .then(async (res) => {
-        const body = await res.json();
-        if (!res.ok) throw new Error(body.error ?? 'Something went wrong');
-        return body as Movers;
-      })
+    fetchJson<Movers>(`/api/market?slot=${slot}`)
       .then((d) => {
         if (!alive) return;
         setData(d);

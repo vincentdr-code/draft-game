@@ -2,27 +2,26 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { fetchJson } from '@/lib/client/fetchJson';
 import type { DraftView } from '@/lib/draft/view';
 import { ArcadeCard } from './ArcadeCard';
 import styles from './draft.module.css';
 
 const SLOT_LABEL: Record<string, string> = { DST: 'D/ST' };
 
-async function send(url: string, body?: unknown): Promise<DraftView> {
-  const res = await fetch(url, {
+function send(url: string, body?: unknown): Promise<DraftView> {
+  return fetchJson<DraftView>(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error ?? 'Something went wrong');
-  return data;
 }
 
 export default function DraftPage() {
   const [view, setView] = useState<DraftView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const focusRef = useRef<HTMLParagraphElement | HTMLHeadingElement | null>(null);
   const seenKey = useRef<string | null>(null);
   const round = view?.round ?? null;
@@ -44,7 +43,7 @@ export default function DraftPage() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [attempt]);
 
   function run(action: () => Promise<DraftView>) {
     setBusy(true);
@@ -59,7 +58,23 @@ export default function DraftPage() {
     return (
       <main className={styles.screen}>
         <h1 className={styles.title}>DRAFT</h1>
-        <p className={styles.prompt}>{error ?? 'LOADING...'}</p>
+        <p className={styles.prompt} role={error ? 'alert' : undefined}>
+          {error ?? 'LOADING...'}
+        </p>
+        {error && (
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className={styles.button}
+              onClick={() => {
+                setError(null);
+                setAttempt((n) => n + 1);
+              }}
+            >
+              RETRY
+            </button>
+          </div>
+        )}
       </main>
     );
   }
