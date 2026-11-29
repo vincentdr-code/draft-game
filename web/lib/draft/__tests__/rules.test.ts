@@ -39,8 +39,10 @@ describe('draft rules', () => {
     }
   });
 
-  it('falls back to the cheapest C card if none is affordable', () => {
-    expect(dealOptions(createRng(1), pool, 1)[3].cardId).toBe('c2');
+  it('falls back to the cheapest C card at a discounted price if none is affordable', () => {
+    const c = dealOptions(createRng(1), pool, 1)[3];
+    expect(c.cardId).toBe('c2');
+    expect(c.price).toBe(1);
   });
 
   it('skips tiers with no cards', () => {

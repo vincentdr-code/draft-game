@@ -1,6 +1,6 @@
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
-import { cardStats, players, teams } from '../../db/schema';
+import { cards, cardStats, drafts, marketPrices, players, teams } from '../../db/schema';
 import { seededTestDb } from '../../db/testing';
 import { SLOTS } from '../../engine/types';
 import { CAP } from '../rules';
@@ -116,5 +116,47 @@ describe('draft service', () => {
     const view = await startDraft(db, P1, NOW, 8);
     await expect(getDraft(db, P2, view.id)).rejects.toBeInstanceOf(DraftError);
     await expect(getDraft(db, P2, view.id)).rejects.toMatchObject({ status: 404 });
+  });
+
+  it('completes even if prices rise sharply mid-draft', async () => {
+    for (const seed of [31, 32, 33, 34, 35, 36]) {
+      const db = await setup();
+      let view = await startDraft(db, P1, NOW, seed);
+      const all = await db.select().from(cards);
+      await db
+        .insert(marketPrices)
+        .values(all.map((c) => ({ cardId: c.id, week: '2026-11-30', price: Math.ceil(c.basePrice * 3) })))
+        .onConflictDoUpdate({ target: [marketPrices.cardId, marketPrices.week], set: { price: sql`excluded.price` } });
+      for (let i = 0; i < SLOTS.length; i++) view = await pickCard(db, P1, view.id, cheapestAffordable(view).id);
+      expect(view.status).toBe('complete');
+      expect(view.capLeft).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it('refuses a second active draft row for a player', async () => {
+    const db = await setup();
+    await startDraft(db, P1, NOW, 41);
+    const [row] = await db.select().from(drafts);
+    const rest = { ...row, id: undefined };
+    await expect(db.insert(drafts).values(rest)).rejects.toThrow();
+  });
+
+  it('returns the same draft for concurrent starts', async () => {
+    const db = await setup();
+    const [a, b] = await Promise.all([startDraft(db, P1, NOW, 51), startDraft(db, P1, NOW, 52)]);
+    expect(b.id).toBe(a.id);
+    expect(await db.select().from(drafts)).toHaveLength(1);
+  });
+
+  it('counts offers only for affordable options, including rerolls', async () => {
+    const db = await setup();
+    const view = await startDraft(db, P1, NOW, 61);
+    await rerollOptions(db, P1, view.id);
+    const [draft] = await db.select().from(drafts);
+    const stats = await db.select().from(cardStats);
+    const offered = stats.reduce((n, r) => n + r.offers, 0);
+    const first = view.options.filter((o) => o.affordable).length;
+    const second = draft.options.filter((o) => o.price <= draft.budget).length;
+    expect(offered).toBe(first + second);
   });
 });

@@ -1,4 +1,5 @@
-import { boolean, index, integer, jsonb, pgTable, primaryKey, real, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import { boolean, index, integer, jsonb, pgTable, primaryKey, real, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 import type { Slot } from '../engine/types';
 import type { DealtOption, DraftPick } from '../draft/types';
 
@@ -78,6 +79,7 @@ export const drafts = pgTable(
     round: integer('round').notNull().default(0),
     capLeft: integer('cap_left').notNull(),
     budget: integer('budget').notNull(),
+    minPrices: jsonb('min_prices').$type<Record<Slot, number>>().notNull(),
     rerollUsed: boolean('reroll_used').notNull().default(false),
     options: jsonb('options').$type<DealtOption[]>().notNull(),
     picks: jsonb('picks').$type<DraftPick[]>().notNull(),
@@ -85,7 +87,10 @@ export const drafts = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     completedAt: timestamp('completed_at', { withTimezone: true }),
   },
-  (t) => [index('drafts_player_status_idx').on(t.playerId, t.status)],
+  (t) => [
+    index('drafts_player_status_idx').on(t.playerId, t.status),
+    uniqueIndex('drafts_one_active_per_player').on(t.playerId).where(sql`status = 'active'`),
+  ],
 );
 
 export const teams = pgTable('teams', {

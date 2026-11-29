@@ -1,6 +1,6 @@
-import { and, eq, inArray, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import type { Db } from '../db/client';
-import { cards, cardStats, drafts, teams } from '../db/schema';
+import { cards, cardStats, drafts, players, teams } from '../db/schema';
 import { createRng } from '../engine/rng';
 import { SLOTS, type Scheme, type Slot } from '../engine/types';
 import { loadPools } from '../market/service';
@@ -22,7 +22,7 @@ export class DraftError extends Error {
 
 type DraftRow = typeof drafts.$inferSelect;
 type CardRow = typeof cards.$inferSelect;
-type DealState = Pick<DraftRow, 'seed' | 'week' | 'slotOrder' | 'round' | 'capLeft'>;
+type DealState = Pick<DraftRow, 'seed' | 'week' | 'slotOrder' | 'round' | 'capLeft' | 'minPrices'>;
 
 function randomSeed(): number {
   return crypto.getRandomValues(new Uint32Array(1))[0] >>> 1; // fits a Postgres integer
@@ -37,14 +37,18 @@ async function bumpStats(db: Db, week: string, cardIds: string[], field: 'offers
     .onConflictDoUpdate({ target: [cardStats.cardId, cardStats.week], set: { [field]: sql`${column} + 1` } });
 }
 
-/** Deals the current round and records the offers. */
+/** Deals the current round from current prices; the budget comes from the minimum prices locked at start. */
 async function deal(db: Db, state: DealState, reroll: boolean): Promise<{ options: DealtOption[]; budget: number }> {
   const pools = await loadPools(db, state.week);
   const slot = state.slotOrder[state.round];
-  const budget = state.capLeft - minRestCost(state.slotOrder.slice(state.round + 1), cheapestBySlot(pools));
+  const budget = state.capLeft - minRestCost(state.slotOrder.slice(state.round + 1), state.minPrices);
   const options = dealOptions(createRng(dealSeed(state.seed, state.round, reroll)), pools[slot], budget);
-  await bumpStats(db, state.week, options.map((o) => o.cardId), 'offers');
   return { options, budget };
+}
+
+/** Counts offers only for options the player could afford. */
+async function recordOffers(db: Db, week: string, options: DealtOption[], budget: number): Promise<void> {
+  await bumpStats(db, week, options.filter((o) => o.price <= budget).map((o) => o.cardId), 'offers');
 }
 
 function face(c: CardRow): CardFace {
@@ -103,19 +107,27 @@ async function lockActiveDraft(db: Db, playerId: string, draftId: string): Promi
 
 /** Returns the player's active draft, or starts a new one. */
 export async function startDraft(db: Db, playerId: string, now = new Date(), seed = randomSeed()): Promise<DraftView> {
-  const [active] = await db
-    .select()
-    .from(drafts)
-    .where(and(eq(drafts.playerId, playerId), eq(drafts.status, 'active')))
-    .limit(1);
-  if (active) return buildView(db, active);
-  const state: DealState = { seed, week: weekKey(now), slotOrder: shuffledSlots(createRng(seed)), round: 0, capLeft: CAP };
-  const { options, budget } = await deal(db, state, false);
-  const [row] = await db
-    .insert(drafts)
-    .values({ ...state, playerId, budget, options, picks: [], rerollUsed: false, status: 'active' })
-    .returning();
-  return buildView(db, row);
+  return db.transaction(async (tx) => {
+    await tx.insert(players).values({ id: playerId }).onConflictDoNothing();
+    await tx.select().from(players).where(eq(players.id, playerId)).for('update');
+    const [active] = await tx
+      .select()
+      .from(drafts)
+      .where(and(eq(drafts.playerId, playerId), eq(drafts.status, 'active')))
+      .orderBy(desc(drafts.createdAt))
+      .limit(1);
+    if (active) return buildView(tx, active);
+    const week = weekKey(now);
+    const minPrices = cheapestBySlot(await loadPools(tx, week));
+    const state: DealState = { seed, week, slotOrder: shuffledSlots(createRng(seed)), round: 0, capLeft: CAP, minPrices };
+    const { options, budget } = await deal(tx, state, false);
+    const [row] = await tx
+      .insert(drafts)
+      .values({ ...state, playerId, budget, options, picks: [], rerollUsed: false, status: 'active' })
+      .returning();
+    await recordOffers(tx, week, options, budget);
+    return buildView(tx, row);
+  });
 }
 
 export async function getDraft(db: Db, playerId: string, draftId: string): Promise<DraftView> {
@@ -155,6 +167,7 @@ export async function pickCard(db: Db, playerId: string, draftId: string, cardId
     } else {
       const { options, budget } = await deal(tx, { ...draft, round, capLeft }, false);
       await tx.update(drafts).set({ picks, capLeft, round, options, budget }).where(eq(drafts.id, draft.id));
+      await recordOffers(tx, draft.week, options, budget);
     }
     return buildView(tx, await findDraft(tx, playerId, draft.id, false));
   });
@@ -166,6 +179,7 @@ export async function rerollOptions(db: Db, playerId: string, draftId: string): 
     if (draft.rerollUsed) throw new DraftError(409, 'You already used your reroll');
     const { options, budget } = await deal(tx, draft, true);
     await tx.update(drafts).set({ options, budget, rerollUsed: true }).where(eq(drafts.id, draft.id));
+    await recordOffers(tx, draft.week, options, budget);
     return buildView(tx, await findDraft(tx, playerId, draft.id, false));
   });
 }

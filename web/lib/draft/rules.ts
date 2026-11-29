@@ -40,12 +40,15 @@ export function dealOptions(rng: Rng, pool: readonly PoolCard[], budget: number)
     const inTier = pool.filter((c) => c.tier === tier).sort(byId);
     if (inTier.length === 0) continue;
     let candidates = inTier;
+    let discount = false;
     if (tier === 'C') {
       const affordable = inTier.filter((c) => c.price <= budget);
-      candidates = affordable.length ? affordable : [inTier.reduce((min, c) => (c.price < min.price ? c : min))];
+      discount = affordable.length === 0;
+      candidates = discount ? [inTier.reduce((min, c) => (c.price < min.price ? c : min))] : affordable;
     }
     const card = rng.pick(candidates);
-    options.push({ cardId: card.id, price: card.price });
+    // Safety discount: if prices moved mid-draft, the round still has an affordable option.
+    options.push({ cardId: card.id, price: discount ? Math.min(card.price, budget) : card.price });
   }
   return options;
 }
