@@ -60,8 +60,8 @@ Boundaries:
 | Slot | Card is | Example |
 |---|---|---|
 | QB, RB, WR, TE | One player's regular season | T. Brady, New England 2007 |
-| OL | One team's offensive line for a season | Dallas 2014 OL |
-| D/ST | One team's defense and special teams for a season | Baltimore 2000 D/ST |
+| OL | One team's offensive line for a season | Dallas '14 OL |
+| D/ST | One team's defense and special teams for a season | Baltimore '00 D/ST |
 | Coach | One head coach's season, carrying a scheme | B. Billick, Baltimore 2000 |
 
 Teams are always shown as city (or region) and year, never nickname or logo. Los Angeles and New York teams add their conference to tell them apart (for example "New York (NFC) 2007").
@@ -79,7 +79,7 @@ Teams are always shown as city (or region) and year, never nickname or logo. Los
 - Players: a weighted z-score of the position's key measures within the season (QB: EPA per dropback, yards per attempt, TD rate, INT rate; RB: rushing EPA per carry, yards, total TDs; WR/TE: receiving yards, receiving TDs, receptions, yards per reception). Weights live in `data/playdynasty_data/players.py`.
 - OL: sack rate allowed (lower is better), rushing EPA per carry, yards per carry.
 - D/ST: points allowed per game (lower is better), EPA allowed per play (lower is better), takeaways per game, sacks per game, special-teams touchdowns per game.
-- Coach: win percentage and point differential per game.
+- Coach: win percentage and point differential per game, counted only from the games that coach coached (the coach-season belongs to whoever coached the most games). The coach's stat line shows that same record. Coach cards are draftable only when the coach coached 9 or more games that season.
 - The combined score is standardized per season and mapped to 70 + 9 × z, clamped to 40–99. Stats are nflverse play-by-play totals and can differ slightly from official stats.
 
 ### Tiers and base prices
@@ -203,7 +203,7 @@ Unlimited drafts and runs in every mode.
 
 ### Build (Python, offline)
 
-1. Download nflverse player stats, schedules (for head coaches) and play-by-play for 1999 to 2025 into `data/raw/` (git-ignored).
+1. Download four nflverse tables for 1999 to 2025 (season player stats, season team stats, weekly team stats, schedules) into `data/raw/` as parquet. The snapshot used is committed so the output can be rebuilt exactly; `data/README.md` says how to refresh it.
 2. Apply eligibility rules.
 3. Compute ratings per season and position, then tiers and base prices.
 4. Assign coach schemes.
@@ -211,18 +211,18 @@ Unlimited drafts and runs in every mode.
 6. Attach display data: city or region label, year, approximate neon team colors, stat line.
 7. Write `data/out/cards.json` (about 6,400 cards, 2.4 MB) and `data/out/champions.json`, both committed to the repo, plus `cards.fixture.json` and `champions.fixture.json` (about 200 cards from 2000 and 2007 with those seasons' champions) for tests. Plan 3 loads the JSON into Postgres. The build fails loudly on a missing team unit, a missing champion card or a duplicate id.
 
-Run once at launch and once a year after each season. nflverse and FTN data are credited on the About page as their licenses require.
+Run once at launch and once a year after each season. nflverse data is credited on the About page as its license requires.
 
 ### Database tables
 
 | Table | Holds |
 |---|---|
 | `players` | anonymous ID, display name, created at |
-| `cards` | id, slot, name, city label, season, rating, tier, base price, colors, stat line, scheme (coach only) |
+| `cards` | id, slot, name, full name, season, team code (internal key only, never displayed: it is today's franchise code even for old seasons), city label, rating, tier, base price, colors, stat line, draftable (false for champion-roster cards below the eligibility minimums), scheme (coach only). Display names can repeat, so always key on id and show the city label |
 | `market_prices` | card id, week, price |
 | `card_stats` | card id, week, offers, picks |
 | `drafts` | id, player, slot order, current round, options dealt, reroll used, status |
-| `champions` | id, season, city label, title label, 7 card ids, team rating |
+| `champions` | id, season, team code, city label, name, title label, 7 card ids, team rating (the average of offense and defense strength computed exactly as the engine does, including scheme bonuses and the coach adjustment) |
 | `teams` | id, player (or bot), 7 card ids, prices paid, team rating |
 | `runs` | id, team, mode (champions or shuffle), opponent list, wins, status, started at, ended at |
 | `games` | id, run, opponent (champion or team), seed (server only), decisions, result, status |
