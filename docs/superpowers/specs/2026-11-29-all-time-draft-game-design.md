@@ -116,7 +116,7 @@ Each coach-season gets one scheme from the team's tendencies that season. Within
 - One reroll per draft: replaces the current round's 4 options.
 - Unspent cap is lost.
 - Drafts are server-side state, so a refresh or dropped connection resumes the draft where it was.
-- Prices used are the market prices at draft start, locked for the whole draft.
+- Prices are those of the market week the draft started in. Each option's price is locked when it is dealt.
 - How it is implemented:
   - Each draft stores a random seed. The slot order and every deal come from it, so a draft can be reproduced.
   - Each dealt option's price is stored with the draft when it is dealt.
@@ -269,5 +269,11 @@ Run once at launch and once a year after each season. nflverse data is credited 
 - Whether schemes should feel more distinct: in balance runs every scheme wins 50–51% against Balanced at equal ratings.
 - Champions Gauntlet run length (proposed: 8 games) and whether the final game is always the strongest champion.
 - Domain and social handles for PlayDynasty.
+- Launch checklist for Plan 5, from the Plan 3 review:
+  - Migrate, seed and market scripts must run in production: move `tsx` to dependencies or compile the scripts.
+  - Seed from a job that can see `data/out/` (it lives outside `web/`).
+  - Schedule the market job at or after 11:05 UTC on Mondays, so it always runs after 06:00 New York time.
+  - Make the database pool size an environment variable.
+  - Add rate limiting so scripts can't flood drafts and skew market stats.
 - Exact rating weights per position, tuned during the data build.
 - Market constant `k`, tuned during balance testing.
