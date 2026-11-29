@@ -19,9 +19,10 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run lint
-      - run: npx tsc --noEmit
       - run: npm test -- --passWithNoTests
+      # The build generates Next.js route types (RouteContext), so type-check after it.
       - run: npm run build
+      - run: npx tsc --noEmit
   data:
     runs-on: ubuntu-latest
     defaults:
