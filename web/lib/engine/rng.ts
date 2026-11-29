@@ -19,7 +19,11 @@ export function createRng(seed: number): Rng {
   };
   return {
     next,
-    int: (min, max) => min + Math.floor(next() * (max - min + 1)),
+    int: (min, max) => {
+      if (!Number.isInteger(min) || !Number.isInteger(max)) throw new Error('int() needs integer bounds');
+      if (min > max) throw new Error('int() needs min <= max');
+      return min + Math.floor(next() * (max - min + 1));
+    },
     pick: <T>(items: readonly T[]): T => {
       if (items.length === 0) throw new Error('pick() needs at least one item');
       return items[Math.floor(next() * items.length)];
@@ -28,9 +32,16 @@ export function createRng(seed: number): Rng {
   };
 }
 
-/** Picks a key with probability proportional to its weight. Key order is the object's insertion order. */
+/**
+ * Picks a key with probability proportional to its weight. Keys are visited in Object.keys order,
+ * which lists integer-like keys first, so callers should use non-numeric keys.
+ * Zero weight excludes a key; negative, NaN or non-finite weights throw.
+ */
 export function weightedPick<K extends string>(rng: Rng, weights: Record<K, number>): K {
   const keys = Object.keys(weights) as K[];
+  for (const k of keys) {
+    if (!Number.isFinite(weights[k]) || weights[k] < 0) throw new Error('weightedPick() weights must be finite and >= 0');
+  }
   const positive = keys.filter((k) => weights[k] > 0);
   const total = positive.reduce((sum, k) => sum + weights[k], 0);
   if (total <= 0) throw new Error('weightedPick() needs a positive total weight');
