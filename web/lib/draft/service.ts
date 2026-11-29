@@ -39,8 +39,8 @@ async function bumpStats(db: Db, week: string, cardIds: string[], field: 'offers
 
 /** Deals the current round from current prices; the budget comes from the minimum prices locked at start. */
 async function deal(db: Db, state: DealState, reroll: boolean): Promise<{ options: DealtOption[]; budget: number }> {
-  const pools = await loadPools(db, state.week);
   const slot = state.slotOrder[state.round];
+  const pools = await loadPools(db, state.week, [slot]);
   const budget = state.capLeft - minRestCost(state.slotOrder.slice(state.round + 1), state.minPrices);
   const options = dealOptions(createRng(dealSeed(state.seed, state.round, reroll)), pools[slot], budget);
   return { options, budget };

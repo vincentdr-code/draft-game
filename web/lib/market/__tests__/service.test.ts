@@ -26,6 +26,30 @@ describe('market service', () => {
     expect(pools.QB.every((c) => c.price > 0)).toBe(true);
   });
 
+  it('returns the latest of several weeks per card', async () => {
+    const db = await seededTestDb();
+    const qbs = await db.select().from(cards).where(and(eq(cards.slot, 'QB'), eq(cards.draftable, true))).limit(2);
+    const [a, b] = qbs;
+    await db.insert(marketPrices).values([
+      { cardId: a.id, week: '2026-11-02', price: 11 },
+      { cardId: a.id, week: '2026-11-09', price: 12 },
+      { cardId: a.id, week: '2026-11-16', price: 13 },
+      { cardId: a.id, week: '2026-12-07', price: 99 },
+      { cardId: b.id, week: '2026-11-09', price: 21 },
+      { cardId: b.id, week: '2026-11-23', price: 22 },
+    ]);
+    const prices = await latestPrices(db, '2026-11-30');
+    expect(prices.get(a.id)).toBe(13);
+    expect(prices.get(b.id)).toBe(22);
+  });
+
+  it('loadPools can be limited to some slots', async () => {
+    const db = await seededTestDb();
+    const pools = await loadPools(db, '2026-11-30', ['WR']);
+    expect(pools.WR.length).toBeGreaterThan(0);
+    expect(pools.QB).toHaveLength(0);
+  });
+
   it('pools contain only draftable cards for every slot', async () => {
     const db = await seededTestDb();
     const pools = await loadPools(db, '2026-11-30');

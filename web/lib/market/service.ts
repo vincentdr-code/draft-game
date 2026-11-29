@@ -10,19 +10,17 @@ import { previousWeek, weekKey } from './week';
 /** cardId -> latest market price at or before `week` (cards with no row are absent: use base price). */
 export async function latestPrices(db: Db, week: string): Promise<Map<string, number>> {
   const rows = await db
-    .select({ cardId: marketPrices.cardId, price: marketPrices.price })
+    .selectDistinctOn([marketPrices.cardId], { cardId: marketPrices.cardId, price: marketPrices.price })
     .from(marketPrices)
     .where(lte(marketPrices.week, week))
     .orderBy(marketPrices.cardId, desc(marketPrices.week));
-  const latest = new Map<string, number>();
-  for (const r of rows) if (!latest.has(r.cardId)) latest.set(r.cardId, r.price);
-  return latest;
+  return new Map(rows.map((r) => [r.cardId, r.price]));
 }
 
-/** Every draftable card, by slot, at its price for `week`. */
-export async function loadPools(db: Db, week: string): Promise<Record<Slot, PoolCard[]>> {
+/** Draftable cards by slot (all slots, or only `slots`), at their price for `week`. */
+export async function loadPools(db: Db, week: string, slots?: Slot[]): Promise<Record<Slot, PoolCard[]>> {
   const [rows, prices] = await Promise.all([
-    db.select({ id: cards.id, slot: cards.slot, tier: cards.tier, basePrice: cards.basePrice }).from(cards).where(eq(cards.draftable, true)),
+    db.select({ id: cards.id, slot: cards.slot, tier: cards.tier, basePrice: cards.basePrice }).from(cards).where(slots ? and(eq(cards.draftable, true), inArray(cards.slot, slots)) : eq(cards.draftable, true)),
     latestPrices(db, week),
   ]);
   const pools = Object.fromEntries(SLOTS.map((s) => [s, [] as PoolCard[]])) as Record<Slot, PoolCard[]>;
