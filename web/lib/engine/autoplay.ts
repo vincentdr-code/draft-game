@@ -13,7 +13,7 @@ export const randomPolicy: Policy = (p, driver) =>
 export const DEFAULT_TAP_ERROR = 0.2;
 export const TYPICAL_TAP_MS = 300;
 
-/** Random calls and clutch options; taps land within ±tapError of the zone center, like a decent human. */
+/** Random calls and clutch options; taps land within +/-tapError of the zone center, like a decent human. */
 export function decentPolicy(tapError = DEFAULT_TAP_ERROR): Policy {
   return (p, driver) => {
     if (p.kind === 'call') return randomPolicy(p, driver);

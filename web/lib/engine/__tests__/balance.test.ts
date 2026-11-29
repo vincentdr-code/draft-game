@@ -11,7 +11,7 @@ function winRate(human: Team, opponent: Team, policy: Policy = decentPolicy(), g
   return wins / games;
 }
 
-// Deterministic (fixed seeds). A failure means balance shifted after a constant change, not flakiness — retune, don't widen ranges.
+// Deterministic (fixed seeds). A failure means balance shifted after a constant change, not flakiness - retune, don't widen ranges.
 describe('balance (spec section 12)', () => {
   it('a tier-stronger team wins most but not all games', () => {
     const rate = winRate(makeTeam('S', 85), makeTeam('A', 70));
