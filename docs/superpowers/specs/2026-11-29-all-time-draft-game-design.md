@@ -103,7 +103,7 @@ Each coach-season gets one scheme from the team's tendencies that season (pass r
 |---|---|---|
 | Air Raid | QB and WR +5 | Hail Mary: wider green zone on one throw |
 | Ground & Pound | RB and OL +5 | Lockdown: opponent's next drive can score at most a field goal |
-| Balanced | +2 to every slot | Timeout: stop the clock once |
+| Balanced | +2 to every slot | Timeout: one possession uses half its usual clock |
 | Defensive | D/ST +5 | Takeaway: forced-turnover chance on one opponent drive |
 
 ## 5. The draft
@@ -132,7 +132,7 @@ Each coach-season gets one scheme from the team's tendencies that season (pass r
 ### Structure
 
 - 4 quarters with a game clock. About 11 possessions per team, alternating. A game takes 2 to 3 minutes in real time.
-- Each possession ends in one of: touchdown, field goal, punt, turnover, or end of half.
+- Each possession ends in one of: touchdown, field goal, punt, or turnover.
 - Outcome odds come from offense strength against defense strength.
   - Offense strength: QB 35%, OL 20%, WR 20%, RB 15%, TE 10%, plus scheme bonus.
   - Defense strength: D/ST rating plus scheme bonus.
@@ -147,20 +147,20 @@ Each coach-season gets one scheme from the team's tendencies that season (pass r
    - Defense: Blitz (more sacks and takeaways, gives up more big plays), Cover (fewer big plays), Base (balanced).
 2. Each possession is shown as 3 to 6 short plays on the pixel field, with ball movement and play-by-play text using the drafted players' names. Plays are generated to fit the possession's result.
 3. Clutch moments, at most 3 per game. Triggers: last 2:00 of the 4th quarter or overtime with the score within 8, 4th-and-short in the opponent's half, a goal-line stand. The player picks from 2 or 3 options, then taps a timing meter:
-   - Green zone width scales with the rating of the player involved (QB on throws, RB on runs, K is folded into D/ST for field goals).
+   - Green zone width scales with the rating of the player involved (offense: QB for the Aggressive option, RB for the Conservative option; defense: D/ST for both).
    - Needle speed rises with pressure (time left, score).
    - Green is the best outcome, yellow is neutral, miss or no tap is the worst.
    - In the engine, the "4th-and-short" and "goal-line stand" triggers are represented by a 12% "big moment" chance per possession from the 2nd quarter on, alongside the late-and-close trigger.
    - Option outcomes: on offense, Aggressive is green TD / yellow punt / miss turnover, and Conservative is green FG / yellow FG / miss punt. On defense, Aggressive is the gamble (green takeaway, otherwise touchdown allowed), and Conservative is green stop / yellow FG allowed / miss touchdown allowed.
 4. Coach power: one button, usable once per game at the start of a possession on the side of the ball its scheme applies to. Only one power affects a given possession.
    - Hail Mary (Air Raid) also raises touchdown odds for that possession, and its wider green zone applies only to the throw (Aggressive) option.
-   - Powers that change possession odds (Takeaway, Timeout) do not change a clutch moment's result; Lockdown still caps a clutch touchdown at a field goal.
+   - A clutch moment's result replaces the possession's rolled result, so Takeaway's odds boost does not change it; Lockdown still caps a clutch touchdown at a field goal, and Timeout still shortens the possession's clock.
 5. Speed controls: 1x, 2x, and skip-to-next-decision.
 
 ### Determinism and replay checking
 
 - The engine uses a seeded pseudo-random generator. The same teams, seed and inputs always produce the same result.
-- Inputs recorded per game: each call (possession index, choice), each clutch moment (id, choice, meter value 0 to 1, time from prompt to tap), coach power use (possession index).
+- Inputs recorded per game: an ordered list of decisions, one per prompt the game issued. A call decision is `{ kind: 'call', call, power }` (power is a boolean, so coach power use rides on the call); a clutch decision is `{ kind: 'clutch', option, meter (0 to 1 or null), tapMs (or null) }`. A decision's position in the list identifies its possession or clutch moment.
 - The opponent's calls come from a simple computer policy driven by the same seed.
 - On submit, the server re-runs `simulate` with the stored teams, server-issued seed and submitted inputs. The game counts only if the replayed result matches. Meter values must be within 0 to 1 and tap times must be humanly plausible (at least 120 ms).
 
