@@ -9,6 +9,7 @@ from .fetch import RawData
 from .players import rate_qbs, rate_rbs, rate_tes, rate_wrs
 from .statline import stat_line
 from .teams import city_label, short_year, team_colors
+from .strength import team_rating
 from .teamseasons import team_seasons
 from .tiers import assign_tiers_and_prices
 from .units import coach_cards, dst_cards, ol_cards
@@ -16,7 +17,6 @@ from .units import coach_cards, dst_cards, ol_cards
 SLOT_ORDER = ["QB", "RB", "WR", "TE", "OL", "DST", "COACH"]
 DATA_DIR = Path(__file__).resolve().parents[1]
 ROSTER_VOLUME = {"QB": "attempts", "RB": "carries", "WR": "receptions", "TE": "receptions"}
-OFFENSE_WEIGHTS = {"QB": 0.35, "OL": 0.2, "WR": 0.2, "RB": 0.15, "TE": 0.1}
 
 
 def _to_card(row: dict) -> dict:
@@ -41,9 +41,8 @@ def _to_card(row: dict) -> dict:
 
 
 def _team_rating(card_ids: dict[str, str], by_id: dict[str, dict]) -> float:
-    rating = {slot: by_id[cid]["rating"] for slot, cid in card_ids.items()}
-    offense = sum(weight * rating[slot] for slot, weight in OFFENSE_WEIGHTS.items())
-    return round((offense + rating["DST"]) / 2 + (rating["COACH"] - 70) / 10, 1)
+    ratings = {slot: by_id[cid]["rating"] for slot, cid in card_ids.items()}
+    return team_rating(ratings, by_id[card_ids["COACH"]]["scheme"])
 
 
 def build(raw: RawData) -> tuple[list[dict], list[dict]]:
