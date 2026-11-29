@@ -13,8 +13,8 @@ def test_player_lines():
 def test_unit_and_coach_lines():
     assert stat_line("OL", {"yards_per_carry": 4.56, "sack_rate": 0.051}) == "4.6 YPC | 5.1% SACK RATE"
     assert stat_line("DST", {"points_against": 165, "takeaways": 49.0}) == "165 PTS ALLOWED | 49 TAKEAWAYS"
-    assert stat_line("COACH", {"wins": 12, "losses": 4, "ties": 0, "points_for": 333, "points_against": 141}) == "12-4 | +192 PT DIFF"
-    assert stat_line("COACH", {"wins": 8, "losses": 7, "ties": 1, "points_for": 300, "points_against": 310}) == "8-7-1 | -10 PT DIFF"
+    assert stat_line("COACH", {"coach_wins": 12, "coach_losses": 4, "coach_ties": 0, "coach_points_for": 333, "coach_points_against": 141}) == "12-4 | +192 PT DIFF"
+    assert stat_line("COACH", {"coach_wins": 8, "coach_losses": 7, "coach_ties": 1, "coach_points_for": 300, "coach_points_against": 310}) == "8-7-1 | -10 PT DIFF"
 
 
 def test_unknown_slot_raises():

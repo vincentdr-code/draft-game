@@ -35,7 +35,23 @@ def team_results(schedules: pl.DataFrame) -> pl.DataFrame:
         .first()
         .select(["season", "team", "coach"])
     )
-    return results.join(coaches, on=["season", "team"], how="left").sort(["season", "team"])
+    coach_results = (
+        games.join(coaches, on=["season", "team", "coach"], how="inner")
+        .group_by(["season", "team"])
+        .agg(
+            pl.len().alias("coach_games"),
+            (pl.col("pf") > pl.col("pa")).sum().alias("coach_wins"),
+            (pl.col("pf") < pl.col("pa")).sum().alias("coach_losses"),
+            (pl.col("pf") == pl.col("pa")).sum().alias("coach_ties"),
+            pl.col("pf").sum().alias("coach_points_for"),
+            pl.col("pa").sum().alias("coach_points_against"),
+        )
+    )
+    return (
+        results.join(coaches, on=["season", "team"], how="left")
+        .join(coach_results, on=["season", "team"], how="left")
+        .sort(["season", "team"])
+    )
 
 
 def _epa_allowed(team_weekly: pl.DataFrame) -> pl.DataFrame:
@@ -82,4 +98,6 @@ def team_seasons(team_stats: pl.DataFrame, team_weekly: pl.DataFrame, schedules:
         (pl.col("special_teams_tds") / pl.col("games")).alias("st_tds_per_game"),
         ((pl.col("wins") + 0.5 * pl.col("ties")) / pl.col("games")).alias("win_pct"),
         ((pl.col("points_for") - pl.col("points_against")) / pl.col("games")).alias("pd_per_game"),
+        ((pl.col("coach_wins") + 0.5 * pl.col("coach_ties")) / pl.col("coach_games")).alias("coach_win_pct"),
+        ((pl.col("coach_points_for") - pl.col("coach_points_against")) / pl.col("coach_games")).alias("coach_pd_per_game"),
     ).sort(["season", "team"])

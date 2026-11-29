@@ -14,7 +14,7 @@ def stat_line(slot: str, row: dict) -> str:
     if slot == "DST":
         return f"{_n(row['points_against'])} PTS ALLOWED | {_n(row['takeaways'])} TAKEAWAYS"
     if slot == "COACH":
-        record = f"{row['wins']}-{row['losses']}" + (f"-{row['ties']}" if row["ties"] else "")
-        diff = int(round(row["points_for"] - row["points_against"]))
+        record = f"{row['coach_wins']}-{row['coach_losses']}" + (f"-{row['coach_ties']}" if row["coach_ties"] else "")
+        diff = int(round(row["coach_points_for"] - row["coach_points_against"]))
         return f"{record} | {diff:+d} PT DIFF"
     raise ValueError(f"Unknown slot {slot!r}")

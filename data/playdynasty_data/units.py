@@ -11,7 +11,8 @@ DST_METRICS = {
     "pa_per_game": -0.4, "epa_allowed_per_play": -0.3, "takeaways_per_game": 0.2,
     "sacks_per_game": 0.05, "st_tds_per_game": 0.05,
 }
-COACH_METRICS = {"win_pct": 0.6, "pd_per_game": 0.4}
+# Coach-only columns: the coach's own games, not the whole team season.
+COACH_METRICS = {"coach_win_pct": 0.6, "coach_pd_per_game": 0.4}
 
 PASS_Z_CUTOFF = 0.75
 DEFENSIVE_MAX_DEF_RANK = 6
