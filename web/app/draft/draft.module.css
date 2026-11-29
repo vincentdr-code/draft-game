@@ -8,6 +8,7 @@
 .slot { border: 2px solid #3a3a6a; padding: 6px 8px; font-size: 8px; color: #9aa; }
 .slotCurrent { border-color: var(--pink); color: var(--pink); box-shadow: 0 0 8px var(--pink); }
 .slotDone { border-color: var(--blue); color: var(--blue); }
+button.slot { font-family: inherit; background: transparent; cursor: pointer; }
 .prompt { font-size: 12px; margin: 8px 0 16px; color: var(--text); }
 .row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
 .actions { display: flex; gap: 12px; justify-content: center; margin-top: 20px; }
