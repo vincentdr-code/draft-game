@@ -41,7 +41,10 @@ export function gradeMeter(zone: MeterZone, meter: number | null): MeterGrade {
   return 'MISS';
 }
 
-/** One rng draw (the shared center). Offense: QB drives AGGRESSIVE, RB drives CONSERVATIVE. Defense: D/ST for both. */
+/**
+ * One rng draw (the shared center). Offense: QB drives AGGRESSIVE, RB drives CONSERVATIVE. Defense: D/ST for both.
+ * The bonus applies only to the offense AGGRESSIVE (QB) zone; the offense CONSERVATIVE (RB) zone and both defense zones get no bonus.
+ */
 export function makeZones(
   rng: Rng,
   humanTeam: Team,
@@ -49,13 +52,13 @@ export function makeZones(
   bonus: number,
 ): Record<ClutchOption, MeterZone> {
   const center = 0.3 + 0.5 * rng.next();
-  const zone = (rating: number): MeterZone => {
-    const green = greenHalfWidth(rating, bonus);
+  const zone = (rating: number, zoneBonus = 0): MeterZone => {
+    const green = greenHalfWidth(rating, zoneBonus);
     return { center, green, yellow: green + YELLOW_EXTRA };
   };
   if (humanSide === 'offense') {
     return {
-      AGGRESSIVE: zone(effectiveRating(humanTeam, 'QB')),
+      AGGRESSIVE: zone(effectiveRating(humanTeam, 'QB'), bonus),
       CONSERVATIVE: zone(effectiveRating(humanTeam, 'RB')),
     };
   }

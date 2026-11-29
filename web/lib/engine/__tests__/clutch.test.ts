@@ -49,4 +49,16 @@ describe('makeZones', () => {
     expect(zones.AGGRESSIVE.center).toBeGreaterThanOrEqual(0.3);
     expect(zones.AGGRESSIVE.center).toBeLessThanOrEqual(0.8);
   });
+  it('applies the bonus only to the offense AGGRESSIVE (QB) zone', () => {
+    const team = makeTeam('A', 70); // BALANCED: QB 72, RB 72
+    const zones = makeZones(createRng(1), team, 'offense', 0.05);
+    expect(zones.AGGRESSIVE.green).toBeCloseTo(greenHalfWidth(72) + 0.05);
+    expect(zones.CONSERVATIVE.green).toBeCloseTo(greenHalfWidth(72));
+  });
+  it('gives no bonus to either defense zone', () => {
+    const team = makeTeam('A', 70); // D/ST 70 + 2 = 72
+    const zones = makeZones(createRng(1), team, 'defense', 0.05);
+    expect(zones.AGGRESSIVE.green).toBeCloseTo(greenHalfWidth(72));
+    expect(zones.CONSERVATIVE.green).toBeCloseTo(greenHalfWidth(72));
+  });
 });
