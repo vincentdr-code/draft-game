@@ -77,6 +77,9 @@ export class Game {
   private readonly teams: Record<Side, Team>;
 
   constructor(teams: Record<Side, Team>, seed: number) {
+    if (!Number.isInteger(seed) || seed < 0 || seed > 2 ** 32 - 1) {
+      throw new GameError(`seed ${seed} must be an integer in [0, 2**32 - 1]`);
+    }
     assertValidTeam(teams.human);
     assertValidTeam(teams.opponent);
     // Own copy, so a caller editing a team mid-game cannot make live play differ from replay.

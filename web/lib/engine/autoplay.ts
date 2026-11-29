@@ -4,14 +4,15 @@ import type { Decision, GameResult, Pending, Team } from './types';
 
 export type Policy = (p: Pending, driver: Rng) => Decision;
 
+export const TYPICAL_TAP_MS = 300;
+
 /** Random calls, power 30% of the time when available, random clutch option and a random meter tap. */
 export const randomPolicy: Policy = (p, driver) =>
   p.kind === 'call'
     ? { kind: 'call', call: driver.pick(p.options), power: p.powerAvailable && driver.chance(0.3) }
-    : { kind: 'clutch', option: driver.pick(p.options), meter: driver.next(), tapMs: 300 };
+    : { kind: 'clutch', option: driver.pick(p.options), meter: driver.next(), tapMs: TYPICAL_TAP_MS };
 
 export const DEFAULT_TAP_ERROR = 0.2;
-export const TYPICAL_TAP_MS = 300;
 
 /** Random calls and clutch options; taps land within +/-tapError of the zone center, like a decent human. */
 export function decentPolicy(tapError = DEFAULT_TAP_ERROR): Policy {

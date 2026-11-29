@@ -14,6 +14,12 @@ const defaultCall = (offense: string): Decision => ({
 });
 
 describe('Game', () => {
+  it('rejects seeds that are not uint32 integers', () => {
+    for (const seed of [1.5, NaN, -1, 2 ** 32]) {
+      expect(() => new Game({ human: makeTeam('A', 70), opponent: makeTeam('B', 70) }, seed)).toThrow(GameError);
+    }
+  });
+
   it('keeps its own copy of the teams', () => {
     const { inputs, result } = autoPlay(human, opponent, 5);
     const mutable = structuredClone(human);

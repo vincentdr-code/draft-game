@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Draft Game (web)
 
-## Getting Started
+An all-time football draft browser game. Draft a team of legends, pick a coach scheme, and play a simulated game against an opponent. Fan-made; not affiliated with the NFL.
 
-First, run the development server:
+## Engine
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The game logic lives in `lib/engine` and has no UI dependencies. Import everything from `lib/engine` (its `index.ts`).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Loop: create a `Game`, then repeat `pending()` (what the game needs next: a call or a clutch moment), `apply(decision)`, until `pending()` returns nothing, then read `result()`.
+- `simulate` replays a game from a seed plus an ordered list of decisions.
+- `autoPlay` plays a whole game with a policy (bots, balance testing).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - start the dev server
+- `npm test` - run the test suite
+- `npm run lint` - lint
+- `npm run balance` - run the balance simulation
+- `npm run build` - production build
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploys on Railway.

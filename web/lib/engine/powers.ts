@@ -9,6 +9,14 @@ export const POWER_SIDE: Record<Scheme, 'offense' | 'defense'> = {
   DEFENSIVE: 'defense', // Takeaway
 };
 
+/** Player-facing name of each scheme's coach power. */
+export const POWER_NAMES: Readonly<Record<Scheme, string>> = Object.freeze({
+  AIR_RAID: 'Hail Mary',
+  GROUND_POUND: 'Lockdown',
+  BALANCED: 'Timeout',
+  DEFENSIVE: 'Takeaway',
+});
+
 export function powerEffect(scheme: Scheme): { mods: DriveModifiers; meterBonus: number } {
   switch (scheme) {
     case 'AIR_RAID':

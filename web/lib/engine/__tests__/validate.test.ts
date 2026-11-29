@@ -37,4 +37,15 @@ describe('assertValidTeam', () => {
     delete (team.cards.COACH as { scheme?: unknown }).scheme;
     expect(() => assertValidTeam(team)).toThrow(GameError);
   });
+
+  it('throws GameError for an unknown COACH scheme', () => {
+    const team = fresh();
+    (team.cards.COACH as { scheme?: string }).scheme = 'NOPE';
+    expect(() => assertValidTeam(team)).toThrow(GameError);
+  });
+
+  it('throws GameError when the team has no cards', () => {
+    expect(() => assertValidTeam({ id: 'X' } as unknown as Team)).toThrow(GameError);
+    expect(() => assertValidTeam(null as unknown as Team)).toThrow(GameError);
+  });
 });

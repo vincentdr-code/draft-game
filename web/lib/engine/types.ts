@@ -1,7 +1,8 @@
 export const SLOTS = ['QB', 'RB', 'WR', 'TE', 'OL', 'DST', 'COACH'] as const;
 export type Slot = (typeof SLOTS)[number];
 
-export type Scheme = 'AIR_RAID' | 'GROUND_POUND' | 'BALANCED' | 'DEFENSIVE';
+export const SCHEMES = ['AIR_RAID', 'GROUND_POUND', 'BALANCED', 'DEFENSIVE'] as const;
+export type Scheme = (typeof SCHEMES)[number];
 
 export interface EngineCard {
   id: string;
