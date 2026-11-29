@@ -5,15 +5,8 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1795984717741,
-      "tag": "0000_chemical_the_hunter",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1795985680624,
-      "tag": "0001_fresh_doorman",
+      "when": 1795986888779,
+      "tag": "0000_fancy_bastion",
       "breakpoints": true
     }
   ]

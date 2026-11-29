@@ -43,6 +43,7 @@ CREATE TABLE "drafts" (
 	"round" integer DEFAULT 0 NOT NULL,
 	"cap_left" integer NOT NULL,
 	"budget" integer NOT NULL,
+	"min_prices" jsonb NOT NULL,
 	"reroll_used" boolean DEFAULT false NOT NULL,
 	"options" jsonb NOT NULL,
 	"picks" jsonb NOT NULL,
@@ -81,4 +82,5 @@ ALTER TABLE "market_prices" ADD CONSTRAINT "market_prices_card_id_cards_id_fk" F
 ALTER TABLE "teams" ADD CONSTRAINT "teams_player_id_players_id_fk" FOREIGN KEY ("player_id") REFERENCES "public"."players"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "teams" ADD CONSTRAINT "teams_draft_id_drafts_id_fk" FOREIGN KEY ("draft_id") REFERENCES "public"."drafts"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "cards_pool_idx" ON "cards" USING btree ("slot","draftable","tier");--> statement-breakpoint
-CREATE INDEX "drafts_player_status_idx" ON "drafts" USING btree ("player_id","status");
+CREATE INDEX "drafts_player_status_idx" ON "drafts" USING btree ("player_id","status");--> statement-breakpoint
+CREATE UNIQUE INDEX "drafts_one_active_per_player" ON "drafts" USING btree ("player_id") WHERE status = 'active';

@@ -1,5 +1,5 @@
 {
-  "id": "bf448c96-3b80-4f47-a2e6-2f14967f7da4",
+  "id": "114c69d1-6691-490d-ac17-06b465b291aa",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -305,6 +305,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "min_prices": {
+          "name": "min_prices",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
         "reroll_used": {
           "name": "reroll_used",
           "type": "boolean",
@@ -363,6 +369,22 @@
             }
           ],
           "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "drafts_one_active_per_player": {
+          "name": "drafts_one_active_per_player",
+          "columns": [
+            {
+              "expression": "player_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "status = 'active'",
           "concurrently": false,
           "method": "btree",
           "with": {}
