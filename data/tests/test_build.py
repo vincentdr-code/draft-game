@@ -1,0 +1,70 @@
+import json
+
+from playdynasty_data.build import SLOT_ORDER, build, make_fixture, write_json
+from playdynasty_data.units import SCHEMES
+
+REQUIRED = {"id", "slot", "name", "fullName", "season", "team", "cityLabel", "rating", "tier",
+            "basePrice", "statLine", "colors", "draftable"}
+
+
+def test_cards_have_the_full_shape(raw):
+    cards, _ = build(raw)
+    assert cards
+    ids = [c["id"] for c in cards]
+    assert len(ids) == len(set(ids))
+    for c in cards:
+        assert REQUIRED <= set(c), c["id"]
+        assert "z" not in c
+        assert c["slot"] in SLOT_ORDER
+        assert 40 <= c["rating"] <= 99
+        assert c["tier"] in ("S", "A", "B", "C")
+        if c["slot"] == "COACH":
+            assert c["scheme"] in SCHEMES
+        else:
+            assert "scheme" not in c
+
+
+def test_ineligible_players_only_appear_on_champion_rosters(raw):
+    cards, champions = build(raw)
+    by_id = {c["id"]: c for c in cards}
+    assert "QB-2000-BALQB2" not in by_id  # backup QB, not a champion starter
+    sharpe = by_id["TE-2000-BALTE"]
+    assert sharpe["draftable"] is False
+    assert champions[0]["cards"]["TE"] == "TE-2000-BALTE"
+
+
+def test_champion_record(raw):
+    cards, champions = build(raw)
+    assert len(champions) == 1
+    champ = champions[0]
+    assert champ["id"] == "CHAMP-2000-BAL"
+    assert champ["name"] == "Baltimore '00"
+    assert champ["title"] == "Super Bowl XXXV champions"
+    assert set(champ["cards"]) == set(SLOT_ORDER)
+    assert champ["cards"]["DST"] == "DST-2000-BAL"
+    ids = {c["id"] for c in cards}
+    assert set(champ["cards"].values()) <= ids
+    assert 40 <= champ["teamRating"] <= 99
+
+
+def test_labels_and_order(raw):
+    cards, _ = build(raw)
+    by_id = {c["id"]: c for c in cards}
+    assert by_id["QB-2000-LAQB"]["cityLabel"] == "St. Louis"
+    assert by_id["OL-2000-LV"]["cityLabel"] == "Oakland"
+    slots = [c["slot"] for c in cards]
+    assert slots == sorted(slots, key=SLOT_ORDER.index)
+
+
+def test_fixture_keeps_champion_cards(raw):
+    cards, champions = build(raw)
+    fx_cards, fx_champs = make_fixture(cards, champions, seasons=(2000,), per_slot=2)
+    ids = {c["id"] for c in fx_cards}
+    assert set(fx_champs[0]["cards"].values()) <= ids
+
+
+def test_write_json_round_trips(tmp_path, raw):
+    cards, _ = build(raw)
+    path = tmp_path / "cards.json"
+    write_json(path, cards)
+    assert json.loads(path.read_text(encoding="utf-8")) == cards
