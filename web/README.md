@@ -1,6 +1,6 @@
-# Draft Game (web)
+# PlayDynasty (web)
 
-An all-time football draft browser game. Draft a team of legends, pick a coach scheme, and play a simulated game against an opponent. Fan-made; not affiliated with the NFL.
+An all-time football draft browser game. Draft a team of legends under a moving salary cap, then play interactive games against real champion teams (Champions Gauntlet) or other players' teams (Shuffle). Fan-made; not affiliated with the NFL.
 
 ## Engine
 

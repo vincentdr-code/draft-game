@@ -1,12 +1,12 @@
-# All-Time Draft Game: Design
+# PlayDynasty: Design
 
-Date: 2026-11-29
-Status: approved in brainstorming, awaiting spec review
-Working title: draft-game
+Date: 2026-11-29 (updated after Plan 1)
+Status: approved; Plan 1 (skeleton and engine) built
+Name: PlayDynasty (repository: draft-game)
 
 ## 1. Summary
 
-A browser game where players draft an all-time football team of real player-seasons (1999 to 2025) under a salary cap whose prices move every week, then play interactive, arcade-style games against other players' saved teams in a Gauntlet. Each run produces a shareable retro newspaper recap.
+A browser game where players draft an all-time football team of real player-seasons (1999 to 2025) under a salary cap whose prices move every week, then play interactive, arcade-style games against real Super Bowl champion teams in the Champions Gauntlet, or against other players' drafted teams in Shuffle mode. Each run produces a shareable retro newspaper recap.
 
 The game is a general-manager game, not a play-calling game. That separates it from 2mindrills.com, which is a daily play-calling game with a draft side mode.
 
@@ -38,9 +38,9 @@ One Next.js app on Railway with one Postgres database.
 
 | Piece | Built with | Responsibility |
 |---|---|---|
-| Menus and screens | Next.js (App Router), React | Home, draft, Gauntlet hub, leaderboard, market, recap pages, About |
+| Menus and screens | Next.js (App Router), React | Home, draft, mode select (Champions Gauntlet, Shuffle), leaderboards, market, recap pages, About |
 | Game screen | Phaser 3, mounted inside one React page | Pixel field, ball movement, play-by-play text, call cards, timing meter, coach power button, scoreboard |
-| Game engine | Plain TypeScript package (`lib/engine`), no browser or server dependencies | Seeded, deterministic simulation. Used by Phaser for display and by the server for replay checks |
+| Game engine | Plain TypeScript package (`lib/engine`), no browser or server dependencies | Seeded, deterministic simulation. Runs on the server, which resolves each possession; the browser only animates results and never holds the seed. Stored seeds and decisions let any game be replayed for audits and recaps |
 | Server routes | Next.js route handlers | Start draft, make pick, reroll, save team, get next opponent, submit game, leaderboard, recap data |
 | Weekly market job | Railway cron service running a Node script | Reprices all cards every Monday |
 | Data build | Python script (`data/`), run offline | nflverse data to cards, ratings, tiers, prices, schemes, loaded into Postgres |
@@ -49,7 +49,7 @@ Repository layout: `web/` holds the Next.js app (engine in `web/lib/engine`), `d
 
 Boundaries:
 
-- React and Phaser talk only through a small bridge: React passes `{ teamA, teamB, seed }` into the Phaser scene and receives `{ inputs, result }` back by event. Phaser never calls the server.
+- React and Phaser talk only through a small bridge: React sends each decision to the server, receives that possession's result and the next prompt, and passes them to the Phaser scene to animate. Phaser never calls the server directly.
 - The engine knows nothing about modes. Its contract is `simulate(teamA, teamB, seed, inputs) -> GameResult`. Modes only choose opponents and order.
 - If Phaser proves unnecessary, the game screen can be rewritten in React without touching the engine or the server.
 
@@ -157,23 +157,41 @@ Each coach-season gets one scheme from the team's tendencies that season (pass r
    - A clutch moment's result replaces the possession's rolled result, so Takeaway's odds boost does not change it; Lockdown still caps a clutch touchdown at a field goal, and Timeout still shortens the possession's clock.
 5. Speed controls: 1x, 2x, and skip-to-next-decision.
 
-### Determinism and replay checking
+### Determinism and server-resolved play
 
 - The engine uses a seeded pseudo-random generator. The same teams, seed and inputs always produce the same result.
 - Inputs recorded per game: an ordered list of decisions, one per prompt the game issued. A call decision is `{ kind: 'call', call, power }` (power is a boolean, so coach power use rides on the call); a clutch decision is `{ kind: 'clutch', option, meter (0 to 1 or null), tapMs (or null) }`. A decision's position in the list identifies its possession or clutch moment.
 - The opponent's calls come from a simple computer policy driven by the same seed.
-- On submit, the server re-runs `simulate` with the stored teams, server-issued seed and submitted inputs. The game counts only if the replayed result matches. Meter values must be within 0 to 1 and tap times must be humanly plausible (at least 120 ms).
+- The server holds the seed and the live `Game`. The browser sends one decision at a time; the server applies it and returns that possession's result plus the next prompt. Because the browser never knows the seed, it cannot try calls offline to find the best one.
+- For clutch moments the browser reports only the tap time. The server works out where the needle was from the tap time, a needle speed that rises with pressure, and a starting position drawn from the seed, so a client cannot report a perfect needle position. (This replaces the engine's current client-reported `meter` value in Plan 4.)
+- Tap times must be humanly plausible (at least 120 ms) and within the clutch timer.
+- The seed and the decision list are stored, so any game can be replayed exactly with `simulate` for audits, disputes and recaps.
 
-## 8. Gauntlet (first version) and Season (later)
+## 8. Game modes
 
-- A finished draft becomes a saved team: 7 cards and the prices paid.
-- Run: play one opponent at a time until the first loss. Score is the number of wins.
-- Matchmaking: opponents are other players' saved teams from completed runs, grouped into strength bands by team rating. Each win moves the player up one band.
-- Cold start: when a band has fewer than 20 saved teams, it is filled with bot teams drafted by the same draft code using a simple greedy-with-randomness policy. Bot teams are labeled as bots.
-- A player's own teams are never chosen as their opponents.
+A finished draft becomes a saved team: 7 cards and the prices paid. The player then picks a mode. Opponents are always shown by name on the scoreboard and in the play-by-play (for example "BALTIMORE '00"), never as a generic "rival".
+
+### Champions Gauntlet (main mode, first version)
+
+- Opponents are the real Super Bowl champion teams from the 1999 to 2025 seasons (27 teams), each built from its own season: the starting QB (most pass attempts), RB (most carries), WR and TE (most targets at each), plus that season's OL unit, D/ST unit and head coach. Champion roster cards are exempt from the draft eligibility minimums and are rated the same way as all other cards.
+- A run is 8 games in rising difficulty: 7 champions drawn at random for the run and ordered from weakest to strongest by team rating, then the strongest champion of all as the final game.
+- The run ends at the first loss. Score is the number of wins. Winning all 8 earns the DYNASTY title on the recap and leaderboard.
+- Works from day one with no other players, so it needs no bot teams.
 - Leaderboards: weekly (resets Monday with the market) and all-time, ranked by wins, then by point differential.
-- Unlimited drafts and runs.
-- Season mode later: a schedule of 10 games against saved teams plus a playoff bracket, using the same engine, saved teams and replay checking. Nothing in this design blocks it.
+
+### Shuffle (second mode, first version)
+
+- Opponents are other players' saved teams, shown by the drafter's display name (for example "MIKE'S DYNASTY").
+- Run: play one opponent at a time until the first loss. Score is the number of wins.
+- Matchmaking: saved teams from completed runs are grouped into strength bands by team rating. Each win moves the player up one band. A player's own teams are never chosen.
+- Cold start: when a band has fewer than 20 saved teams, it is filled with bot teams drafted by the same draft code. Bot teams are labeled as bots.
+- Separate weekly and all-time leaderboards.
+
+### Season (later)
+
+- A schedule of 10 games plus a playoff bracket against champions or saved teams, using the same engine and saved teams. Nothing in this design blocks it.
+
+Unlimited drafts and runs in every mode.
 
 ## 9. Recaps and sharing
 
@@ -189,8 +207,9 @@ Each coach-season gets one scheme from the team's tendencies that season (pass r
 2. Apply eligibility rules.
 3. Compute ratings per season and position, then tiers and base prices.
 4. Assign coach schemes.
-5. Attach display data: city or region label, year, approximate neon team colors, stat line.
-6. Load into Postgres (idempotent: re-running replaces the cards table contents for the given seasons).
+5. Build the 27 champion rosters (see section 8) and label each with its title, for example "Super Bowl XXXV champions".
+6. Attach display data: city or region label, year, approximate neon team colors, stat line.
+7. Load into Postgres (idempotent: re-running replaces the cards table contents for the given seasons).
 
 Run once at launch and once a year after each season. nflverse and FTN data are credited on the About page as their licenses require.
 
@@ -203,15 +222,16 @@ Run once at launch and once a year after each season. nflverse and FTN data are 
 | `market_prices` | card id, week, price |
 | `card_stats` | card id, week, offers, picks |
 | `drafts` | id, player, slot order, current round, options dealt, reroll used, status |
+| `champions` | id, season, city label, title label, 7 card ids, team rating |
 | `teams` | id, player (or bot), 7 card ids, prices paid, team rating |
-| `runs` | id, team, wins, status, started at, ended at |
-| `games` | id, run, opponent team, seed, inputs, result, verified |
+| `runs` | id, team, mode (champions or shuffle), opponent list, wins, status, started at, ended at |
+| `games` | id, run, opponent (champion or team), seed (server only), decisions, result, status |
 | `recaps` | id, run, headline, payload for the page and image |
 
 ## 11. Error handling
 
-- Replay mismatch: the game does not count; the player sees a short message and can start a new run.
-- Connection drop during a game: inputs are kept in the browser's local storage and re-submitted when the connection returns.
+- Invalid decision: the server rejects it with a short message and the game stays at the current prompt.
+- Connection drop during a game: the server keeps the live game; the browser reconnects and resumes at the current prompt. A prompt left unanswered past its timer takes the default call.
 - Connection drop during a draft: the draft resumes from server state.
 - Phaser errors: a React error boundary around the game screen shows a retry screen.
 - Display names: length limits and a profanity filter.
@@ -232,13 +252,14 @@ Run once at launch and once a year after each season. nflverse and FTN data are 
 - Neon colors are approximations, not exact team colors.
 - Real player and coach names appear only with their factual season stats.
 - Disclaimer in the footer and on the About page: not affiliated with, endorsed or sponsored by the NFL, its teams, its players or the NFL Players Association.
-- "NFL" is not used in the game's name.
-- No ads, payments or other monetization until a lawyer has reviewed player and coach name use, team references and colors.
+- "NFL" and "Super Bowl" are not used in the game's name (PlayDynasty), logo or mode names.
+- "Super Bowl" appears only as a factual description of a real team's season (for example "Baltimore '00, Super Bowl XXXV champions"), the same way 2mindrills.com uses it in its drive histories. The footer notice names it: "NFL, Super Bowl, team names and player names are trademarks or property of their respective owners and are used only to identify real teams and seasons."
+- No ads, payments or other monetization until a lawyer has reviewed player and coach name use, team references, colors and "Super Bowl" references.
 
 ## 14. Open items to settle during planning
 
-- Anti-cheat protocol, before the game-screen and server plan. The Plan 1 engine review found two gaps that replay checking cannot catch: a client that knows the seed can try every call offline and pick the best one, and the meter value is reported by the client rather than derived from the tap time. Options: the server resolves each possession and reveals results as the game is played (client never holds the seed), per-possession seeds derived from a server secret and revealed after each decision, or accept a casual leaderboard.
 - Whether schemes should feel more distinct: in balance runs every scheme wins 50–51% against Balanced at equal ratings.
-- Final game name.
+- Champions Gauntlet run length (proposed: 8 games) and whether the final game is always the strongest champion.
+- Domain and social handles for PlayDynasty.
 - Exact rating weights per position, tuned during the data build.
 - Market constant `k`, tuned during balance testing.
