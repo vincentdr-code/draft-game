@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { DraftView } from '@/lib/draft/view';
 import { ArcadeCard } from './ArcadeCard';
 import styles from './draft.module.css';
@@ -23,6 +23,18 @@ export default function DraftPage() {
   const [view, setView] = useState<DraftView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const focusRef = useRef<HTMLParagraphElement | HTMLHeadingElement | null>(null);
+  const seenKey = useRef<string | null>(null);
+  const round = view?.round ?? null;
+  const currentSlot = view?.currentSlot ?? null;
+  const rerollAvailable = view?.rerollAvailable ?? null;
+
+  useEffect(() => {
+    // After a pick or reroll, move focus to the prompt (not on first load).
+    const key = round === null ? null : `${round}:${currentSlot}:${rerollAvailable}`;
+    if (key !== null && seenKey.current !== null && seenKey.current !== key) focusRef.current?.focus();
+    seenKey.current = key;
+  }, [round, currentSlot, rerollAvailable]);
 
   useEffect(() => {
     let alive = true;
@@ -65,7 +77,7 @@ export default function DraftPage() {
             <div className={styles.capFill} style={{ width: `${(view.capLeft / view.cap) * 100}%` }} />
           </div>
         </div>
-        <div className={styles.slots} aria-label="Draft order">
+        <div className={styles.slots} role="group" aria-label="Draft order">
           {view.slotOrder.map((slot) => (
             <span
               key={slot}
@@ -79,14 +91,17 @@ export default function DraftPage() {
 
       {view.status === 'active' && view.currentSlot && (
         <>
-          <p className={styles.prompt}>PICK YOUR {SLOT_LABEL[view.currentSlot] ?? view.currentSlot}</p>
+          <p ref={focusRef} tabIndex={-1} aria-live="polite" className={styles.prompt}>
+            PICK YOUR {SLOT_LABEL[view.currentSlot] ?? view.currentSlot}
+          </p>
           <div className={styles.row}>
             {view.options.map((o) => (
               <ArcadeCard
                 key={o.id}
                 card={o}
                 price={o.price}
-                disabled={busy || !o.affordable}
+                overBudget={!o.affordable}
+                busy={busy}
                 onPick={() => run(() => send(`/api/drafts/${view.id}/pick`, { cardId: o.id }))}
               />
             ))}
@@ -106,7 +121,9 @@ export default function DraftPage() {
 
       {view.status === 'complete' && (
         <div className={styles.summary}>
-          <h2>TEAM COMPLETE</h2>
+          <h2 ref={focusRef} tabIndex={-1} aria-live="polite">
+            TEAM COMPLETE
+          </h2>
           <div className={styles.rating}>TEAM {view.teamRating?.toFixed(1)}</div>
           <p className={styles.prompt}>SPENT ${spent} OF ${view.cap}</p>
           <div className={styles.actions}>

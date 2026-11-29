@@ -26,8 +26,12 @@ button.slot { font-family: inherit; background: transparent; cursor: pointer; }
   box-shadow: 0 0 14px var(--card-a) inset, 0 0 10px var(--card-a);
 }
 button.card { cursor: pointer; }
-button.card:hover:not(:disabled) { transform: translateY(-3px); }
-button.card:disabled { opacity: 0.35; cursor: not-allowed; }
+button.card:hover:not(:disabled):not([aria-disabled="true"]) { transform: translateY(-3px); }
+button.card:disabled { opacity: 0.4; cursor: not-allowed; }
+button.card[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+.overBudget { margin: 6px 9px 0; display: inline-block; padding: 3px 5px; font-size: 7px; color: #0b0b1e; background: #ff5a5a; }
+.prompt:focus, .summary h2:focus { outline: none; }
+.prompt:focus-visible, .summary h2:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
 .cardTop { display: flex; justify-content: space-between; padding: 9px; font-size: 9px; color: var(--card-c); }
 .photo { margin: 0 9px; height: 92px; background: #15153a; display: flex; align-items: flex-end; justify-content: center; border: 3px solid var(--card-b); }
 .silhouette { width: 36px; height: 72px; background: var(--card-b); box-shadow: 6px 0 0 var(--card-b), -6px 0 0 var(--card-b); }
@@ -43,4 +47,7 @@ button.card:disabled { opacity: 0.35; cursor: not-allowed; }
 .tierB { background: #39d0ff; }
 .tierC { background: #7dff8a; }
 @keyframes blink { 50% { opacity: 0.55; } }
-@media (prefers-reduced-motion: reduce) { .tierS { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .tierS { animation: none; }
+  button.card:hover:not(:disabled):not([aria-disabled="true"]) { transform: none; }
+}
