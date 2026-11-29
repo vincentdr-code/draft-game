@@ -34,3 +34,15 @@ def test_scheme_rule():
     assert out["AIR"] == "AIR_RAID"
     assert out["RUN"] == "GROUND_POUND"
     assert out["T3"] == "BALANCED"
+
+
+def test_short_tenure_coaches_are_not_eligible_and_not_baseline(raw):
+    ts = team_seasons(raw.team_stats, raw.team_weekly, raw.schedules)
+    ts = ts.with_columns(
+        pl.lit(17).alias("games"),
+        pl.when(pl.col("team") == "LV").then(5).otherwise(12).alias("coach_games"),
+    )
+    coach = {r["team"]: r for r in coach_cards(ts).to_dicts()}
+    assert coach["LV"]["eligible"] is False
+    assert all(coach[t]["eligible"] for t in ("BAL", "NYG", "LA"))
+    assert coach["LV"]["rating"] is not None

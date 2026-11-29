@@ -14,6 +14,7 @@ DST_METRICS = {
 # Coach-only columns: the coach's own games, not the whole team season.
 COACH_METRICS = {"coach_win_pct": 0.6, "coach_pd_per_game": 0.4}
 
+COACH_MIN_GAMES = 9  # more than half of a 16/17-game season
 PASS_Z_CUTOFF = 0.75
 DEFENSIVE_MAX_DEF_RANK = 6
 DEFENSIVE_MIN_OFF_RANK = 11
@@ -64,7 +65,11 @@ def assign_schemes(ts: pl.DataFrame) -> pl.DataFrame:
 
 
 def coach_cards(ts: pl.DataFrame) -> pl.DataFrame:
-    df = assign_schemes(ts.filter(pl.col("coach").is_not_null())).with_columns(pl.lit(True).alias("eligible"))
+    # min() with a majority of the team's games keeps tiny synthetic seasons workable; real seasons use 9.
+    min_games = pl.min_horizontal(pl.lit(COACH_MIN_GAMES), pl.col("games") // 2 + 1)
+    df = assign_schemes(ts.filter(pl.col("coach").is_not_null())).with_columns(
+        (pl.col("coach_games") >= min_games).alias("eligible")
+    )
     rated = rate(df, COACH_METRICS)
     return rated.with_columns(
         pl.lit("COACH").alias("slot"),

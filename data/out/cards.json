@@ -108961,8 +108961,8 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
-  "tier": "C",
-  "basePrice": 7
+  "tier": "B",
+  "basePrice": 9
  },
  {
   "id": "COACH-2004-KC",
@@ -111321,8 +111321,8 @@
   },
   "draftable": true,
   "scheme": "DEFENSIVE",
-  "tier": "A",
-  "basePrice": 14
+  "tier": "B",
+  "basePrice": 12
  },
  {
   "id": "COACH-2008-CAR",
@@ -112699,7 +112699,7 @@
    "secondary": "#c9d6e3",
    "accent": "#d8e2ff"
   },
-  "draftable": true,
+  "draftable": false,
   "scheme": "BALANCED",
   "tier": "B",
   "basePrice": 11
@@ -112812,7 +112812,7 @@
   "season": 2010,
   "team": "TB",
   "cityLabel": "Tampa Bay",
-  "rating": 74,
+  "rating": 75,
   "statLine": "10-6 | +23 PT DIFF",
   "colors": {
    "primary": "#ff3b4e",
@@ -112865,6 +112865,26 @@
   "basePrice": 7
  },
  {
+  "id": "COACH-2010-LA",
+  "slot": "COACH",
+  "name": "S. Spagnuolo",
+  "fullName": "Steve Spagnuolo",
+  "season": 2010,
+  "team": "LA",
+  "cityLabel": "St. Louis",
+  "rating": 67,
+  "statLine": "7-9 | -39 PT DIFF",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ffd23a",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
   "id": "COACH-2010-TEN",
   "slot": "COACH",
   "name": "J. Fisher",
@@ -112901,26 +112921,6 @@
   },
   "draftable": true,
   "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 6
- },
- {
-  "id": "COACH-2010-LA",
-  "slot": "COACH",
-  "name": "S. Spagnuolo",
-  "fullName": "Steve Spagnuolo",
-  "season": 2010,
-  "team": "LA",
-  "cityLabel": "St. Louis",
-  "rating": 66,
-  "statLine": "7-9 | -39 PT DIFF",
-  "colors": {
-   "primary": "#2e6bff",
-   "secondary": "#ffd23a",
-   "accent": "#cfe0ff"
-  },
-  "draftable": true,
-  "scheme": "BALANCED",
   "tier": "C",
   "basePrice": 6
  },
@@ -113112,7 +113112,7 @@
   "season": 2010,
   "team": "DEN",
   "cityLabel": "Denver",
-  "rating": 58,
+  "rating": 59,
   "statLine": "3-9 | -77 PT DIFF",
   "colors": {
    "primary": "#ff7a2e",
@@ -113122,7 +113122,7 @@
   "draftable": true,
   "scheme": "AIR_RAID",
   "tier": "C",
-  "basePrice": 5
+  "basePrice": 6
  },
  {
   "id": "COACH-2010-BUF",
@@ -117879,7 +117879,7 @@
    "secondary": "#c98a4a",
    "accent": "#ffe0c8"
   },
-  "draftable": true,
+  "draftable": false,
   "scheme": "BALANCED",
   "tier": "B",
   "basePrice": 10
@@ -117912,7 +117912,7 @@
   "season": 2018,
   "team": "PHI",
   "cityLabel": "Philadelphia",
-  "rating": 72,
+  "rating": 73,
   "statLine": "9-7 | +19 PT DIFF",
   "colors": {
    "primary": "#1fc4a0",
@@ -117921,6 +117921,26 @@
   },
   "draftable": true,
   "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 10
+ },
+ {
+  "id": "COACH-2018-MIN",
+  "slot": "COACH",
+  "name": "M. Zimmer",
+  "fullName": "Mike Zimmer",
+  "season": 2018,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 72,
+  "statLine": "8-7-1 | +19 PT DIFF",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
   "tier": "B",
   "basePrice": 10
  },
@@ -117943,26 +117963,6 @@
   "scheme": "DEFENSIVE",
   "tier": "B",
   "basePrice": 10
- },
- {
-  "id": "COACH-2018-MIN",
-  "slot": "COACH",
-  "name": "M. Zimmer",
-  "fullName": "Mike Zimmer",
-  "season": 2018,
-  "team": "MIN",
-  "cityLabel": "Minnesota",
-  "rating": 71,
-  "statLine": "8-7-1 | +19 PT DIFF",
-  "colors": {
-   "primary": "#a24bff",
-   "secondary": "#ffd23a",
-   "accent": "#e3c8ff"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "B",
-  "basePrice": 9
  },
  {
   "id": "COACH-2018-ATL",
@@ -118085,6 +118085,26 @@
   "basePrice": 6
  },
  {
+  "id": "COACH-2018-MIA",
+  "slot": "COACH",
+  "name": "A. Gase",
+  "fullName": "Adam Gase",
+  "season": 2018,
+  "team": "MIA",
+  "cityLabel": "Miami",
+  "rating": 64,
+  "statLine": "7-9 | -114 PT DIFF",
+  "colors": {
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
   "id": "COACH-2018-CIN",
   "slot": "COACH",
   "name": "M. Lewis",
@@ -118105,22 +118125,22 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2018-MIA",
+  "id": "COACH-2018-NYG",
   "slot": "COACH",
-  "name": "A. Gase",
-  "fullName": "Adam Gase",
+  "name": "P. Shurmur",
+  "fullName": "Pat Shurmur",
   "season": 2018,
-  "team": "MIA",
-  "cityLabel": "Miami",
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
   "rating": 63,
-  "statLine": "7-9 | -114 PT DIFF",
+  "statLine": "5-11 | -43 PT DIFF",
   "colors": {
-   "primary": "#1fd6c4",
-   "secondary": "#ff8a2e",
-   "accent": "#c8fff4"
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
   },
   "draftable": true,
-  "scheme": "BALANCED",
+  "scheme": "AIR_RAID",
   "tier": "C",
   "basePrice": 6
  },
@@ -118145,26 +118165,6 @@
   "basePrice": 6
  },
  {
-  "id": "COACH-2018-NYG",
-  "slot": "COACH",
-  "name": "P. Shurmur",
-  "fullName": "Pat Shurmur",
-  "season": 2018,
-  "team": "NYG",
-  "cityLabel": "New York (NFC)",
-  "rating": 62,
-  "statLine": "5-11 | -43 PT DIFF",
-  "colors": {
-   "primary": "#3a5bff",
-   "secondary": "#ff3b4e",
-   "accent": "#d0d8ff"
-  },
-  "draftable": true,
-  "scheme": "AIR_RAID",
-  "tier": "C",
-  "basePrice": 6
- },
- {
   "id": "COACH-2018-JAX",
   "slot": "COACH",
   "name": "D. Marrone",
@@ -118172,7 +118172,7 @@
   "season": 2018,
   "team": "JAX",
   "cityLabel": "Jacksonville",
-  "rating": 61,
+  "rating": 62,
   "statLine": "5-11 | -71 PT DIFF",
   "colors": {
    "primary": "#1fd6d6",
@@ -118192,7 +118192,7 @@
   "season": 2018,
   "team": "TB",
   "cityLabel": "Tampa Bay",
-  "rating": 61,
+  "rating": 62,
   "statLine": "5-11 | -68 PT DIFF",
   "colors": {
    "primary": "#ff3b4e",
@@ -118252,7 +118252,7 @@
   "season": 2018,
   "team": "LV",
   "cityLabel": "Oakland",
-  "rating": 55,
+  "rating": 56,
   "statLine": "4-12 | -177 PT DIFF",
   "colors": {
    "primary": "#c9d6e3",
