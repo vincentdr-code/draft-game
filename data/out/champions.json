@@ -1,0 +1,488 @@
+[
+ {
+  "id": "CHAMP-1999-LA",
+  "season": 1999,
+  "team": "LA",
+  "cityLabel": "St. Louis",
+  "name": "St. Louis '99",
+  "title": "Super Bowl XXXIV champions",
+  "cards": {
+   "QB": "QB-1999-00-0017200",
+   "RB": "RB-1999-00-0005092",
+   "WR": "WR-1999-00-0002099",
+   "TE": "TE-1999-00-0017924",
+   "OL": "OL-1999-LA",
+   "DST": "DST-1999-LA",
+   "COACH": "COACH-1999-LA"
+  },
+  "teamRating": 86.9
+ },
+ {
+  "id": "CHAMP-2000-BAL",
+  "season": 2000,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "name": "Baltimore '00",
+  "title": "Super Bowl XXXV champions",
+  "cards": {
+   "QB": "QB-2000-00-0004293",
+   "RB": "RB-2000-00-0019693",
+   "WR": "WR-2000-00-0008059",
+   "TE": "TE-2000-00-0014722",
+   "OL": "OL-2000-BAL",
+   "DST": "DST-2000-BAL",
+   "COACH": "COACH-2000-BAL"
+  },
+  "teamRating": 81.2
+ },
+ {
+  "id": "CHAMP-2001-NE",
+  "season": 2001,
+  "team": "NE",
+  "cityLabel": "New England",
+  "name": "New England '01",
+  "title": "Super Bowl XXXVI champions",
+  "cards": {
+   "QB": "QB-2001-00-0019596",
+   "RB": "RB-2001-00-0015091",
+   "WR": "WR-2001-00-0002068",
+   "TE": "TE-2001-00-0017644",
+   "OL": "OL-2001-NE",
+   "DST": "DST-2001-NE",
+   "COACH": "COACH-2001-NE"
+  },
+  "teamRating": 74.7
+ },
+ {
+  "id": "CHAMP-2002-TB",
+  "season": 2002,
+  "team": "TB",
+  "cityLabel": "Tampa Bay",
+  "name": "Tampa Bay '02",
+  "title": "Super Bowl XXXVII champions",
+  "cards": {
+   "QB": "QB-2002-00-0008442",
+   "RB": "RB-2002-00-0013013",
+   "WR": "WR-2002-00-0008561",
+   "TE": "TE-2002-00-0004294",
+   "OL": "OL-2002-TB",
+   "DST": "DST-2002-TB",
+   "COACH": "COACH-2002-TB"
+  },
+  "teamRating": 83.9
+ },
+ {
+  "id": "CHAMP-2003-NE",
+  "season": 2003,
+  "team": "NE",
+  "cityLabel": "New England",
+  "name": "New England '03",
+  "title": "Super Bowl XXXVIII champions",
+  "cards": {
+   "QB": "QB-2003-00-0019596",
+   "RB": "RB-2003-00-0015091",
+   "WR": "WR-2003-00-0021192",
+   "TE": "TE-2003-00-0021154",
+   "OL": "OL-2003-NE",
+   "DST": "DST-2003-NE",
+   "COACH": "COACH-2003-NE"
+  },
+  "teamRating": 79.1
+ },
+ {
+  "id": "CHAMP-2004-NE",
+  "season": 2004,
+  "team": "NE",
+  "cityLabel": "New England",
+  "name": "New England '04",
+  "title": "Super Bowl XXXIX champions",
+  "cards": {
+   "QB": "QB-2004-00-0019596",
+   "RB": "RB-2004-00-0004304",
+   "WR": "WR-2004-00-0021353",
+   "TE": "TE-2004-00-0021154",
+   "OL": "OL-2004-NE",
+   "DST": "DST-2004-NE",
+   "COACH": "COACH-2004-NE"
+  },
+  "teamRating": 80.0
+ },
+ {
+  "id": "CHAMP-2005-PIT",
+  "season": 2005,
+  "team": "PIT",
+  "cityLabel": "Pittsburgh",
+  "name": "Pittsburgh '05",
+  "title": "Super Bowl XL champions",
+  "cards": {
+   "QB": "QB-2005-00-0022924",
+   "RB": "RB-2005-00-0022250",
+   "WR": "WR-2005-00-0017162",
+   "TE": "TE-2005-00-0023465",
+   "OL": "OL-2005-PIT",
+   "DST": "DST-2005-PIT",
+   "COACH": "COACH-2005-PIT"
+  },
+  "teamRating": 80.0
+ },
+ {
+  "id": "CHAMP-2006-IND",
+  "season": 2006,
+  "team": "IND",
+  "cityLabel": "Indianapolis",
+  "name": "Indianapolis '06",
+  "title": "Super Bowl XLI champions",
+  "cards": {
+   "QB": "QB-2006-00-0010346",
+   "RB": "RB-2006-00-0024245",
+   "WR": "WR-2006-00-0007024",
+   "TE": "TE-2006-00-0022555",
+   "OL": "OL-2006-IND",
+   "DST": "DST-2006-IND",
+   "COACH": "COACH-2006-IND"
+  },
+  "teamRating": 72.2
+ },
+ {
+  "id": "CHAMP-2007-NYG",
+  "season": 2007,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "name": "New York (NFC) '07",
+  "title": "Super Bowl XLII champions",
+  "cards": {
+   "QB": "QB-2007-00-0022803",
+   "RB": "RB-2007-00-0023545",
+   "WR": "WR-2007-00-0019642",
+   "TE": "TE-2007-00-0021148",
+   "OL": "OL-2007-NYG",
+   "DST": "DST-2007-NYG",
+   "COACH": "COACH-2007-NYG"
+  },
+  "teamRating": 71.8
+ },
+ {
+  "id": "CHAMP-2008-PIT",
+  "season": 2008,
+  "team": "PIT",
+  "cityLabel": "Pittsburgh",
+  "name": "Pittsburgh '08",
+  "title": "Super Bowl XLIII champions",
+  "cards": {
+   "QB": "QB-2008-00-0022924",
+   "RB": "RB-2008-00-0022250",
+   "WR": "WR-2008-00-0017162",
+   "TE": "TE-2008-00-0023465",
+   "OL": "OL-2008-PIT",
+   "DST": "DST-2008-PIT",
+   "COACH": "COACH-2008-PIT"
+  },
+  "teamRating": 77.1
+ },
+ {
+  "id": "CHAMP-2009-NO",
+  "season": 2009,
+  "team": "NO",
+  "cityLabel": "New Orleans",
+  "name": "New Orleans '09",
+  "title": "Super Bowl XLIV champions",
+  "cards": {
+   "QB": "QB-2009-00-0020531",
+   "RB": "RB-2009-00-0024011",
+   "WR": "WR-2009-00-0024466",
+   "TE": "TE-2009-00-0021148",
+   "OL": "OL-2009-NO",
+   "DST": "DST-2009-NO",
+   "COACH": "COACH-2009-NO"
+  },
+  "teamRating": 77.9
+ },
+ {
+  "id": "CHAMP-2010-GB",
+  "season": 2010,
+  "team": "GB",
+  "cityLabel": "Green Bay",
+  "name": "Green Bay '10",
+  "title": "Super Bowl XLV champions",
+  "cards": {
+   "QB": "QB-2010-00-0023459",
+   "RB": "RB-2010-00-0025450",
+   "WR": "WR-2010-00-0024267",
+   "TE": "TE-2010-00-0026231",
+   "OL": "OL-2010-GB",
+   "DST": "DST-2010-GB",
+   "COACH": "COACH-2010-GB"
+  },
+  "teamRating": 80.7
+ },
+ {
+  "id": "CHAMP-2011-NYG",
+  "season": 2011,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "name": "New York (NFC) '11",
+  "title": "Super Bowl XLVI champions",
+  "cards": {
+   "QB": "QB-2011-00-0022803",
+   "RB": "RB-2011-00-0025637",
+   "WR": "WR-2011-00-0027265",
+   "TE": "TE-2011-00-0027259",
+   "OL": "OL-2011-NYG",
+   "DST": "DST-2011-NYG",
+   "COACH": "COACH-2011-NYG"
+  },
+  "teamRating": 70.2
+ },
+ {
+  "id": "CHAMP-2012-BAL",
+  "season": 2012,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "name": "Baltimore '12",
+  "title": "Super Bowl XLVII champions",
+  "cards": {
+   "QB": "QB-2012-00-0026158",
+   "RB": "RB-2012-00-0026195",
+   "WR": "WR-2012-00-0022084",
+   "TE": "TE-2012-00-0027714",
+   "OL": "OL-2012-BAL",
+   "DST": "DST-2012-BAL",
+   "COACH": "COACH-2012-BAL"
+  },
+  "teamRating": 73.3
+ },
+ {
+  "id": "CHAMP-2013-SEA",
+  "season": 2013,
+  "team": "SEA",
+  "cityLabel": "Seattle",
+  "name": "Seattle '13",
+  "title": "Super Bowl XLVIII champions",
+  "cards": {
+   "QB": "QB-2013-00-0029263",
+   "RB": "RB-2013-00-0025399",
+   "WR": "WR-2013-00-0027891",
+   "TE": "TE-2013-00-0025425",
+   "OL": "OL-2013-SEA",
+   "DST": "DST-2013-SEA",
+   "COACH": "COACH-2013-SEA"
+  },
+  "teamRating": 84.6
+ },
+ {
+  "id": "CHAMP-2014-NE",
+  "season": 2014,
+  "team": "NE",
+  "cityLabel": "New England",
+  "name": "New England '14",
+  "title": "Super Bowl XLIX champions",
+  "cards": {
+   "QB": "QB-2014-00-0019596",
+   "RB": "RB-2014-00-0027325",
+   "WR": "WR-2014-00-0027150",
+   "TE": "TE-2014-00-0027656",
+   "OL": "OL-2014-NE",
+   "DST": "DST-2014-NE",
+   "COACH": "COACH-2014-NE"
+  },
+  "teamRating": 77.5
+ },
+ {
+  "id": "CHAMP-2015-DEN",
+  "season": 2015,
+  "team": "DEN",
+  "cityLabel": "Denver",
+  "name": "Denver '15",
+  "title": "Super Bowl 50 champions",
+  "cards": {
+   "QB": "QB-2015-00-0010346",
+   "RB": "RB-2015-00-0029683",
+   "WR": "WR-2015-00-0027874",
+   "TE": "TE-2015-00-0024313",
+   "OL": "OL-2015-DEN",
+   "DST": "DST-2015-DEN",
+   "COACH": "COACH-2015-DEN"
+  },
+  "teamRating": 75.3
+ },
+ {
+  "id": "CHAMP-2016-NE",
+  "season": 2016,
+  "team": "NE",
+  "cityLabel": "New England",
+  "name": "New England '16",
+  "title": "Super Bowl LI champions",
+  "cards": {
+   "QB": "QB-2016-00-0019596",
+   "RB": "RB-2016-00-0027325",
+   "WR": "WR-2016-00-0027150",
+   "TE": "TE-2016-00-0026201",
+   "OL": "OL-2016-NE",
+   "DST": "DST-2016-NE",
+   "COACH": "COACH-2016-NE"
+  },
+  "teamRating": 83.0
+ },
+ {
+  "id": "CHAMP-2017-PHI",
+  "season": 2017,
+  "team": "PHI",
+  "cityLabel": "Philadelphia",
+  "name": "Philadelphia '17",
+  "title": "Super Bowl LII champions",
+  "cards": {
+   "QB": "QB-2017-00-0032950",
+   "RB": "RB-2017-00-0031590",
+   "WR": "WR-2017-00-0031549",
+   "TE": "TE-2017-00-0030061",
+   "OL": "OL-2017-PHI",
+   "DST": "DST-2017-PHI",
+   "COACH": "COACH-2017-PHI"
+  },
+  "teamRating": 81.7
+ },
+ {
+  "id": "CHAMP-2018-NE",
+  "season": 2018,
+  "team": "NE",
+  "cityLabel": "New England",
+  "name": "New England '18",
+  "title": "Super Bowl LIII champions",
+  "cards": {
+   "QB": "QB-2018-00-0019596",
+   "RB": "RB-2018-00-0034845",
+   "WR": "WR-2018-00-0027150",
+   "TE": "TE-2018-00-0027656",
+   "OL": "OL-2018-NE",
+   "DST": "DST-2018-NE",
+   "COACH": "COACH-2018-NE"
+  },
+  "teamRating": 77.1
+ },
+ {
+  "id": "CHAMP-2019-KC",
+  "season": 2019,
+  "team": "KC",
+  "cityLabel": "Kansas City",
+  "name": "Kansas City '19",
+  "title": "Super Bowl LIV champions",
+  "cards": {
+   "QB": "QB-2019-00-0033873",
+   "RB": "RB-2019-00-0030874",
+   "WR": "WR-2019-00-0033040",
+   "TE": "TE-2019-00-0030506",
+   "OL": "OL-2019-KC",
+   "DST": "DST-2019-KC",
+   "COACH": "COACH-2019-KC"
+  },
+  "teamRating": 77.5
+ },
+ {
+  "id": "CHAMP-2020-TB",
+  "season": 2020,
+  "team": "TB",
+  "cityLabel": "Tampa Bay",
+  "name": "Tampa Bay '20",
+  "title": "Super Bowl LV champions",
+  "cards": {
+   "QB": "QB-2020-00-0019596",
+   "RB": "RB-2020-00-0034816",
+   "WR": "WR-2020-00-0031408",
+   "TE": "TE-2020-00-0027656",
+   "OL": "OL-2020-TB",
+   "DST": "DST-2020-TB",
+   "COACH": "COACH-2020-TB"
+  },
+  "teamRating": 77.7
+ },
+ {
+  "id": "CHAMP-2021-LA",
+  "season": 2021,
+  "team": "LA",
+  "cityLabel": "Los Angeles (NFC)",
+  "name": "Los Angeles (NFC) '21",
+  "title": "Super Bowl LVI champions",
+  "cards": {
+   "QB": "QB-2021-00-0026498",
+   "RB": "RB-2021-00-0034845",
+   "WR": "WR-2021-00-0033908",
+   "TE": "TE-2021-00-0033110",
+   "OL": "OL-2021-LA",
+   "DST": "DST-2021-LA",
+   "COACH": "COACH-2021-LA"
+  },
+  "teamRating": 77.2
+ },
+ {
+  "id": "CHAMP-2022-KC",
+  "season": 2022,
+  "team": "KC",
+  "cityLabel": "Kansas City",
+  "name": "Kansas City '22",
+  "title": "Super Bowl LVII champions",
+  "cards": {
+   "QB": "QB-2022-00-0033873",
+   "RB": "RB-2022-00-0037197",
+   "WR": "WR-2022-00-0033857",
+   "TE": "TE-2022-00-0030506",
+   "OL": "OL-2022-KC",
+   "DST": "DST-2022-KC",
+   "COACH": "COACH-2022-KC"
+  },
+  "teamRating": 77.7
+ },
+ {
+  "id": "CHAMP-2023-KC",
+  "season": 2023,
+  "team": "KC",
+  "cityLabel": "Kansas City",
+  "name": "Kansas City '23",
+  "title": "Super Bowl LVIII champions",
+  "cards": {
+   "QB": "QB-2023-00-0033873",
+   "RB": "RB-2023-00-0037197",
+   "WR": "WR-2023-00-0039067",
+   "TE": "TE-2023-00-0030506",
+   "OL": "OL-2023-KC",
+   "DST": "DST-2023-KC",
+   "COACH": "COACH-2023-KC"
+  },
+  "teamRating": 76.9
+ },
+ {
+  "id": "CHAMP-2024-PHI",
+  "season": 2024,
+  "team": "PHI",
+  "cityLabel": "Philadelphia",
+  "name": "Philadelphia '24",
+  "title": "Super Bowl LIX champions",
+  "cards": {
+   "QB": "QB-2024-00-0036389",
+   "RB": "RB-2024-00-0034844",
+   "WR": "WR-2024-00-0036912",
+   "TE": "TE-2024-00-0034351",
+   "OL": "OL-2024-PHI",
+   "DST": "DST-2024-PHI",
+   "COACH": "COACH-2024-PHI"
+  },
+  "teamRating": 81.0
+ },
+ {
+  "id": "CHAMP-2025-SEA",
+  "season": 2025,
+  "team": "SEA",
+  "cityLabel": "Seattle",
+  "name": "Seattle '25",
+  "title": "Super Bowl LX champions",
+  "cards": {
+   "QB": "QB-2025-00-0034869",
+   "RB": "RB-2025-00-0038134",
+   "WR": "WR-2025-00-0038543",
+   "TE": "TE-2025-00-0039793",
+   "OL": "OL-2025-SEA",
+   "DST": "DST-2025-SEA",
+   "COACH": "COACH-2025-SEA"
+  },
+  "teamRating": 82.2
+ }
+]

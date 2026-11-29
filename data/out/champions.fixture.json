@@ -1,0 +1,38 @@
+[
+ {
+  "id": "CHAMP-2000-BAL",
+  "season": 2000,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "name": "Baltimore '00",
+  "title": "Super Bowl XXXV champions",
+  "cards": {
+   "QB": "QB-2000-00-0004293",
+   "RB": "RB-2000-00-0019693",
+   "WR": "WR-2000-00-0008059",
+   "TE": "TE-2000-00-0014722",
+   "OL": "OL-2000-BAL",
+   "DST": "DST-2000-BAL",
+   "COACH": "COACH-2000-BAL"
+  },
+  "teamRating": 81.2
+ },
+ {
+  "id": "CHAMP-2007-NYG",
+  "season": 2007,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "name": "New York (NFC) '07",
+  "title": "Super Bowl XLII champions",
+  "cards": {
+   "QB": "QB-2007-00-0022803",
+   "RB": "RB-2007-00-0023545",
+   "WR": "WR-2007-00-0019642",
+   "TE": "TE-2007-00-0021148",
+   "OL": "OL-2007-NYG",
+   "DST": "DST-2007-NYG",
+   "COACH": "COACH-2007-NYG"
+  },
+  "teamRating": 71.8
+ }
+]
