@@ -60,8 +60,8 @@ Boundaries:
 | Slot | Card is | Example |
 |---|---|---|
 | QB, RB, WR, TE | One player's regular season | T. Brady, New England 2007 |
-| OL | One team's offensive line for a season | Dallas 2014 OL |
-| D/ST | One team's defense and special teams for a season | Baltimore 2000 D/ST |
+| OL | One team's offensive line for a season | Dallas '14 OL |
+| D/ST | One team's defense and special teams for a season | Baltimore '00 D/ST |
 | Coach | One head coach's season, carrying a scheme | B. Billick, Baltimore 2000 |
 
 Teams are always shown as city (or region) and year, never nickname or logo. Los Angeles and New York teams add their conference to tell them apart (for example "New York (NFC) 2007").
@@ -70,17 +70,17 @@ Teams are always shown as city (or region) and year, never nickname or logo. Los
 
 - QB: 300 or more pass attempts.
 - RB: 150 or more carries.
-- WR and TE: 60 or more targets.
+- WR and TE: 40 or more receptions. (nflverse targets are missing for most receivers in 2003–2008, so receiver cards never use targets.)
 - OL, D/ST, Coach: every team-season (coach with the most games that season for that team).
 
 ### Rating
 
 - Each card gets a 40 to 99 rating, computed against the same season's eligible pool at that position, so eras compare fairly.
-- Players: a weighted z-score of the position's key measures within the season (QB: EPA per dropback, yards per attempt, TD rate, INT rate; RB: rushing EPA per carry, yards, total TDs; WR/TE: yards per target, receiving yards, receiving TDs, receiving EPA per target). Exact weights are set and tuned in the data build.
-- OL: sack rate allowed, rushing EPA, pressure-related measures where available.
-- D/ST: points allowed, EPA allowed per play, takeaways, plus a small special-teams component.
-- Coach: win percentage and point differential relative to the season.
-- The z-score maps to 40 to 99 with the same mapping for every position.
+- Players: a weighted z-score of the position's key measures within the season (QB: EPA per dropback, yards per attempt, TD rate, INT rate; RB: rushing EPA per carry, yards, total TDs; WR/TE: receiving yards, receiving TDs, receptions, yards per reception). Weights live in `data/playdynasty_data/players.py`.
+- OL: sack rate allowed (lower is better), rushing EPA per carry, yards per carry.
+- D/ST: points allowed per game (lower is better), EPA allowed per play (lower is better), takeaways per game, sacks per game, special-teams touchdowns per game.
+- Coach: win percentage and point differential per game, counted only from the games that coach coached (the coach-season belongs to whoever coached the most games). The coach's stat line shows that same record. Coach cards are draftable only when the coach coached 9 or more games that season.
+- The combined score is standardized per season and mapped to 70 + 9 × z, clamped to 40–99. Stats are nflverse play-by-play totals and can differ slightly from official stats.
 
 ### Tiers and base prices
 
@@ -97,7 +97,7 @@ Base price is set linearly within the tier band by rating.
 
 ### Coach schemes and powers
 
-Each coach-season gets one scheme from the team's tendencies that season (pass rate over expected, defensive rank).
+Each coach-season gets one scheme from the team's tendencies that season. Within each season: points allowed per game in the top 6 and points scored per game outside the top 10 is Defensive; otherwise a pass rate at least 0.75 standard deviations above the season mean is Air Raid, at least 0.75 below is Ground & Pound, and anything else is Balanced. (1999–2025: 431 Balanced, 184 Air Raid, 157 Ground & Pound, 89 Defensive.)
 
 | Scheme | Bonus | Power (once per game) |
 |---|---|---|
@@ -173,7 +173,7 @@ A finished draft becomes a saved team: 7 cards and the prices paid. The player t
 
 ### Champions Gauntlet (main mode, first version)
 
-- Opponents are the real Super Bowl champion teams from the 1999 to 2025 seasons (27 teams), each built from its own season: the starting QB (most pass attempts), RB (most carries), WR and TE (most targets at each), plus that season's OL unit, D/ST unit and head coach. Champion roster cards are exempt from the draft eligibility minimums and are rated the same way as all other cards.
+- Opponents are the real Super Bowl champion teams from the 1999 to 2025 seasons (27 teams), each built from its own season: the QB with the most starts including the playoffs (so the 2000 Ravens get Trent Dilfer), the RB with the most carries, and the WR and TE with the most receptions, plus that season's OL unit, D/ST unit and head coach. Champion roster cards are exempt from the draft eligibility minimums and are rated the same way as all other cards.
 - A run is 8 games in rising difficulty: 7 champions drawn at random for the run and ordered from weakest to strongest by team rating, then the strongest champion of all as the final game.
 - The run ends at the first loss. Score is the number of wins. Winning all 8 earns the DYNASTY title on the recap and leaderboard.
 - Works from day one with no other players, so it needs no bot teams.
@@ -203,26 +203,26 @@ Unlimited drafts and runs in every mode.
 
 ### Build (Python, offline)
 
-1. Download nflverse player stats, schedules (for head coaches) and play-by-play for 1999 to 2025 into `data/raw/` (git-ignored).
+1. Download four nflverse tables for 1999 to 2025 (season player stats, season team stats, weekly team stats, schedules) into `data/raw/` as parquet. The snapshot used is committed so the output can be rebuilt exactly; `data/README.md` says how to refresh it.
 2. Apply eligibility rules.
 3. Compute ratings per season and position, then tiers and base prices.
 4. Assign coach schemes.
 5. Build the 27 champion rosters (see section 8) and label each with its title, for example "Super Bowl XXXV champions".
 6. Attach display data: city or region label, year, approximate neon team colors, stat line.
-7. Load into Postgres (idempotent: re-running replaces the cards table contents for the given seasons).
+7. Write `data/out/cards.json` (about 6,400 cards, 2.4 MB) and `data/out/champions.json`, both committed to the repo, plus `cards.fixture.json` and `champions.fixture.json` (about 200 cards from 2000 and 2007 with those seasons' champions) for tests. Plan 3 loads the JSON into Postgres. The build fails loudly on a missing team unit, a missing champion card or a duplicate id.
 
-Run once at launch and once a year after each season. nflverse and FTN data are credited on the About page as their licenses require.
+Run once at launch and once a year after each season. nflverse data is credited on the About page as its license requires.
 
 ### Database tables
 
 | Table | Holds |
 |---|---|
 | `players` | anonymous ID, display name, created at |
-| `cards` | id, slot, name, city label, season, rating, tier, base price, colors, stat line, scheme (coach only) |
+| `cards` | id, slot, name, full name, season, team code (internal key only, never displayed: it is today's franchise code even for old seasons), city label, rating, tier, base price, colors, stat line, draftable (false for champion-roster cards below the eligibility minimums), scheme (coach only). Display names can repeat, so always key on id and show the city label |
 | `market_prices` | card id, week, price |
 | `card_stats` | card id, week, offers, picks |
 | `drafts` | id, player, slot order, current round, options dealt, reroll used, status |
-| `champions` | id, season, city label, title label, 7 card ids, team rating |
+| `champions` | id, season, team code, city label, name, title label, 7 card ids, team rating (the average of offense and defense strength computed exactly as the engine does, including scheme bonuses and the coach adjustment) |
 | `teams` | id, player (or bot), 7 card ids, prices paid, team rating |
 | `runs` | id, team, mode (champions or shuffle), opponent list, wins, status, started at, ended at |
 | `games` | id, run, opponent (champion or team), seed (server only), decisions, result, status |

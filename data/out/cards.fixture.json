@@ -1,0 +1,4023 @@
+[
+ {
+  "id": "QB-2000-00-0006423",
+  "slot": "QB",
+  "name": "B. Griese",
+  "fullName": "Brian Griese",
+  "season": 2000,
+  "team": "DEN",
+  "cityLabel": "Denver",
+  "rating": 86,
+  "statLine": "2,688 YDS | 19 TD | 4 INT",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#3a5bff",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 22
+ },
+ {
+  "id": "QB-2000-00-0003739",
+  "slot": "QB",
+  "name": "D. Culpepper",
+  "fullName": "Daunte Culpepper",
+  "season": 2000,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 83,
+  "statLine": "3,937 YDS | 33 TD | 16 INT",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 20
+ },
+ {
+  "id": "QB-2000-00-0005755",
+  "slot": "QB",
+  "name": "J. Garcia",
+  "fullName": "Jeff Garcia",
+  "season": 2000,
+  "team": "SF",
+  "cityLabel": "San Francisco",
+  "rating": 83,
+  "statLine": "4,278 YDS | 31 TD | 10 INT",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#e0c46a",
+   "accent": "#ffd8d8"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 20
+ },
+ {
+  "id": "QB-2000-00-0005741",
+  "slot": "QB",
+  "name": "R. Gannon",
+  "fullName": "Rich Gannon",
+  "season": 2000,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 80,
+  "statLine": "3,430 YDS | 28 TD | 11 INT",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 18
+ },
+ {
+  "id": "QB-2000-00-0003292",
+  "slot": "QB",
+  "name": "K. Collins",
+  "fullName": "Kerry Collins",
+  "season": 2000,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 74,
+  "statLine": "3,610 YDS | 22 TD | 13 INT",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 13
+ },
+ {
+  "id": "QB-2000-00-0002110",
+  "slot": "QB",
+  "name": "M. Brunell",
+  "fullName": "Mark Brunell",
+  "season": 2000,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 71,
+  "statLine": "3,640 YDS | 20 TD | 14 INT",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "QB-2000-00-0005180",
+  "slot": "QB",
+  "name": "J. Fiedler",
+  "fullName": "Jay Fiedler",
+  "season": 2000,
+  "team": "MIA",
+  "cityLabel": "Miami",
+  "rating": 69,
+  "statLine": "2,260 YDS | 13 TD | 13 INT",
+  "colors": {
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "QB-2000-00-0005106",
+  "slot": "QB",
+  "name": "B. Favre",
+  "fullName": "Brett Favre",
+  "season": 2000,
+  "team": "GB",
+  "cityLabel": "Green Bay",
+  "rating": 68,
+  "statLine": "3,812 YDS | 20 TD | 16 INT",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#ffd23a",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "QB-2000-00-0001218",
+  "slot": "QB",
+  "name": "S. Beuerlein",
+  "fullName": "Steve Beuerlein",
+  "season": 2000,
+  "team": "CAR",
+  "cityLabel": "Carolina",
+  "rating": 67,
+  "statLine": "3,730 YDS | 19 TD | 18 INT",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#bdf2ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "QB-2000-00-0011022",
+  "slot": "QB",
+  "name": "D. McNabb",
+  "fullName": "Donovan McNabb",
+  "season": 2000,
+  "team": "PHI",
+  "cityLabel": "Philadelphia",
+  "rating": 67,
+  "statLine": "3,365 YDS | 21 TD | 13 INT",
+  "colors": {
+   "primary": "#1fc4a0",
+   "secondary": "#c9d6e3",
+   "accent": "#c8fff0"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "QB-2000-00-0001361",
+  "slot": "QB",
+  "name": "D. Bledsoe",
+  "fullName": "Drew Bledsoe",
+  "season": 2000,
+  "team": "NE",
+  "cityLabel": "New England",
+  "rating": 65,
+  "statLine": "3,291 YDS | 17 TD | 13 INT",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "QB-2000-00-0004293",
+  "slot": "QB",
+  "name": "T. Dilfer",
+  "fullName": "Trent Dilfer",
+  "season": 2000,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 64,
+  "statLine": "1,502 YDS | 12 TD | 11 INT",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": false,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "QB-2000-00-0009311",
+  "slot": "QB",
+  "name": "J. Kitna",
+  "fullName": "Jon Kitna",
+  "season": 2000,
+  "team": "SEA",
+  "cityLabel": "Seattle",
+  "rating": 64,
+  "statLine": "2,658 YDS | 18 TD | 19 INT",
+  "colors": {
+   "primary": "#2e8bff",
+   "secondary": "#7dff8a",
+   "accent": "#d0e8ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "QB-2000-00-0002876",
+  "slot": "QB",
+  "name": "C. Chandler",
+  "fullName": "Chris Chandler",
+  "season": 2000,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 59,
+  "statLine": "2,236 YDS | 10 TD | 12 INT",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "QB-2000-00-0000865",
+  "slot": "QB",
+  "name": "C. Batch",
+  "fullName": "Charlie Batch",
+  "season": 2000,
+  "team": "DET",
+  "cityLabel": "Detroit",
+  "rating": 58,
+  "statLine": "2,489 YDS | 13 TD | 15 INT",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#9fe7ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "QB-2000-00-0009715",
+  "slot": "QB",
+  "name": "R. Leaf",
+  "fullName": "Ryan Leaf",
+  "season": 2000,
+  "team": "LAC",
+  "cityLabel": "San Diego",
+  "rating": 53,
+  "statLine": "1,821 YDS | 11 TD | 17 INT",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "QB-2007-00-0019596",
+  "slot": "QB",
+  "name": "T. Brady",
+  "fullName": "Tom Brady",
+  "season": 2007,
+  "team": "NE",
+  "cityLabel": "New England",
+  "rating": 93,
+  "statLine": "4,806 YDS | 50 TD | 8 INT",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "S",
+  "basePrice": 33
+ },
+ {
+  "id": "QB-2007-00-0010346",
+  "slot": "QB",
+  "name": "P. Manning",
+  "fullName": "Peyton Manning",
+  "season": 2007,
+  "team": "IND",
+  "cityLabel": "Indianapolis",
+  "rating": 81,
+  "statLine": "4,040 YDS | 31 TD | 14 INT",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#e8f7ff",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 19
+ },
+ {
+  "id": "QB-2007-00-0021678",
+  "slot": "QB",
+  "name": "T. Romo",
+  "fullName": "Tony Romo",
+  "season": 2007,
+  "team": "DAL",
+  "cityLabel": "Dallas",
+  "rating": 80,
+  "statLine": "4,211 YDS | 36 TD | 19 INT",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#c9d6e3",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 16
+ },
+ {
+  "id": "QB-2007-00-0005106",
+  "slot": "QB",
+  "name": "B. Favre",
+  "fullName": "Brett Favre",
+  "season": 2007,
+  "team": "GB",
+  "cityLabel": "Green Bay",
+  "rating": 77,
+  "statLine": "4,157 YDS | 28 TD | 15 INT",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#ffd23a",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "QB-2007-00-0005755",
+  "slot": "QB",
+  "name": "J. Garcia",
+  "fullName": "Jeff Garcia",
+  "season": 2007,
+  "team": "TB",
+  "cityLabel": "Tampa Bay",
+  "rating": 75,
+  "statLine": "2,440 YDS | 13 TD | 4 INT",
+  "colors": {
+   "primary": "#ff3b4e",
+   "secondary": "#ff8a2e",
+   "accent": "#ffd8dc"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "QB-2007-00-0017200",
+  "slot": "QB",
+  "name": "K. Warner",
+  "fullName": "Kurt Warner",
+  "season": 2007,
+  "team": "ARI",
+  "cityLabel": "Arizona",
+  "rating": 72,
+  "statLine": "3,409 YDS | 27 TD | 17 INT",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#ffd23a",
+   "accent": "#ffe0e6"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "QB-2007-00-0011022",
+  "slot": "QB",
+  "name": "D. McNabb",
+  "fullName": "Donovan McNabb",
+  "season": 2007,
+  "team": "PHI",
+  "cityLabel": "Philadelphia",
+  "rating": 71,
+  "statLine": "3,324 YDS | 19 TD | 7 INT",
+  "colors": {
+   "primary": "#1fc4a0",
+   "secondary": "#c9d6e3",
+   "accent": "#c8fff0"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "QB-2007-00-0023645",
+  "slot": "QB",
+  "name": "D. Anderson",
+  "fullName": "Derek Anderson",
+  "season": 2007,
+  "team": "CLE",
+  "cityLabel": "Cleveland",
+  "rating": 70,
+  "statLine": "3,786 YDS | 29 TD | 19 INT",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#c98a4a",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "QB-2007-00-0021429",
+  "slot": "QB",
+  "name": "C. Palmer",
+  "fullName": "Carson Palmer",
+  "season": 2007,
+  "team": "CIN",
+  "cityLabel": "Cincinnati",
+  "rating": 69,
+  "statLine": "4,130 YDS | 26 TD | 20 INT",
+  "colors": {
+   "primary": "#ff8a2e",
+   "secondary": "#c9d6e3",
+   "accent": "#ffd8b8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "QB-2007-00-0022942",
+  "slot": "QB",
+  "name": "P. Rivers",
+  "fullName": "Philip Rivers",
+  "season": 2007,
+  "team": "LAC",
+  "cityLabel": "San Diego",
+  "rating": 68,
+  "statLine": "3,152 YDS | 21 TD | 15 INT",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "QB-2007-00-0009311",
+  "slot": "QB",
+  "name": "J. Kitna",
+  "fullName": "Jon Kitna",
+  "season": 2007,
+  "team": "DET",
+  "cityLabel": "Detroit",
+  "rating": 63,
+  "statLine": "4,066 YDS | 18 TD | 21 INT",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#9fe7ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "QB-2007-00-0007835",
+  "slot": "QB",
+  "name": "D. Huard",
+  "fullName": "Damon Huard",
+  "season": 2007,
+  "team": "KC",
+  "cityLabel": "Kansas City",
+  "rating": 60,
+  "statLine": "2,257 YDS | 11 TD | 13 INT",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#ffcc2e",
+   "accent": "#fff3b0"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "QB-2007-00-0021141",
+  "slot": "QB",
+  "name": "J. Harrington",
+  "fullName": "Joey Harrington",
+  "season": 2007,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 60,
+  "statLine": "2,215 YDS | 7 TD | 8 INT",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "QB-2007-00-0022803",
+  "slot": "QB",
+  "name": "E. Manning",
+  "fullName": "Eli Manning",
+  "season": 2007,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 60,
+  "statLine": "3,336 YDS | 23 TD | 20 INT",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "QB-2007-00-0019599",
+  "slot": "QB",
+  "name": "M. Bulger",
+  "fullName": "Marc Bulger",
+  "season": 2007,
+  "team": "LA",
+  "cityLabel": "St. Louis",
+  "rating": 57,
+  "statLine": "2,392 YDS | 11 TD | 15 INT",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ffd23a",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "RB-2000-00-0005092",
+  "slot": "RB",
+  "name": "M. Faulk",
+  "fullName": "Marshall Faulk",
+  "season": 2000,
+  "team": "LA",
+  "cityLabel": "St. Louis",
+  "rating": 96,
+  "statLine": "1,359 RUSH YDS | 26 TD",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ffd23a",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "S",
+  "basePrice": 33
+ },
+ {
+  "id": "RB-2000-00-0015286",
+  "slot": "RB",
+  "name": "R. Smith",
+  "fullName": "Robert Smith",
+  "season": 2000,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 80,
+  "statLine": "1,521 RUSH YDS | 10 TD",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 19
+ },
+ {
+  "id": "RB-2000-00-0005883",
+  "slot": "RB",
+  "name": "E. George",
+  "fullName": "Eddie George",
+  "season": 2000,
+  "team": "TEN",
+  "cityLabel": "Tennessee",
+  "rating": 78,
+  "statLine": "1,509 RUSH YDS | 16 TD",
+  "colors": {
+   "primary": "#4ab8ff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0eeff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 16
+ },
+ {
+  "id": "RB-2000-00-0016098",
+  "slot": "RB",
+  "name": "F. Taylor",
+  "fullName": "Fred Taylor",
+  "season": 2000,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 78,
+  "statLine": "1,399 RUSH YDS | 14 TD",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 16
+ },
+ {
+  "id": "RB-2000-00-0005779",
+  "slot": "RB",
+  "name": "C. Garner",
+  "fullName": "Charlie Garner",
+  "season": 2000,
+  "team": "SF",
+  "cityLabel": "San Francisco",
+  "rating": 74,
+  "statLine": "1,142 RUSH YDS | 10 TD",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#e0c46a",
+   "accent": "#ffd8d8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "RB-2000-00-0019693",
+  "slot": "RB",
+  "name": "J. Lewis",
+  "fullName": "Jamal Lewis",
+  "season": 2000,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 73,
+  "statLine": "1,364 RUSH YDS | 6 TD",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 13
+ },
+ {
+  "id": "RB-2000-00-0004640",
+  "slot": "RB",
+  "name": "W. Dunn",
+  "fullName": "Warrick Dunn",
+  "season": 2000,
+  "team": "TB",
+  "cityLabel": "Tampa Bay",
+  "rating": 72,
+  "statLine": "1,133 RUSH YDS | 9 TD",
+  "colors": {
+   "primary": "#ff3b4e",
+   "secondary": "#ff8a2e",
+   "accent": "#ffd8dc"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "RB-2000-00-0004052",
+  "slot": "RB",
+  "name": "S. Davis",
+  "fullName": "Stephen Davis",
+  "season": 2000,
+  "team": "WAS",
+  "cityLabel": "Washington",
+  "rating": 71,
+  "statLine": "1,318 RUSH YDS | 11 TD",
+  "colors": {
+   "primary": "#d6334f",
+   "secondary": "#ffd23a",
+   "accent": "#ffd8e0"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "RB-2000-00-0001215",
+  "slot": "RB",
+  "name": "J. Bettis",
+  "fullName": "Jerome Bettis",
+  "season": 2000,
+  "team": "PIT",
+  "cityLabel": "Pittsburgh",
+  "rating": 70,
+  "statLine": "1,341 RUSH YDS | 8 TD",
+  "colors": {
+   "primary": "#ffd23a",
+   "secondary": "#c9d6e3",
+   "accent": "#fff3b0"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "RB-2000-00-0015242",
+  "slot": "RB",
+  "name": "L. Smith",
+  "fullName": "Lamar Smith",
+  "season": 2000,
+  "team": "MIA",
+  "cityLabel": "Miami",
+  "rating": 69,
+  "statLine": "1,077 RUSH YDS | 16 TD",
+  "colors": {
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "RB-2000-00-0017915",
+  "slot": "RB",
+  "name": "R. Williams",
+  "fullName": "Ricky Williams",
+  "season": 2000,
+  "team": "NO",
+  "cityLabel": "New Orleans",
+  "rating": 68,
+  "statLine": "1,000 RUSH YDS | 9 TD",
+  "colors": {
+   "primary": "#e0c46a",
+   "secondary": "#c9d6e3",
+   "accent": "#fff3c8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "RB-2000-00-0017486",
+  "slot": "RB",
+  "name": "T. Wheatley",
+  "fullName": "Tyrone Wheatley",
+  "season": 2000,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 66,
+  "statLine": "1,046 RUSH YDS | 10 TD",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "RB-2000-00-0000316",
+  "slot": "RB",
+  "name": "J. Anderson",
+  "fullName": "Jamal Anderson",
+  "season": 2000,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 63,
+  "statLine": "1,024 RUSH YDS | 6 TD",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "RB-2000-00-0001224",
+  "slot": "RB",
+  "name": "T. Biakabutuka",
+  "fullName": "Tim Biakabutuka",
+  "season": 2000,
+  "team": "CAR",
+  "cityLabel": "Carolina",
+  "rating": 60,
+  "statLine": "627 RUSH YDS | 4 TD",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#bdf2ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "RB-2000-00-0019609",
+  "slot": "RB",
+  "name": "T. Prentice",
+  "fullName": "Travis Prentice",
+  "season": 2000,
+  "team": "CLE",
+  "cityLabel": "Cleveland",
+  "rating": 56,
+  "statLine": "512 RUSH YDS | 8 TD",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#c98a4a",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "RB-2000-00-0002159",
+  "slot": "RB",
+  "name": "S. Bryson",
+  "fullName": "Shawn Bryson",
+  "season": 2000,
+  "team": "BUF",
+  "cityLabel": "Buffalo",
+  "rating": 55,
+  "statLine": "587 RUSH YDS | 2 TD",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ff3b4e",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "RB-2007-00-0020536",
+  "slot": "RB",
+  "name": "L. Tomlinson",
+  "fullName": "LaDainian Tomlinson",
+  "season": 2007,
+  "team": "LAC",
+  "cityLabel": "San Diego",
+  "rating": 92,
+  "statLine": "1,474 RUSH YDS | 18 TD",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "tier": "S",
+  "basePrice": 30
+ },
+ {
+  "id": "RB-2007-00-0025394",
+  "slot": "RB",
+  "name": "A. Peterson",
+  "fullName": "Adrian Peterson",
+  "season": 2007,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 85,
+  "statLine": "1,341 RUSH YDS | 13 TD",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 22
+ },
+ {
+  "id": "RB-2007-00-0019693",
+  "slot": "RB",
+  "name": "J. Lewis",
+  "fullName": "Jamal Lewis",
+  "season": 2007,
+  "team": "CLE",
+  "cityLabel": "Cleveland",
+  "rating": 77,
+  "statLine": "1,303 RUSH YDS | 11 TD",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#c98a4a",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 15
+ },
+ {
+  "id": "RB-2007-00-0021755",
+  "slot": "RB",
+  "name": "E. Graham",
+  "fullName": "Earnest Graham",
+  "season": 2007,
+  "team": "TB",
+  "cityLabel": "Tampa Bay",
+  "rating": 75,
+  "statLine": "898 RUSH YDS | 10 TD",
+  "colors": {
+   "primary": "#ff3b4e",
+   "secondary": "#ff8a2e",
+   "accent": "#ffd8dc"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "RB-2007-00-0022178",
+  "slot": "RB",
+  "name": "W. McGahee",
+  "fullName": "Willis McGahee",
+  "season": 2007,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 73,
+  "statLine": "1,207 RUSH YDS | 8 TD",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 13
+ },
+ {
+  "id": "RB-2007-00-0023545",
+  "slot": "RB",
+  "name": "B. Jacobs",
+  "fullName": "Brandon Jacobs",
+  "season": 2007,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 73,
+  "statLine": "1,011 RUSH YDS | 6 TD",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 13
+ },
+ {
+  "id": "RB-2007-00-0023500",
+  "slot": "RB",
+  "name": "F. Gore",
+  "fullName": "Frank Gore",
+  "season": 2007,
+  "team": "SF",
+  "cityLabel": "San Francisco",
+  "rating": 72,
+  "statLine": "1,102 RUSH YDS | 6 TD",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#e0c46a",
+   "accent": "#ffd8d8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "RB-2007-00-0022093",
+  "slot": "RB",
+  "name": "J. Fargas",
+  "fullName": "Justin Fargas",
+  "season": 2007,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 69,
+  "statLine": "1,009 RUSH YDS | 4 TD",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "RB-2007-00-0024236",
+  "slot": "RB",
+  "name": "L. Maroney",
+  "fullName": "Laurence Maroney",
+  "season": 2007,
+  "team": "NE",
+  "cityLabel": "New England",
+  "rating": 69,
+  "statLine": "835 RUSH YDS | 6 TD",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 11
+ },
+ {
+  "id": "RB-2007-00-0019641",
+  "slot": "RB",
+  "name": "T. Jones",
+  "fullName": "Thomas Jones",
+  "season": 2007,
+  "team": "NYJ",
+  "cityLabel": "New York (AFC)",
+  "rating": 67,
+  "statLine": "1,119 RUSH YDS | 2 TD",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#e8f7ff",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "RB-2007-00-0024260",
+  "slot": "RB",
+  "name": "L. White",
+  "fullName": "LenDale White",
+  "season": 2007,
+  "team": "TEN",
+  "cityLabel": "Tennessee",
+  "rating": 66,
+  "statLine": "1,108 RUSH YDS | 7 TD",
+  "colors": {
+   "primary": "#4ab8ff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0eeff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "RB-2007-00-0021306",
+  "slot": "RB",
+  "name": "A. Peterson",
+  "fullName": "Adrian Peterson",
+  "season": 2007,
+  "team": "CHI",
+  "cityLabel": "Chicago",
+  "rating": 62,
+  "statLine": "510 RUSH YDS | 3 TD",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff8a2e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "RB-2007-00-0019647",
+  "slot": "RB",
+  "name": "S. Alexander",
+  "fullName": "Shaun Alexander",
+  "season": 2007,
+  "team": "SEA",
+  "cityLabel": "Seattle",
+  "rating": 60,
+  "statLine": "716 RUSH YDS | 5 TD",
+  "colors": {
+   "primary": "#2e8bff",
+   "secondary": "#7dff8a",
+   "accent": "#d0e8ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "RB-2007-00-0023439",
+  "slot": "RB",
+  "name": "C. Benson",
+  "fullName": "Cedric Benson",
+  "season": 2007,
+  "team": "CHI",
+  "cityLabel": "Chicago",
+  "rating": 58,
+  "statLine": "678 RUSH YDS | 4 TD",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff8a2e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "RB-2007-00-0020407",
+  "slot": "RB",
+  "name": "R. Johnson",
+  "fullName": "Rudi Johnson",
+  "season": 2007,
+  "team": "CIN",
+  "cityLabel": "Cincinnati",
+  "rating": 55,
+  "statLine": "497 RUSH YDS | 4 TD",
+  "colors": {
+   "primary": "#ff8a2e",
+   "secondary": "#c9d6e3",
+   "accent": "#ffd8b8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "WR-2000-00-0011754",
+  "slot": "WR",
+  "name": "R. Moss",
+  "fullName": "Randy Moss",
+  "season": 2000,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 90,
+  "statLine": "77 REC | 1,437 YDS | 15 TD",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "S",
+  "basePrice": 29
+ },
+ {
+  "id": "WR-2000-00-0007681",
+  "slot": "WR",
+  "name": "T. Holt",
+  "fullName": "Torry Holt",
+  "season": 2000,
+  "team": "LA",
+  "cityLabel": "St. Louis",
+  "rating": 87,
+  "statLine": "82 REC | 1,635 YDS | 6 TD",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ffd23a",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 23
+ },
+ {
+  "id": "WR-2000-00-0002721",
+  "slot": "WR",
+  "name": "C. Carter",
+  "fullName": "Cris Carter",
+  "season": 2000,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 82,
+  "statLine": "96 REC | 1,274 YDS | 9 TD",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 19
+ },
+ {
+  "id": "WR-2000-00-0011770",
+  "slot": "WR",
+  "name": "E. Moulds",
+  "fullName": "Eric Moulds",
+  "season": 2000,
+  "team": "BUF",
+  "cityLabel": "Buffalo",
+  "rating": 78,
+  "statLine": "90 REC | 1,275 YDS | 5 TD",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ff3b4e",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 15
+ },
+ {
+  "id": "WR-2000-00-0002962",
+  "slot": "WR",
+  "name": "W. Chrebet",
+  "fullName": "Wayne Chrebet",
+  "season": 2000,
+  "team": "NYJ",
+  "cityLabel": "New York (AFC)",
+  "rating": 73,
+  "statLine": "69 REC | 937 YDS | 8 TD",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#e8f7ff",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 13
+ },
+ {
+  "id": "WR-2000-00-0014489",
+  "slot": "WR",
+  "name": "B. Schroeder",
+  "fullName": "Bill Schroeder",
+  "season": 2000,
+  "team": "GB",
+  "cityLabel": "Green Bay",
+  "rating": 71,
+  "statLine": "65 REC | 999 YDS | 4 TD",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#ffd23a",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "WR-2000-00-0010500",
+  "slot": "WR",
+  "name": "D. Mason",
+  "fullName": "Derrick Mason",
+  "season": 2000,
+  "team": "TEN",
+  "cityLabel": "Tennessee",
+  "rating": 69,
+  "statLine": "63 REC | 895 YDS | 5 TD",
+  "colors": {
+   "primary": "#4ab8ff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0eeff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 11
+ },
+ {
+  "id": "WR-2000-00-0005668",
+  "slot": "WR",
+  "name": "O. Gadsden",
+  "fullName": "Oronde Gadsden",
+  "season": 2000,
+  "team": "MIA",
+  "cityLabel": "Miami",
+  "rating": 67,
+  "statLine": "53 REC | 753 YDS | 6 TD",
+  "colors": {
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "WR-2000-00-0017160",
+  "slot": "WR",
+  "name": "D. Ward",
+  "fullName": "Dedric Ward",
+  "season": 2000,
+  "team": "NYJ",
+  "cityLabel": "New York (AFC)",
+  "rating": 66,
+  "statLine": "54 REC | 801 YDS | 3 TD",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#e8f7ff",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "WR-2000-00-0008313",
+  "slot": "WR",
+  "name": "S. Jefferson",
+  "fullName": "Shawn Jefferson",
+  "season": 2000,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 65,
+  "statLine": "60 REC | 822 YDS | 2 TD",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "WR-2000-00-0008059",
+  "slot": "WR",
+  "name": "Q. Ismail",
+  "fullName": "Qadry Ismail",
+  "season": 2000,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 64,
+  "statLine": "49 REC | 655 YDS | 5 TD",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "WR-2000-00-0010539",
+  "slot": "WR",
+  "name": "T. Mathis",
+  "fullName": "Terance Mathis",
+  "season": 2000,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 64,
+  "statLine": "57 REC | 679 YDS | 5 TD",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "WR-2000-00-0017162",
+  "slot": "WR",
+  "name": "H. Ward",
+  "fullName": "Hines Ward",
+  "season": 2000,
+  "team": "PIT",
+  "cityLabel": "Pittsburgh",
+  "rating": 63,
+  "statLine": "48 REC | 672 YDS | 4 TD",
+  "colors": {
+   "primary": "#ffd23a",
+   "secondary": "#c9d6e3",
+   "accent": "#fff3b0"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "WR-2000-00-0016440",
+  "slot": "WR",
+  "name": "J. Thrash",
+  "fullName": "James Thrash",
+  "season": 2000,
+  "team": "WAS",
+  "cityLabel": "Washington",
+  "rating": 61,
+  "statLine": "50 REC | 653 YDS | 2 TD",
+  "colors": {
+   "primary": "#d6334f",
+   "secondary": "#ffd23a",
+   "accent": "#ffd8e0"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "WR-2000-00-0017697",
+  "slot": "WR",
+  "name": "T. Wilkins",
+  "fullName": "Terrence Wilkins",
+  "season": 2000,
+  "team": "IND",
+  "cityLabel": "Indianapolis",
+  "rating": 60,
+  "statLine": "43 REC | 569 YDS | 3 TD",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#e8f7ff",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "WR-2000-00-0011568",
+  "slot": "WR",
+  "name": "H. Moore",
+  "fullName": "Herman Moore",
+  "season": 2000,
+  "team": "DET",
+  "cityLabel": "Detroit",
+  "rating": 56,
+  "statLine": "40 REC | 434 YDS | 3 TD",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#9fe7ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "WR-2007-00-0011754",
+  "slot": "WR",
+  "name": "R. Moss",
+  "fullName": "Randy Moss",
+  "season": 2007,
+  "team": "NE",
+  "cityLabel": "New England",
+  "rating": 97,
+  "statLine": "98 REC | 1,493 YDS | 23 TD",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "S",
+  "basePrice": 34
+ },
+ {
+  "id": "WR-2007-00-0020397",
+  "slot": "WR",
+  "name": "C. Johnson",
+  "fullName": "Chad Johnson",
+  "season": 2007,
+  "team": "CIN",
+  "cityLabel": "Cincinnati",
+  "rating": 86,
+  "statLine": "93 REC | 1,440 YDS | 8 TD",
+  "colors": {
+   "primary": "#ff8a2e",
+   "secondary": "#c9d6e3",
+   "accent": "#ffd8b8"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 22
+ },
+ {
+  "id": "WR-2007-00-0022427",
+  "slot": "WR",
+  "name": "W. Welker",
+  "fullName": "Wes Welker",
+  "season": 2007,
+  "team": "NE",
+  "cityLabel": "New England",
+  "rating": 80,
+  "statLine": "112 REC | 1,175 YDS | 8 TD",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 18
+ },
+ {
+  "id": "WR-2007-00-0019642",
+  "slot": "WR",
+  "name": "P. Burress",
+  "fullName": "Plaxico Burress",
+  "season": 2007,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 78,
+  "statLine": "70 REC | 1,025 YDS | 12 TD",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 15
+ },
+ {
+  "id": "WR-2007-00-0010500",
+  "slot": "WR",
+  "name": "D. Mason",
+  "fullName": "Derrick Mason",
+  "season": 2007,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 76,
+  "statLine": "103 REC | 1,087 YDS | 5 TD",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "WR-2007-00-0020337",
+  "slot": "WR",
+  "name": "S. Smith",
+  "fullName": "Steve Smith",
+  "season": 2007,
+  "team": "CAR",
+  "cityLabel": "Carolina",
+  "rating": 74,
+  "statLine": "87 REC | 1,002 YDS | 7 TD",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#bdf2ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 13
+ },
+ {
+  "id": "WR-2007-00-0021981",
+  "slot": "WR",
+  "name": "S. McDonald",
+  "fullName": "Shaun McDonald",
+  "season": 2007,
+  "team": "DET",
+  "cityLabel": "Detroit",
+  "rating": 72,
+  "statLine": "79 REC | 943 YDS | 6 TD",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#9fe7ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "WR-2007-00-0022807",
+  "slot": "WR",
+  "name": "B. Berrian",
+  "fullName": "Bernard Berrian",
+  "season": 2007,
+  "team": "CHI",
+  "cityLabel": "Chicago",
+  "rating": 71,
+  "statLine": "70 REC | 948 YDS | 5 TD",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff8a2e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "WR-2007-00-0020494",
+  "slot": "WR",
+  "name": "S. Moss",
+  "fullName": "Santana Moss",
+  "season": 2007,
+  "team": "WAS",
+  "cityLabel": "Washington",
+  "rating": 67,
+  "statLine": "61 REC | 808 YDS | 3 TD",
+  "colors": {
+   "primary": "#d6334f",
+   "secondary": "#ffd23a",
+   "accent": "#ffd8e0"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "WR-2007-00-0023470",
+  "slot": "WR",
+  "name": "R. Brown",
+  "fullName": "Reggie Brown",
+  "season": 2007,
+  "team": "PHI",
+  "cityLabel": "Philadelphia",
+  "rating": 66,
+  "statLine": "61 REC | 780 YDS | 4 TD",
+  "colors": {
+   "primary": "#1fc4a0",
+   "secondary": "#c9d6e3",
+   "accent": "#c8fff0"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "WR-2007-00-0021337",
+  "slot": "WR",
+  "name": "R. Curry",
+  "fullName": "Ronald Curry",
+  "season": 2007,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 65,
+  "statLine": "55 REC | 717 YDS | 4 TD",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "WR-2007-00-0021982",
+  "slot": "WR",
+  "name": "J. Gage",
+  "fullName": "Justin Gage",
+  "season": 2007,
+  "team": "TEN",
+  "cityLabel": "Tennessee",
+  "rating": 64,
+  "statLine": "55 REC | 750 YDS | 2 TD",
+  "colors": {
+   "primary": "#4ab8ff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0eeff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "WR-2007-00-0025465",
+  "slot": "WR",
+  "name": "J. Jones",
+  "fullName": "James Jones",
+  "season": 2007,
+  "team": "GB",
+  "cityLabel": "Green Bay",
+  "rating": 63,
+  "statLine": "47 REC | 676 YDS | 2 TD",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#ffd23a",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "WR-2007-00-0008962",
+  "slot": "WR",
+  "name": "J. Jurevicius",
+  "fullName": "Joe Jurevicius",
+  "season": 2007,
+  "team": "CLE",
+  "cityLabel": "Cleveland",
+  "rating": 61,
+  "statLine": "50 REC | 614 YDS | 3 TD",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#c98a4a",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "WR-2007-00-0022901",
+  "slot": "WR",
+  "name": "E. Wilford",
+  "fullName": "Ernest Wilford",
+  "season": 2007,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 59,
+  "statLine": "45 REC | 518 YDS | 3 TD",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "WR-2007-00-0023457",
+  "slot": "WR",
+  "name": "M. Clayton",
+  "fullName": "Mark Clayton",
+  "season": 2007,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 57,
+  "statLine": "48 REC | 531 YDS | 0 TD",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "TE-2000-00-0006101",
+  "slot": "TE",
+  "name": "T. Gonzalez",
+  "fullName": "Tony Gonzalez",
+  "season": 2000,
+  "team": "KC",
+  "cityLabel": "Kansas City",
+  "rating": 91,
+  "statLine": "89 REC | 1,160 YDS | 9 TD",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#ffcc2e",
+   "accent": "#fff3b0"
+  },
+  "draftable": true,
+  "tier": "S",
+  "basePrice": 29
+ },
+ {
+  "id": "TE-2000-00-0014722",
+  "slot": "TE",
+  "name": "S. Sharpe",
+  "fullName": "Shannon Sharpe",
+  "season": 2000,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 74,
+  "statLine": "67 REC | 810 YDS | 5 TD",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "TE-2000-00-0008749",
+  "slot": "TE",
+  "name": "F. Jones",
+  "fullName": "Freddie Jones",
+  "season": 2000,
+  "team": "LAC",
+  "cityLabel": "San Diego",
+  "rating": 71,
+  "statLine": "67 REC | 721 YDS | 5 TD",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "TE-2000-00-0001661",
+  "slot": "TE",
+  "name": "K. Brady",
+  "fullName": "Kyle Brady",
+  "season": 2000,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 69,
+  "statLine": "64 REC | 729 YDS | 3 TD",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 11
+ },
+ {
+  "id": "TE-2000-00-0009842",
+  "slot": "TE",
+  "name": "C. Lewis",
+  "fullName": "Chad Lewis",
+  "season": 2000,
+  "team": "PHI",
+  "cityLabel": "Philadelphia",
+  "rating": 69,
+  "statLine": "69 REC | 735 YDS | 3 TD",
+  "colors": {
+   "primary": "#1fc4a0",
+   "secondary": "#c9d6e3",
+   "accent": "#c8fff0"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 11
+ },
+ {
+  "id": "TE-2000-00-0018343",
+  "slot": "TE",
+  "name": "F. Wycheck",
+  "fullName": "Frank Wycheck",
+  "season": 2000,
+  "team": "TEN",
+  "cityLabel": "Tennessee",
+  "rating": 66,
+  "statLine": "70 REC | 636 YDS | 4 TD",
+  "colors": {
+   "primary": "#4ab8ff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0eeff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "TE-2000-00-0004294",
+  "slot": "TE",
+  "name": "K. Dilger",
+  "fullName": "Ken Dilger",
+  "season": 2000,
+  "team": "IND",
+  "cityLabel": "Indianapolis",
+  "rating": 62,
+  "statLine": "47 REC | 538 YDS | 3 TD",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#e8f7ff",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "TE-2000-00-0000166",
+  "slot": "TE",
+  "name": "S. Alexander",
+  "fullName": "Stephen Alexander",
+  "season": 2000,
+  "team": "WAS",
+  "cityLabel": "Washington",
+  "rating": 59,
+  "statLine": "47 REC | 510 YDS | 2 TD",
+  "colors": {
+   "primary": "#d6334f",
+   "secondary": "#ffd23a",
+   "accent": "#ffd8e0"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "TE-2007-00-0022127",
+  "slot": "TE",
+  "name": "J. Witten",
+  "fullName": "Jason Witten",
+  "season": 2007,
+  "team": "DAL",
+  "cityLabel": "Dallas",
+  "rating": 86,
+  "statLine": "96 REC | 1,145 YDS | 7 TD",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#c9d6e3",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 22
+ },
+ {
+  "id": "TE-2007-00-0006101",
+  "slot": "TE",
+  "name": "T. Gonzalez",
+  "fullName": "Tony Gonzalez",
+  "season": 2007,
+  "team": "KC",
+  "cityLabel": "Kansas City",
+  "rating": 85,
+  "statLine": "99 REC | 1,172 YDS | 5 TD",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#ffcc2e",
+   "accent": "#fff3b0"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 21
+ },
+ {
+  "id": "TE-2007-00-0022922",
+  "slot": "TE",
+  "name": "K. Winslow",
+  "fullName": "Kellen Winslow",
+  "season": 2007,
+  "team": "CLE",
+  "cityLabel": "Cleveland",
+  "rating": 83,
+  "statLine": "82 REC | 1,106 YDS | 5 TD",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#c98a4a",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 20
+ },
+ {
+  "id": "TE-2007-00-0022738",
+  "slot": "TE",
+  "name": "C. Cooley",
+  "fullName": "Chris Cooley",
+  "season": 2007,
+  "team": "WAS",
+  "cityLabel": "Washington",
+  "rating": 77,
+  "statLine": "66 REC | 786 YDS | 8 TD",
+  "colors": {
+   "primary": "#d6334f",
+   "secondary": "#ffd23a",
+   "accent": "#ffd8e0"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 15
+ },
+ {
+  "id": "TE-2007-00-0022165",
+  "slot": "TE",
+  "name": "D. Clark",
+  "fullName": "Dallas Clark",
+  "season": 2007,
+  "team": "IND",
+  "cityLabel": "Indianapolis",
+  "rating": 75,
+  "statLine": "58 REC | 616 YDS | 11 TD",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#e8f7ff",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "TE-2007-00-0024313",
+  "slot": "TE",
+  "name": "O. Daniels",
+  "fullName": "Owen Daniels",
+  "season": 2007,
+  "team": "HOU",
+  "cityLabel": "Houston",
+  "rating": 72,
+  "statLine": "63 REC | 768 YDS | 3 TD",
+  "colors": {
+   "primary": "#4a3bff",
+   "secondary": "#ff5a4e",
+   "accent": "#c8c0ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 13
+ },
+ {
+  "id": "TE-2007-00-0021929",
+  "slot": "TE",
+  "name": "D. Lee",
+  "fullName": "Donald Lee",
+  "season": 2007,
+  "team": "GB",
+  "cityLabel": "Green Bay",
+  "rating": 69,
+  "statLine": "48 REC | 575 YDS | 6 TD",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#ffd23a",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 11
+ },
+ {
+  "id": "TE-2007-00-0021148",
+  "slot": "TE",
+  "name": "J. Shockey",
+  "fullName": "Jeremy Shockey",
+  "season": 2007,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 67,
+  "statLine": "57 REC | 619 YDS | 3 TD",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "TE-2007-00-0024276",
+  "slot": "TE",
+  "name": "T. Scheffler",
+  "fullName": "Tony Scheffler",
+  "season": 2007,
+  "team": "DEN",
+  "cityLabel": "Denver",
+  "rating": 67,
+  "statLine": "49 REC | 549 YDS | 5 TD",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#3a5bff",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "TE-2007-00-0024221",
+  "slot": "TE",
+  "name": "V. Davis",
+  "fullName": "Vernon Davis",
+  "season": 2007,
+  "team": "SF",
+  "cityLabel": "San Francisco",
+  "rating": 65,
+  "statLine": "52 REC | 509 YDS | 4 TD",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#e0c46a",
+   "accent": "#ffd8d8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "TE-2007-00-0020285",
+  "slot": "TE",
+  "name": "A. Crumpler",
+  "fullName": "Alge Crumpler",
+  "season": 2007,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 64,
+  "statLine": "42 REC | 444 YDS | 5 TD",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "TE-2007-00-0025425",
+  "slot": "TE",
+  "name": "Z. Miller",
+  "fullName": "Zach Miller",
+  "season": 2007,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 62,
+  "statLine": "44 REC | 444 YDS | 3 TD",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "TE-2007-00-0021213",
+  "slot": "TE",
+  "name": "C. Baker",
+  "fullName": "Chris Baker",
+  "season": 2007,
+  "team": "NYJ",
+  "cityLabel": "New York (AFC)",
+  "rating": 61,
+  "statLine": "41 REC | 411 YDS | 3 TD",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#e8f7ff",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "TE-2007-00-0024369",
+  "slot": "TE",
+  "name": "J. King",
+  "fullName": "Jeff King",
+  "season": 2007,
+  "team": "CAR",
+  "cityLabel": "Carolina",
+  "rating": 59,
+  "statLine": "46 REC | 406 YDS | 2 TD",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#bdf2ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "TE-2007-00-0020455",
+  "slot": "TE",
+  "name": "E. Johnson",
+  "fullName": "Eric Johnson",
+  "season": 2007,
+  "team": "NO",
+  "cityLabel": "New Orleans",
+  "rating": 58,
+  "statLine": "48 REC | 378 YDS | 2 TD",
+  "colors": {
+   "primary": "#e0c46a",
+   "secondary": "#c9d6e3",
+   "accent": "#fff3c8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "OL-2000-MIN",
+  "slot": "OL",
+  "name": "Minnesota '00 OL",
+  "fullName": "Minnesota '00 OL",
+  "season": 2000,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 84,
+  "statLine": "5.0 YPC | 6.6% SACK RATE",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 21
+ },
+ {
+  "id": "OL-2000-LA",
+  "slot": "OL",
+  "name": "St. Louis '00 OL",
+  "fullName": "St. Louis '00 OL",
+  "season": 2000,
+  "team": "LA",
+  "cityLabel": "St. Louis",
+  "rating": 83,
+  "statLine": "4.8 YPC | 7.0% SACK RATE",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ffd23a",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 21
+ },
+ {
+  "id": "OL-2000-LV",
+  "slot": "OL",
+  "name": "Oakland '00 OL",
+  "fullName": "Oakland '00 OL",
+  "season": 2000,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 82,
+  "statLine": "4.8 YPC | 5.6% SACK RATE",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 20
+ },
+ {
+  "id": "OL-2000-PHI",
+  "slot": "OL",
+  "name": "Philadelphia '00 OL",
+  "fullName": "Philadelphia '00 OL",
+  "season": 2000,
+  "team": "PHI",
+  "cityLabel": "Philadelphia",
+  "rating": 78,
+  "statLine": "4.8 YPC | 7.3% SACK RATE",
+  "colors": {
+   "primary": "#1fc4a0",
+   "secondary": "#c9d6e3",
+   "accent": "#c8fff0"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 15
+ },
+ {
+  "id": "OL-2000-DAL",
+  "slot": "OL",
+  "name": "Dallas '00 OL",
+  "fullName": "Dallas '00 OL",
+  "season": 2000,
+  "team": "DAL",
+  "cityLabel": "Dallas",
+  "rating": 73,
+  "statLine": "4.2 YPC | 7.3% SACK RATE",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#c9d6e3",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "OL-2000-BAL",
+  "slot": "OL",
+  "name": "Baltimore '00 OL",
+  "fullName": "Baltimore '00 OL",
+  "season": 2000,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 72,
+  "statLine": "4.3 YPC | 7.9% SACK RATE",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "OL-2000-NO",
+  "slot": "OL",
+  "name": "New Orleans '00 OL",
+  "fullName": "New Orleans '00 OL",
+  "season": 2000,
+  "team": "NO",
+  "cityLabel": "New Orleans",
+  "rating": 72,
+  "statLine": "4.1 YPC | 7.3% SACK RATE",
+  "colors": {
+   "primary": "#e0c46a",
+   "secondary": "#c9d6e3",
+   "accent": "#fff3c8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "OL-2000-NYJ",
+  "slot": "OL",
+  "name": "New York (AFC) '00 OL",
+  "fullName": "New York (AFC) '00 OL",
+  "season": 2000,
+  "team": "NYJ",
+  "cityLabel": "New York (AFC)",
+  "rating": 72,
+  "statLine": "3.5 YPC | 3.0% SACK RATE",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#e8f7ff",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "OL-2000-TEN",
+  "slot": "OL",
+  "name": "Tennessee '00 OL",
+  "fullName": "Tennessee '00 OL",
+  "season": 2000,
+  "team": "TEN",
+  "cityLabel": "Tennessee",
+  "rating": 71,
+  "statLine": "3.8 YPC | 5.5% SACK RATE",
+  "colors": {
+   "primary": "#4ab8ff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0eeff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "OL-2000-KC",
+  "slot": "OL",
+  "name": "Kansas City '00 OL",
+  "fullName": "Kansas City '00 OL",
+  "season": 2000,
+  "team": "KC",
+  "cityLabel": "Kansas City",
+  "rating": 70,
+  "statLine": "3.9 YPC | 5.5% SACK RATE",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#ffcc2e",
+   "accent": "#fff3b0"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "OL-2000-SEA",
+  "slot": "OL",
+  "name": "Seattle '00 OL",
+  "fullName": "Seattle '00 OL",
+  "season": 2000,
+  "team": "SEA",
+  "cityLabel": "Seattle",
+  "rating": 69,
+  "statLine": "4.3 YPC | 8.3% SACK RATE",
+  "colors": {
+   "primary": "#2e8bff",
+   "secondary": "#7dff8a",
+   "accent": "#d0e8ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "OL-2000-MIA",
+  "slot": "OL",
+  "name": "Miami '00 OL",
+  "fullName": "Miami '00 OL",
+  "season": 2000,
+  "team": "MIA",
+  "cityLabel": "Miami",
+  "rating": 68,
+  "statLine": "3.9 YPC | 6.4% SACK RATE",
+  "colors": {
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "OL-2000-DET",
+  "slot": "OL",
+  "name": "Detroit '00 OL",
+  "fullName": "Detroit '00 OL",
+  "season": 2000,
+  "team": "DET",
+  "cityLabel": "Detroit",
+  "rating": 63,
+  "statLine": "3.9 YPC | 9.5% SACK RATE",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#9fe7ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "OL-2000-NE",
+  "slot": "OL",
+  "name": "New England '00 OL",
+  "fullName": "New England '00 OL",
+  "season": 2000,
+  "team": "NE",
+  "cityLabel": "New England",
+  "rating": 58,
+  "statLine": "3.3 YPC | 7.8% SACK RATE",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "OL-2000-CAR",
+  "slot": "OL",
+  "name": "Carolina '00 OL",
+  "fullName": "Carolina '00 OL",
+  "season": 2000,
+  "team": "CAR",
+  "cityLabel": "Carolina",
+  "rating": 54,
+  "statLine": "3.3 YPC | 10.9% SACK RATE",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#bdf2ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "OL-2000-LAC",
+  "slot": "OL",
+  "name": "San Diego '00 OL",
+  "fullName": "San Diego '00 OL",
+  "season": 2000,
+  "team": "LAC",
+  "cityLabel": "San Diego",
+  "rating": 51,
+  "statLine": "3.0 YPC | 8.0% SACK RATE",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "OL-2007-NE",
+  "slot": "OL",
+  "name": "New England '07 OL",
+  "fullName": "New England '07 OL",
+  "season": 2007,
+  "team": "NE",
+  "cityLabel": "New England",
+  "rating": 84,
+  "statLine": "4.1 YPC | 3.5% SACK RATE",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 21
+ },
+ {
+  "id": "OL-2007-NYG",
+  "slot": "OL",
+  "name": "New York (NFC) '07 OL",
+  "fullName": "New York (NFC) '07 OL",
+  "season": 2007,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 83,
+  "statLine": "4.6 YPC | 4.9% SACK RATE",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 21
+ },
+ {
+  "id": "OL-2007-JAX",
+  "slot": "OL",
+  "name": "Jacksonville '07 OL",
+  "fullName": "Jacksonville '07 OL",
+  "season": 2007,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 82,
+  "statLine": "4.6 YPC | 6.0% SACK RATE",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 20
+ },
+ {
+  "id": "OL-2007-MIN",
+  "slot": "OL",
+  "name": "Minnesota '07 OL",
+  "fullName": "Minnesota '07 OL",
+  "season": 2007,
+  "team": "MIN",
+  "cityLabel": "Minnesota",
+  "rating": 81,
+  "statLine": "5.3 YPC | 7.9% SACK RATE",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffd23a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 19
+ },
+ {
+  "id": "OL-2007-NO",
+  "slot": "OL",
+  "name": "New Orleans '07 OL",
+  "fullName": "New Orleans '07 OL",
+  "season": 2007,
+  "team": "NO",
+  "cityLabel": "New Orleans",
+  "rating": 78,
+  "statLine": "3.7 YPC | 2.2% SACK RATE",
+  "colors": {
+   "primary": "#e0c46a",
+   "secondary": "#c9d6e3",
+   "accent": "#fff3c8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 15
+ },
+ {
+  "id": "OL-2007-CIN",
+  "slot": "OL",
+  "name": "Cincinnati '07 OL",
+  "fullName": "Cincinnati '07 OL",
+  "season": 2007,
+  "team": "CIN",
+  "cityLabel": "Cincinnati",
+  "rating": 76,
+  "statLine": "3.7 YPC | 2.9% SACK RATE",
+  "colors": {
+   "primary": "#ff8a2e",
+   "secondary": "#c9d6e3",
+   "accent": "#ffd8b8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "OL-2007-GB",
+  "slot": "OL",
+  "name": "Green Bay '07 OL",
+  "fullName": "Green Bay '07 OL",
+  "season": 2007,
+  "team": "GB",
+  "cityLabel": "Green Bay",
+  "rating": 76,
+  "statLine": "4.1 YPC | 3.2% SACK RATE",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#ffd23a",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "OL-2007-LAC",
+  "slot": "OL",
+  "name": "San Diego '07 OL",
+  "fullName": "San Diego '07 OL",
+  "season": 2007,
+  "team": "LAC",
+  "cityLabel": "San Diego",
+  "rating": 75,
+  "statLine": "4.2 YPC | 4.8% SACK RATE",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "OL-2007-BUF",
+  "slot": "OL",
+  "name": "Buffalo '07 OL",
+  "fullName": "Buffalo '07 OL",
+  "season": 2007,
+  "team": "BUF",
+  "cityLabel": "Buffalo",
+  "rating": 70,
+  "statLine": "4.0 YPC | 5.5% SACK RATE",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ff3b4e",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 11
+ },
+ {
+  "id": "OL-2007-CAR",
+  "slot": "OL",
+  "name": "Carolina '07 OL",
+  "fullName": "Carolina '07 OL",
+  "season": 2007,
+  "team": "CAR",
+  "cityLabel": "Carolina",
+  "rating": 69,
+  "statLine": "4.0 YPC | 6.1% SACK RATE",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#bdf2ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "OL-2007-TEN",
+  "slot": "OL",
+  "name": "Tennessee '07 OL",
+  "fullName": "Tennessee '07 OL",
+  "season": 2007,
+  "team": "TEN",
+  "cityLabel": "Tennessee",
+  "rating": 66,
+  "statLine": "3.9 YPC | 6.1% SACK RATE",
+  "colors": {
+   "primary": "#4ab8ff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0eeff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "OL-2007-LV",
+  "slot": "OL",
+  "name": "Oakland '07 OL",
+  "fullName": "Oakland '07 OL",
+  "season": 2007,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 63,
+  "statLine": "4.1 YPC | 8.5% SACK RATE",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "OL-2007-SEA",
+  "slot": "OL",
+  "name": "Seattle '07 OL",
+  "fullName": "Seattle '07 OL",
+  "season": 2007,
+  "team": "SEA",
+  "cityLabel": "Seattle",
+  "rating": 63,
+  "statLine": "3.8 YPC | 5.8% SACK RATE",
+  "colors": {
+   "primary": "#2e8bff",
+   "secondary": "#7dff8a",
+   "accent": "#d0e8ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "OL-2007-NYJ",
+  "slot": "OL",
+  "name": "New York (AFC) '07 OL",
+  "fullName": "New York (AFC) '07 OL",
+  "season": 2007,
+  "team": "NYJ",
+  "cityLabel": "New York (AFC)",
+  "rating": 61,
+  "statLine": "3.8 YPC | 9.4% SACK RATE",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#e8f7ff",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "OL-2007-SF",
+  "slot": "OL",
+  "name": "San Francisco '07 OL",
+  "fullName": "San Francisco '07 OL",
+  "season": 2007,
+  "team": "SF",
+  "cityLabel": "San Francisco",
+  "rating": 56,
+  "statLine": "4.1 YPC | 9.5% SACK RATE",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#e0c46a",
+   "accent": "#ffd8d8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "OL-2007-KC",
+  "slot": "OL",
+  "name": "Kansas City '07 OL",
+  "fullName": "Kansas City '07 OL",
+  "season": 2007,
+  "team": "KC",
+  "cityLabel": "Kansas City",
+  "rating": 51,
+  "statLine": "3.2 YPC | 8.8% SACK RATE",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#ffcc2e",
+   "accent": "#fff3b0"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "DST-2000-BAL",
+  "slot": "DST",
+  "name": "Baltimore '00 D/ST",
+  "fullName": "Baltimore '00 D/ST",
+  "season": 2000,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 92,
+  "statLine": "165 PTS ALLOWED | 49 TAKEAWAYS",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "tier": "S",
+  "basePrice": 32
+ },
+ {
+  "id": "DST-2000-MIA",
+  "slot": "DST",
+  "name": "Miami '00 D/ST",
+  "fullName": "Miami '00 D/ST",
+  "season": 2000,
+  "team": "MIA",
+  "cityLabel": "Miami",
+  "rating": 82,
+  "statLine": "226 PTS ALLOWED | 39 TAKEAWAYS",
+  "colors": {
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 21
+ },
+ {
+  "id": "DST-2000-PHI",
+  "slot": "DST",
+  "name": "Philadelphia '00 D/ST",
+  "fullName": "Philadelphia '00 D/ST",
+  "season": 2000,
+  "team": "PHI",
+  "cityLabel": "Philadelphia",
+  "rating": 79,
+  "statLine": "245 PTS ALLOWED | 31 TAKEAWAYS",
+  "colors": {
+   "primary": "#1fc4a0",
+   "secondary": "#c9d6e3",
+   "accent": "#c8fff0"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 16
+ },
+ {
+  "id": "DST-2000-NYG",
+  "slot": "DST",
+  "name": "New York (NFC) '00 D/ST",
+  "fullName": "New York (NFC) '00 D/ST",
+  "season": 2000,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 77,
+  "statLine": "246 PTS ALLOWED | 31 TAKEAWAYS",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 15
+ },
+ {
+  "id": "DST-2000-NO",
+  "slot": "DST",
+  "name": "New Orleans '00 D/ST",
+  "fullName": "New Orleans '00 D/ST",
+  "season": 2000,
+  "team": "NO",
+  "cityLabel": "New Orleans",
+  "rating": 76,
+  "statLine": "305 PTS ALLOWED | 35 TAKEAWAYS",
+  "colors": {
+   "primary": "#e0c46a",
+   "secondary": "#c9d6e3",
+   "accent": "#fff3c8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "DST-2000-NYJ",
+  "slot": "DST",
+  "name": "New York (AFC) '00 D/ST",
+  "fullName": "New York (AFC) '00 D/ST",
+  "season": 2000,
+  "team": "NYJ",
+  "cityLabel": "New York (AFC)",
+  "rating": 74,
+  "statLine": "321 PTS ALLOWED | 35 TAKEAWAYS",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#e8f7ff",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 13
+ },
+ {
+  "id": "DST-2000-CAR",
+  "slot": "DST",
+  "name": "Carolina '00 D/ST",
+  "fullName": "Carolina '00 D/ST",
+  "season": 2000,
+  "team": "CAR",
+  "cityLabel": "Carolina",
+  "rating": 71,
+  "statLine": "310 PTS ALLOWED | 37 TAKEAWAYS",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#bdf2ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "DST-2000-GB",
+  "slot": "DST",
+  "name": "Green Bay '00 D/ST",
+  "fullName": "Green Bay '00 D/ST",
+  "season": 2000,
+  "team": "GB",
+  "cityLabel": "Green Bay",
+  "rating": 69,
+  "statLine": "323 PTS ALLOWED | 28 TAKEAWAYS",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#ffd23a",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "DST-2000-IND",
+  "slot": "DST",
+  "name": "Indianapolis '00 D/ST",
+  "fullName": "Indianapolis '00 D/ST",
+  "season": 2000,
+  "team": "IND",
+  "cityLabel": "Indianapolis",
+  "rating": 67,
+  "statLine": "326 PTS ALLOWED | 22 TAKEAWAYS",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#e8f7ff",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "DST-2000-NE",
+  "slot": "DST",
+  "name": "New England '00 D/ST",
+  "fullName": "New England '00 D/ST",
+  "season": 2000,
+  "team": "NE",
+  "cityLabel": "New England",
+  "rating": 66,
+  "statLine": "338 PTS ALLOWED | 23 TAKEAWAYS",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "DST-2000-DAL",
+  "slot": "DST",
+  "name": "Dallas '00 D/ST",
+  "fullName": "Dallas '00 D/ST",
+  "season": 2000,
+  "team": "DAL",
+  "cityLabel": "Dallas",
+  "rating": 64,
+  "statLine": "361 PTS ALLOWED | 25 TAKEAWAYS",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#c9d6e3",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "DST-2000-LAC",
+  "slot": "DST",
+  "name": "San Diego '00 D/ST",
+  "fullName": "San Diego '00 D/ST",
+  "season": 2000,
+  "team": "LAC",
+  "cityLabel": "San Diego",
+  "rating": 63,
+  "statLine": "440 PTS ALLOWED | 21 TAKEAWAYS",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "DST-2000-SEA",
+  "slot": "DST",
+  "name": "Seattle '00 D/ST",
+  "fullName": "Seattle '00 D/ST",
+  "season": 2000,
+  "team": "SEA",
+  "cityLabel": "Seattle",
+  "rating": 60,
+  "statLine": "405 PTS ALLOWED | 27 TAKEAWAYS",
+  "colors": {
+   "primary": "#2e8bff",
+   "secondary": "#7dff8a",
+   "accent": "#d0e8ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "DST-2000-LA",
+  "slot": "DST",
+  "name": "St. Louis '00 D/ST",
+  "fullName": "St. Louis '00 D/ST",
+  "season": 2000,
+  "team": "LA",
+  "cityLabel": "St. Louis",
+  "rating": 58,
+  "statLine": "471 PTS ALLOWED | 25 TAKEAWAYS",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ffd23a",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "DST-2000-ARI",
+  "slot": "DST",
+  "name": "Arizona '00 D/ST",
+  "fullName": "Arizona '00 D/ST",
+  "season": 2000,
+  "team": "ARI",
+  "cityLabel": "Arizona",
+  "rating": 54,
+  "statLine": "443 PTS ALLOWED | 20 TAKEAWAYS",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#ffd23a",
+   "accent": "#ffe0e6"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "DST-2007-LAC",
+  "slot": "DST",
+  "name": "San Diego '07 D/ST",
+  "fullName": "San Diego '07 D/ST",
+  "season": 2007,
+  "team": "LAC",
+  "cityLabel": "San Diego",
+  "rating": 89,
+  "statLine": "284 PTS ALLOWED | 48 TAKEAWAYS",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "tier": "S",
+  "basePrice": 30
+ },
+ {
+  "id": "DST-2007-SEA",
+  "slot": "DST",
+  "name": "Seattle '07 D/ST",
+  "fullName": "Seattle '07 D/ST",
+  "season": 2007,
+  "team": "SEA",
+  "cityLabel": "Seattle",
+  "rating": 84,
+  "statLine": "291 PTS ALLOWED | 34 TAKEAWAYS",
+  "colors": {
+   "primary": "#2e8bff",
+   "secondary": "#7dff8a",
+   "accent": "#d0e8ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 22
+ },
+ {
+  "id": "DST-2007-NE",
+  "slot": "DST",
+  "name": "New England '07 D/ST",
+  "fullName": "New England '07 D/ST",
+  "season": 2007,
+  "team": "NE",
+  "cityLabel": "New England",
+  "rating": 81,
+  "statLine": "274 PTS ALLOWED | 31 TAKEAWAYS",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "tier": "A",
+  "basePrice": 20
+ },
+ {
+  "id": "DST-2007-GB",
+  "slot": "DST",
+  "name": "Green Bay '07 D/ST",
+  "fullName": "Green Bay '07 D/ST",
+  "season": 2007,
+  "team": "GB",
+  "cityLabel": "Green Bay",
+  "rating": 78,
+  "statLine": "291 PTS ALLOWED | 28 TAKEAWAYS",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#ffd23a",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 15
+ },
+ {
+  "id": "DST-2007-CHI",
+  "slot": "DST",
+  "name": "Chicago '07 D/ST",
+  "fullName": "Chicago '07 D/ST",
+  "season": 2007,
+  "team": "CHI",
+  "cityLabel": "Chicago",
+  "rating": 75,
+  "statLine": "348 PTS ALLOWED | 33 TAKEAWAYS",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff8a2e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 14
+ },
+ {
+  "id": "DST-2007-JAX",
+  "slot": "DST",
+  "name": "Jacksonville '07 D/ST",
+  "fullName": "Jacksonville '07 D/ST",
+  "season": 2007,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 73,
+  "statLine": "304 PTS ALLOWED | 28 TAKEAWAYS",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 13
+ },
+ {
+  "id": "DST-2007-NYG",
+  "slot": "DST",
+  "name": "New York (NFC) '07 D/ST",
+  "fullName": "New York (NFC) '07 D/ST",
+  "season": 2007,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 72,
+  "statLine": "351 PTS ALLOWED | 25 TAKEAWAYS",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "DST-2007-CAR",
+  "slot": "DST",
+  "name": "Carolina '07 D/ST",
+  "fullName": "Carolina '07 D/ST",
+  "season": 2007,
+  "team": "CAR",
+  "cityLabel": "Carolina",
+  "rating": 69,
+  "statLine": "347 PTS ALLOWED | 30 TAKEAWAYS",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#bdf2ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 9
+ },
+ {
+  "id": "DST-2007-BUF",
+  "slot": "DST",
+  "name": "Buffalo '07 D/ST",
+  "fullName": "Buffalo '07 D/ST",
+  "season": 2007,
+  "team": "BUF",
+  "cityLabel": "Buffalo",
+  "rating": 67,
+  "statLine": "354 PTS ALLOWED | 30 TAKEAWAYS",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ff3b4e",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "DST-2007-CIN",
+  "slot": "DST",
+  "name": "Cincinnati '07 D/ST",
+  "fullName": "Cincinnati '07 D/ST",
+  "season": 2007,
+  "team": "CIN",
+  "cityLabel": "Cincinnati",
+  "rating": 66,
+  "statLine": "385 PTS ALLOWED | 34 TAKEAWAYS",
+  "colors": {
+   "primary": "#ff8a2e",
+   "secondary": "#c9d6e3",
+   "accent": "#ffd8b8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "DST-2007-SF",
+  "slot": "DST",
+  "name": "San Francisco '07 D/ST",
+  "fullName": "San Francisco '07 D/ST",
+  "season": 2007,
+  "team": "SF",
+  "cityLabel": "San Francisco",
+  "rating": 64,
+  "statLine": "364 PTS ALLOWED | 21 TAKEAWAYS",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#e0c46a",
+   "accent": "#ffd8d8"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 8
+ },
+ {
+  "id": "DST-2007-LV",
+  "slot": "DST",
+  "name": "Oakland '07 D/ST",
+  "fullName": "Oakland '07 D/ST",
+  "season": 2007,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 61,
+  "statLine": "398 PTS ALLOWED | 26 TAKEAWAYS",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "DST-2007-HOU",
+  "slot": "DST",
+  "name": "Houston '07 D/ST",
+  "fullName": "Houston '07 D/ST",
+  "season": 2007,
+  "team": "HOU",
+  "cityLabel": "Houston",
+  "rating": 60,
+  "statLine": "384 PTS ALLOWED | 25 TAKEAWAYS",
+  "colors": {
+   "primary": "#4a3bff",
+   "secondary": "#ff5a4e",
+   "accent": "#c8c0ff"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "DST-2007-ATL",
+  "slot": "DST",
+  "name": "Atlanta '07 D/ST",
+  "fullName": "Atlanta '07 D/ST",
+  "season": 2007,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 59,
+  "statLine": "414 PTS ALLOWED | 27 TAKEAWAYS",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "DST-2007-MIA",
+  "slot": "DST",
+  "name": "Miami '07 D/ST",
+  "fullName": "Miami '07 D/ST",
+  "season": 2007,
+  "team": "MIA",
+  "cityLabel": "Miami",
+  "rating": 52,
+  "statLine": "437 PTS ALLOWED | 22 TAKEAWAYS",
+  "colors": {
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
+  },
+  "draftable": true,
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2000-TEN",
+  "slot": "COACH",
+  "name": "J. Fisher",
+  "fullName": "Jeff Fisher",
+  "season": 2000,
+  "team": "TEN",
+  "cityLabel": "Tennessee",
+  "rating": 84,
+  "statLine": "13-3 | +155 PT DIFF",
+  "colors": {
+   "primary": "#4ab8ff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0eeff"
+  },
+  "draftable": true,
+  "scheme": "DEFENSIVE",
+  "tier": "A",
+  "basePrice": 17
+ },
+ {
+  "id": "COACH-2000-BAL",
+  "slot": "COACH",
+  "name": "B. Billick",
+  "fullName": "Brian Billick",
+  "season": 2000,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 83,
+  "statLine": "12-4 | +168 PT DIFF",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "scheme": "DEFENSIVE",
+  "tier": "A",
+  "basePrice": 16
+ },
+ {
+  "id": "COACH-2000-LV",
+  "slot": "COACH",
+  "name": "J. Gruden",
+  "fullName": "Jon Gruden",
+  "season": 2000,
+  "team": "LV",
+  "cityLabel": "Oakland",
+  "rating": 83,
+  "statLine": "12-4 | +180 PT DIFF",
+  "colors": {
+   "primary": "#c9d6e3",
+   "secondary": "#7d7d9a",
+   "accent": "#ffffff"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "A",
+  "basePrice": 16
+ },
+ {
+  "id": "COACH-2000-DEN",
+  "slot": "COACH",
+  "name": "M. Shanahan",
+  "fullName": "Mike Shanahan",
+  "season": 2000,
+  "team": "DEN",
+  "cityLabel": "Denver",
+  "rating": 79,
+  "statLine": "11-5 | +116 PT DIFF",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#3a5bff",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "COACH-2000-PHI",
+  "slot": "COACH",
+  "name": "A. Reid",
+  "fullName": "Andy Reid",
+  "season": 2000,
+  "team": "PHI",
+  "cityLabel": "Philadelphia",
+  "rating": 79,
+  "statLine": "11-5 | +106 PT DIFF",
+  "colors": {
+   "primary": "#1fc4a0",
+   "secondary": "#c9d6e3",
+   "accent": "#c8fff0"
+  },
+  "draftable": true,
+  "scheme": "DEFENSIVE",
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "COACH-2000-LA",
+  "slot": "COACH",
+  "name": "M. Martz",
+  "fullName": "Mike Martz",
+  "season": 2000,
+  "team": "LA",
+  "cityLabel": "St. Louis",
+  "rating": 76,
+  "statLine": "10-6 | +69 PT DIFF",
+  "colors": {
+   "primary": "#2e6bff",
+   "secondary": "#ffd23a",
+   "accent": "#cfe0ff"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "B",
+  "basePrice": 11
+ },
+ {
+  "id": "COACH-2000-NO",
+  "slot": "COACH",
+  "name": "J. Haslett",
+  "fullName": "Jim Haslett",
+  "season": 2000,
+  "team": "NO",
+  "cityLabel": "New Orleans",
+  "rating": 75,
+  "statLine": "10-6 | +49 PT DIFF",
+  "colors": {
+   "primary": "#e0c46a",
+   "secondary": "#c9d6e3",
+   "accent": "#fff3c8"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "B",
+  "basePrice": 10
+ },
+ {
+  "id": "COACH-2000-GB",
+  "slot": "COACH",
+  "name": "M. Sherman",
+  "fullName": "Mike Sherman",
+  "season": 2000,
+  "team": "GB",
+  "cityLabel": "Green Bay",
+  "rating": 73,
+  "statLine": "9-7 | +30 PT DIFF",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#ffd23a",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "B",
+  "basePrice": 10
+ },
+ {
+  "id": "COACH-2000-WAS",
+  "slot": "COACH",
+  "name": "T. Robiskie",
+  "fullName": "Terry Robiskie",
+  "season": 2000,
+  "team": "WAS",
+  "cityLabel": "Washington",
+  "rating": 72,
+  "statLine": "7-6 | +20 PT DIFF",
+  "colors": {
+   "primary": "#d6334f",
+   "secondary": "#ffd23a",
+   "accent": "#ffd8e0"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 10
+ },
+ {
+  "id": "COACH-2000-JAX",
+  "slot": "COACH",
+  "name": "T. Coughlin",
+  "fullName": "Tom Coughlin",
+  "season": 2000,
+  "team": "JAX",
+  "cityLabel": "Jacksonville",
+  "rating": 69,
+  "statLine": "7-9 | +40 PT DIFF",
+  "colors": {
+   "primary": "#1fd6d6",
+   "secondary": "#ffd23a",
+   "accent": "#c8fff8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "COACH-2000-DET",
+  "slot": "COACH",
+  "name": "G. Moeller",
+  "fullName": "Gary Moeller",
+  "season": 2000,
+  "team": "DET",
+  "cityLabel": "Detroit",
+  "rating": 68,
+  "statLine": "4-5 | -9 PT DIFF",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#9fe7ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "COACH-2000-SF",
+  "slot": "COACH",
+  "name": "S. Mariucci",
+  "fullName": "Steve Mariucci",
+  "season": 2000,
+  "team": "SF",
+  "cityLabel": "San Francisco",
+  "rating": 65,
+  "statLine": "6-10 | -34 PT DIFF",
+  "colors": {
+   "primary": "#ff3030",
+   "secondary": "#e0c46a",
+   "accent": "#ffd8d8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2000-NE",
+  "slot": "COACH",
+  "name": "B. Belichick",
+  "fullName": "Bill Belichick",
+  "season": 2000,
+  "team": "NE",
+  "cityLabel": "New England",
+  "rating": 62,
+  "statLine": "5-11 | -62 PT DIFF",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2000-CIN",
+  "slot": "COACH",
+  "name": "D. LeBeau",
+  "fullName": "Dick LeBeau",
+  "season": 2000,
+  "team": "CIN",
+  "cityLabel": "Cincinnati",
+  "rating": 60,
+  "statLine": "4-9 | -107 PT DIFF",
+  "colors": {
+   "primary": "#ff8a2e",
+   "secondary": "#c9d6e3",
+   "accent": "#ffd8b8"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2000-ATL",
+  "slot": "COACH",
+  "name": "D. Reeves",
+  "fullName": "Dan Reeves",
+  "season": 2000,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 57,
+  "statLine": "4-12 | -161 PT DIFF",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "C",
+  "basePrice": 5
+ },
+ {
+  "id": "COACH-2000-LAC",
+  "slot": "COACH",
+  "name": "M. Riley",
+  "fullName": "Mike Riley",
+  "season": 2000,
+  "team": "LAC",
+  "cityLabel": "San Diego",
+  "rating": 51,
+  "statLine": "1-15 | -171 PT DIFF",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "C",
+  "basePrice": 5
+ },
+ {
+  "id": "COACH-2007-NE",
+  "slot": "COACH",
+  "name": "B. Belichick",
+  "fullName": "Bill Belichick",
+  "season": 2007,
+  "team": "NE",
+  "cityLabel": "New England",
+  "rating": 94,
+  "statLine": "16-0 | +315 PT DIFF",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "S",
+  "basePrice": 25
+ },
+ {
+  "id": "COACH-2007-DAL",
+  "slot": "COACH",
+  "name": "W. Phillips",
+  "fullName": "Wade Phillips",
+  "season": 2007,
+  "team": "DAL",
+  "cityLabel": "Dallas",
+  "rating": 83,
+  "statLine": "13-3 | +130 PT DIFF",
+  "colors": {
+   "primary": "#3a7bff",
+   "secondary": "#c9d6e3",
+   "accent": "#d8e2ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "A",
+  "basePrice": 16
+ },
+ {
+  "id": "COACH-2007-LAC",
+  "slot": "COACH",
+  "name": "N. Turner",
+  "fullName": "Norv Turner",
+  "season": 2007,
+  "team": "LAC",
+  "cityLabel": "San Diego",
+  "rating": 79,
+  "statLine": "11-5 | +128 PT DIFF",
+  "colors": {
+   "primary": "#2ec4ff",
+   "secondary": "#ffd23a",
+   "accent": "#c8f0ff"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "B",
+  "basePrice": 12
+ },
+ {
+  "id": "COACH-2007-SEA",
+  "slot": "COACH",
+  "name": "M. Holmgren",
+  "fullName": "Mike Holmgren",
+  "season": 2007,
+  "team": "SEA",
+  "cityLabel": "Seattle",
+  "rating": 77,
+  "statLine": "10-6 | +102 PT DIFF",
+  "colors": {
+   "primary": "#2e8bff",
+   "secondary": "#7dff8a",
+   "accent": "#d0e8ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 11
+ },
+ {
+  "id": "COACH-2007-NYG",
+  "slot": "COACH",
+  "name": "T. Coughlin",
+  "fullName": "Tom Coughlin",
+  "season": 2007,
+  "team": "NYG",
+  "cityLabel": "New York (NFC)",
+  "rating": 74,
+  "statLine": "10-6 | +22 PT DIFF",
+  "colors": {
+   "primary": "#3a5bff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0d8ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "B",
+  "basePrice": 10
+ },
+ {
+  "id": "COACH-2007-TEN",
+  "slot": "COACH",
+  "name": "J. Fisher",
+  "fullName": "Jeff Fisher",
+  "season": 2007,
+  "team": "TEN",
+  "cityLabel": "Tennessee",
+  "rating": 73,
+  "statLine": "10-6 | +4 PT DIFF",
+  "colors": {
+   "primary": "#4ab8ff",
+   "secondary": "#ff3b4e",
+   "accent": "#d0eeff"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "B",
+  "basePrice": 10
+ },
+ {
+  "id": "COACH-2007-WAS",
+  "slot": "COACH",
+  "name": "J. Gibbs",
+  "fullName": "Joe Gibbs",
+  "season": 2007,
+  "team": "WAS",
+  "cityLabel": "Washington",
+  "rating": 72,
+  "statLine": "9-7 | +24 PT DIFF",
+  "colors": {
+   "primary": "#d6334f",
+   "secondary": "#ffd23a",
+   "accent": "#ffd8e0"
+  },
+  "draftable": true,
+  "scheme": "GROUND_POUND",
+  "tier": "B",
+  "basePrice": 10
+ },
+ {
+  "id": "COACH-2007-HOU",
+  "slot": "COACH",
+  "name": "G. Kubiak",
+  "fullName": "Gary Kubiak",
+  "season": 2007,
+  "team": "HOU",
+  "cityLabel": "Houston",
+  "rating": 70,
+  "statLine": "8-8 | -5 PT DIFF",
+  "colors": {
+   "primary": "#4a3bff",
+   "secondary": "#ff5a4e",
+   "accent": "#c8c0ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "COACH-2007-CIN",
+  "slot": "COACH",
+  "name": "M. Lewis",
+  "fullName": "Marvin Lewis",
+  "season": 2007,
+  "team": "CIN",
+  "cityLabel": "Cincinnati",
+  "rating": 68,
+  "statLine": "7-9 | -5 PT DIFF",
+  "colors": {
+   "primary": "#ff8a2e",
+   "secondary": "#c9d6e3",
+   "accent": "#ffd8b8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 7
+ },
+ {
+  "id": "COACH-2007-CAR",
+  "slot": "COACH",
+  "name": "J. Fox",
+  "fullName": "John Fox",
+  "season": 2007,
+  "team": "CAR",
+  "cityLabel": "Carolina",
+  "rating": 66,
+  "statLine": "7-9 | -80 PT DIFF",
+  "colors": {
+   "primary": "#1fb6ff",
+   "secondary": "#c9d6e3",
+   "accent": "#bdf2ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2007-DEN",
+  "slot": "COACH",
+  "name": "M. Shanahan",
+  "fullName": "Mike Shanahan",
+  "season": 2007,
+  "team": "DEN",
+  "cityLabel": "Denver",
+  "rating": 65,
+  "statLine": "7-9 | -89 PT DIFF",
+  "colors": {
+   "primary": "#ff7a2e",
+   "secondary": "#3a5bff",
+   "accent": "#ffe0c8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2007-BAL",
+  "slot": "COACH",
+  "name": "B. Billick",
+  "fullName": "Brian Billick",
+  "season": 2007,
+  "team": "BAL",
+  "cityLabel": "Baltimore",
+  "rating": 61,
+  "statLine": "5-11 | -109 PT DIFF",
+  "colors": {
+   "primary": "#a24bff",
+   "secondary": "#ffcf3a",
+   "accent": "#e3c8ff"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2007-NYJ",
+  "slot": "COACH",
+  "name": "E. Mangini",
+  "fullName": "Eric Mangini",
+  "season": 2007,
+  "team": "NYJ",
+  "cityLabel": "New York (AFC)",
+  "rating": 60,
+  "statLine": "4-12 | -87 PT DIFF",
+  "colors": {
+   "primary": "#2ee07a",
+   "secondary": "#e8f7ff",
+   "accent": "#c8ffd8"
+  },
+  "draftable": true,
+  "scheme": "BALANCED",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2007-ATL",
+  "slot": "COACH",
+  "name": "B. Petrino",
+  "fullName": "Bobby Petrino",
+  "season": 2007,
+  "team": "ATL",
+  "cityLabel": "Atlanta",
+  "rating": 59,
+  "statLine": "3-9 | -101 PT DIFF",
+  "colors": {
+   "primary": "#ff2e4d",
+   "secondary": "#c9d6e3",
+   "accent": "#ffb3bf"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "C",
+  "basePrice": 6
+ },
+ {
+  "id": "COACH-2007-MIA",
+  "slot": "COACH",
+  "name": "C. Cameron",
+  "fullName": "Cam Cameron",
+  "season": 2007,
+  "team": "MIA",
+  "cityLabel": "Miami",
+  "rating": 53,
+  "statLine": "1-15 | -170 PT DIFF",
+  "colors": {
+   "primary": "#1fd6c4",
+   "secondary": "#ff8a2e",
+   "accent": "#c8fff4"
+  },
+  "draftable": true,
+  "scheme": "AIR_RAID",
+  "tier": "C",
+  "basePrice": 5
+ }
+]
