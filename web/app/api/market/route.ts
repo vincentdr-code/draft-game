@@ -6,9 +6,8 @@ import { errorResponse } from '@/lib/http';
 import { marketMovers } from '@/lib/market/service';
 
 export async function GET(req: NextRequest) {
-  // Read outside the try so Next's prerender bail-out signal is not swallowed by errorResponse.
-  const slot = (req.nextUrl.searchParams.get('slot') ?? 'QB').toUpperCase();
   try {
+    const slot = (req.nextUrl.searchParams.get('slot') ?? 'QB').toUpperCase();
     if (!(SLOTS as readonly string[]).includes(slot)) throw new DraftError(400, 'Unknown slot');
     return Response.json(await marketMovers(getDb(), slot as Slot));
   } catch (err) {
