@@ -5,7 +5,7 @@ import { addTestChampions, seededTestDb } from '../../db/testing';
 import { pickCard, startDraft } from '../../draft/service';
 import { tapMsFor } from '../../engine/needle';
 import { SLOTS, type Decision, type Pending } from '../../engine/types';
-import { ENGINE_VERSION } from '../../engine';
+import { ENGINE_VERSION, simulate } from '../../engine';
 import { abandonRun, createGame, getGame, getRun, startRun, submitDecision } from '../service';
 import { forfeitMargin } from '../runState';
 import type { GameView } from '../types';
@@ -217,5 +217,13 @@ describe('play service', () => {
     for (const bad of [null, 'AGGRESSIVE', 7]) {
       await expect(submitDecision(db, ME, game.id, 0, bad as unknown as Decision, at(1))).rejects.toMatchObject({ status: 400 });
     }
+  });
+
+  it('lets a finished server game be audited with simulate()', async () => {
+    const { db, teamId } = await setup();
+    const run = await startRun(db, ME, teamId, 'champions', T0, 5);
+    const done = await playOut(db, await createGame(db, ME, run.id, T0));
+    const [row] = await db.select().from(games).where(eq(games.id, done.id));
+    expect(simulate(row.human, row.opponent.team, row.seed, row.decisions)).toEqual(row.result);
   });
 });

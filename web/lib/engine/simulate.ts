@@ -14,7 +14,7 @@ export function defaultDecision(p: Pending): Decision {
  * Replays a game. Missing inputs at the end are filled with defaults; extra inputs or
  * invalid ones throw GameError (the server treats that as a failed verification).
  */
-export function simulate(human: Team, opponent: Team, seed: number, inputs: readonly Decision[]): GameResult {
+export function simulate(human: Team, opponent: Team, seed: number | string, inputs: readonly Decision[]): GameResult {
   const game = new Game({ human, opponent }, seed);
   let i = 0;
   for (let p = game.pending(); p; p = game.pending()) {
