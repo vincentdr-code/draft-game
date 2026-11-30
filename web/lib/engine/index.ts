@@ -10,3 +10,6 @@ export { simulate, defaultDecision } from './simulate';
 export { autoPlay, randomPolicy, decentPolicy, DEFAULT_TAP_ERROR, type Policy } from './autoplay';
 export { needlePosition, tapMsFor, CLUTCH_LIMIT_MS, type Needle } from './needle';
 export { POWER_SIDE, POWER_NAMES, powerEffect } from './powers';
+
+/** Bump when a change makes stored games replay differently. Games from another version cannot be continued. */
+export const ENGINE_VERSION = 1;

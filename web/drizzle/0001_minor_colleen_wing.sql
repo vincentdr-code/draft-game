@@ -5,6 +5,7 @@ CREATE TABLE "games" (
 	"opponent" jsonb NOT NULL,
 	"human" jsonb NOT NULL,
 	"seed" text NOT NULL,
+	"engine_version" integer NOT NULL,
 	"decisions" jsonb NOT NULL,
 	"status" text DEFAULT 'active' NOT NULL,
 	"result" jsonb,

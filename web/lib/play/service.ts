@@ -3,6 +3,7 @@ import type { Db } from '../db/client';
 import { champions, games, players, runs, teams } from '../db/schema';
 import { dealSeed } from '../draft/rules';
 import { Game } from '../engine/game';
+import { ENGINE_VERSION } from '../engine';
 import { POWER_NAMES } from '../engine/powers';
 import { createRng } from '../engine/rng';
 import { defaultDecision } from '../engine/simulate';
@@ -61,18 +62,28 @@ async function runView(db: Db, run: RunRow): Promise<RunView> {
   };
 }
 
+const CANNOT_CONTINUE = "This game can't continue after an update; end the run from the play screen";
+
 /** Rebuilds the live game from its stored decisions. */
 function replay(row: GameRow): Game {
-  const game = new Game({ human: row.human, opponent: row.opponent.team }, row.seed);
-  for (const d of row.decisions) game.apply(d);
-  return game;
+  if (row.engineVersion !== ENGINE_VERSION) throw new ApiError(409, CANNOT_CONTINUE);
+  try {
+    const game = new Game({ human: row.human, opponent: row.opponent.team }, row.seed);
+    for (const d of row.decisions) game.apply(d);
+    return game;
+  } catch {
+    throw new ApiError(409, CANNOT_CONTINUE);
+  }
 }
 
 const namesOf = (team: Team) => Object.fromEntries(SLOTS.map((s) => [s, team.cards[s].name])) as Record<Slot, string>;
 
-function gameView(row: GameRow, run: RunRow, game = replay(row)): GameView {
-  const state = game.state();
-  const result = game.result();
+function gameView(row: GameRow, run: RunRow, live?: Game): GameView {
+  // A finished game is shown from its stored result, so later engine changes cannot rewrite history.
+  const stored = row.status === 'done' ? row.result : null;
+  const game = stored ? null : (live ?? replay(row));
+  const state = game?.state();
+  const result = stored ?? game!.result();
   const { kind, name, subtitle, teamRating, colors } = row.opponent;
   return {
     id: row.id,
@@ -84,10 +95,17 @@ function gameView(row: GameRow, run: RunRow, game = replay(row)): GameView {
     youColors: { primary: '#ff2e88', secondary: '#39d0ff', accent: '#ffe23d' },
     names: { human: namesOf(row.human), opponent: namesOf(row.opponent.team) },
     powerName: POWER_NAMES[row.human.cards.COACH.scheme!],
-    state: { quarter: state.quarter, elapsed: state.elapsed, score: state.score, overtime: state.overtime },
+    state: stored
+      ? {
+          quarter: stored.drives.length > 0 ? stored.drives[stored.drives.length - 1].quarter : 4,
+          elapsed: 3600,
+          score: stored.score,
+          overtime: stored.overtime,
+        }
+      : { quarter: state!.quarter, elapsed: state!.elapsed, score: state!.score, overtime: state!.overtime },
     promptIndex: row.decisions.length,
-    pending: row.status === 'active' && run.status === 'active' ? game.pending() : null,
-    drives: game.log(),
+    pending: row.status === 'active' && run.status === 'active' && game ? game.pending() : null,
+    drives: stored ? stored.drives : game!.log(),
     result: result ? { winner: result.winner, score: result.score, overtime: result.overtime } : null,
     run: { wins: run.wins, status: run.status },
   };
@@ -157,7 +175,7 @@ export async function createGame(db: Db, playerId: string, runId: string, now = 
     const human = (await loadTeam(tx, team.id, team.cards)).team;
     const [row] = await tx
       .insert(games)
-      .values({ runId: run.id, number, opponent, human, seed: randomGameSeed(), decisions: [], promptAt: now, createdAt: now })
+      .values({ runId: run.id, number, opponent, human, seed: randomGameSeed(), engineVersion: ENGINE_VERSION, decisions: [], promptAt: now, createdAt: now })
       .returning();
     return gameView(row, run);
   });

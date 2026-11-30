@@ -5,6 +5,7 @@ import { addTestChampions, seededTestDb } from '../../db/testing';
 import { pickCard, startDraft } from '../../draft/service';
 import { tapMsFor } from '../../engine/needle';
 import { SLOTS, type Decision, type Pending } from '../../engine/types';
+import { ENGINE_VERSION } from '../../engine';
 import { abandonRun, createGame, getGame, getRun, startRun, submitDecision } from '../service';
 import type { GameView } from '../types';
 
@@ -133,4 +134,40 @@ describe('play service', () => {
     await expect(submitDecision(db, ME, game.id, 0, answer(game.pending!), at(6))).rejects.toMatchObject({ status: 409 });
     expect((await startRun(db, ME, teamId, 'champions', at(7))).id).not.toBe(run.id);
   });
+
+  it('stores the engine version and refuses to continue a game from another version', async () => {
+    const { db, teamId } = await setup();
+    const run = await startRun(db, ME, teamId, 'champions', T0, 5);
+    const game = await createGame(db, ME, run.id, T0);
+    const [row] = await db.select().from(games).where(eq(games.id, game.id));
+    expect(row.engineVersion).toBe(ENGINE_VERSION);
+    await db.update(games).set({ engineVersion: ENGINE_VERSION + 1 }).where(eq(games.id, game.id));
+    await expect(getGame(db, ME, game.id, at(1))).rejects.toMatchObject({ status: 409 });
+    await expect(submitDecision(db, ME, game.id, 0, answer(game.pending!), at(2))).rejects.toMatchObject({ status: 409 });
+    // The run can still be ended.
+    expect((await abandonRun(db, ME, run.id, at(3))).status).toBe('abandoned');
+  });
+
+  it('returns 409, not a crash, when a stored game cannot be replayed', async () => {
+    const { db, teamId } = await setup();
+    const run = await startRun(db, ME, teamId, 'champions', T0, 5);
+    const game = await createGame(db, ME, run.id, T0);
+    await db.update(games).set({ decisions: [{ kind: 'bogus' } as unknown as Decision] }).where(eq(games.id, game.id));
+    await expect(getGame(db, ME, game.id, at(1))).rejects.toMatchObject({ status: 409 });
+  });
+
+  it('shows a finished game from its stored result even after the engine version changes', async () => {
+    const { db, teamId } = await setup();
+    const run = await startRun(db, ME, teamId, 'champions', T0, 5);
+    const done = await playOut(db, await createGame(db, ME, run.id, T0));
+    await db.update(games).set({ engineVersion: ENGINE_VERSION + 1, decisions: [] }).where(eq(games.id, done.id));
+    const again = await getGame(db, ME, done.id, at(9999));
+    expect(again.status).toBe('done');
+    expect(again.result).toEqual(done.result);
+    expect(again.state.score).toEqual(done.result!.score);
+    expect(again.state.elapsed).toBe(3600);
+    expect(again.drives).toEqual(done.drives);
+    expect(again.pending).toBeNull();
+  });
+
 });

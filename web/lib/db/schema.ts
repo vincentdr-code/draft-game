@@ -140,6 +140,8 @@ export const games = pgTable(
     human: jsonb('human').$type<Team>().notNull(),
     /** 64 hex characters (a ChaCha20 key). Server only. Never include it in any response. */
     seed: text('seed').notNull(),
+    /** ENGINE_VERSION when the game was created; a different version cannot replay it. */
+    engineVersion: integer('engine_version').notNull(),
     decisions: jsonb('decisions').$type<Decision[]>().notNull(),
     status: text('status').$type<'active' | 'done'>().notNull().default('active'),
     result: jsonb('result').$type<GameResult>(),

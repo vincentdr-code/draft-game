@@ -1,5 +1,5 @@
 {
-  "id": "efba1ba0-18e8-4600-b633-49748fc4b3f1",
+  "id": "de0f0213-4200-49b1-9af7-0f5f02b808f0",
   "prevId": "114c69d1-6691-490d-ac17-06b465b291aa",
   "version": "7",
   "dialect": "postgresql",
@@ -449,6 +449,12 @@
         "seed": {
           "name": "seed",
           "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "engine_version": {
+          "name": "engine_version",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
