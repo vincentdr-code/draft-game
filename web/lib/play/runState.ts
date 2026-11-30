@@ -13,7 +13,7 @@ export function nextRunState(
   return { wins, pointDiff, status: run.mode === 'champions' && wins >= GAUNTLET_LENGTH ? 'won' : 'active' };
 }
 
-/** Point differential charged for abandoning a game: at least a 7-point loss, more if already further behind. */
+/** Point differential charged for abandoning a game: at least a 21-point loss, so quitting never beats playing a hard game, more if already further behind. */
 export function forfeitMargin(score: { human: number; opponent: number }): number {
-  return Math.min(score.human - score.opponent, -7);
+  return Math.min(score.human - score.opponent, -21);
 }

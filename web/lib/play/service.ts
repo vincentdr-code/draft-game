@@ -145,7 +145,7 @@ export async function abandonRun(db: Db, playerId: string, runId: string, now = 
     if (run.status !== 'active') throw new ApiError(409, 'This run is already over');
     // Leaving a game in progress counts as a loss, so quitting never improves point differential.
     const [open] = await tx.select().from(games).where(and(eq(games.runId, run.id), eq(games.status, 'active')));
-    let margin = -7;
+    let margin = -21;
     if (open) {
       let score = { human: 0, opponent: 0 };
       let drives: DriveLog[] = [];

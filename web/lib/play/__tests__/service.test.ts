@@ -181,15 +181,15 @@ describe('play service', () => {
     expect(row.status).toBe('done');
     expect(row.result!.winner).toBe('opponent');
     expect(row.result!.score).toEqual({ human: 0, opponent: 0 });
-    expect(ended.pointDiff).toBe(-7);
+    expect(ended.pointDiff).toBe(-21);
     expect(ended.activeGameId).toBeNull();
   });
 
-  it('forfeits by at least 7 points even when ahead, and by the deficit when further behind', () => {
-    expect(forfeitMargin({ human: 14, opponent: 0 })).toBe(-7);
-    expect(forfeitMargin({ human: 0, opponent: 0 })).toBe(-7);
-    expect(forfeitMargin({ human: 0, opponent: 21 })).toBe(-21);
-    expect(forfeitMargin({ human: 10, opponent: 14 })).toBe(-7);
+  it('forfeits by at least 21 points even when ahead, and by the deficit when further behind', () => {
+    expect(forfeitMargin({ human: 14, opponent: 0 })).toBe(-21);
+    expect(forfeitMargin({ human: 0, opponent: 0 })).toBe(-21);
+    expect(forfeitMargin({ human: 0, opponent: 28 })).toBe(-28);
+    expect(forfeitMargin({ human: 10, opponent: 14 })).toBe(-21);
   });
 
   it('applies the forfeit margin to a game abandoned mid-way', async () => {
@@ -204,7 +204,7 @@ describe('play service', () => {
     if (view.status === 'done') return; // finished level; nothing to forfeit
     const { human, opponent } = view.state.score;
     const ended = await abandonRun(db, ME, run.id, at(clock + 1));
-    expect(ended.pointDiff).toBe(Math.min(human - opponent, -7));
+    expect(ended.pointDiff).toBe(Math.min(human - opponent, -21));
     const [row] = await db.select().from(games).where(eq(games.id, view.id));
     expect(row.result!.score).toEqual({ human, opponent });
     expect(row.result!.drives.length).toBe(view.drives.length);
