@@ -1,5 +1,6 @@
 export * from './types';
 export { createRng, weightedPick, type Rng } from './rng';
+export { createChaChaRng } from './chacha';
 export { edge, effectiveRating, offenseStrength, defenseStrength } from './strength';
 export { assertValidTeam } from './validate';
 export { Game, GAME_SECONDS, HALF_SECONDS, type GameState } from './game';

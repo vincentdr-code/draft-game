@@ -57,7 +57,14 @@ describe('play service', () => {
     expect(b.id).toBe(a.id);
     expect(a.opponent.kind).toBe('champion');
     expect(a.pending).not.toBeNull();
-    expect(JSON.stringify(a)).not.toContain('seed');
+    const json = JSON.stringify(a);
+    expect(json).not.toContain('seed');
+    const [row] = await db.select().from(games).where(eq(games.id, a.id));
+    expect(row.seed).toMatch(/^[0-9a-f]{64}$/);
+    expect(json).not.toContain(row.seed);
+    expect(json).not.toContain('"rating"');
+    expect(Object.keys(a.opponent).sort()).toEqual(['colors', 'kind', 'name', 'subtitle', 'teamRating']);
+    expect(Object.keys(a.names.human).every((k) => typeof (a.names.human as Record<string, unknown>)[k] === 'string')).toBe(true);
     await expect(getGame(db, OTHER, a.id, T0)).rejects.toMatchObject({ status: 404 });
   });
 

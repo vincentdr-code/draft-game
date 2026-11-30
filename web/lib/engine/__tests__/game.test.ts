@@ -21,6 +21,15 @@ describe('Game', () => {
     }
   });
 
+  it('accepts a 64-hex-character seed string and rejects other strings', () => {
+    const teams = { human: makeTeam('A', 70), opponent: makeTeam('B', 70) };
+    const key = 'ab'.repeat(32);
+    expect(new Game(teams, key).pending()).toEqual(new Game(teams, key).pending());
+    for (const bad of ['', 'abc', 'zz'.repeat(32), 'ab'.repeat(33)]) {
+      expect(() => new Game(teams, bad)).toThrow(GameError);
+    }
+  });
+
   it('keeps its own copy of the teams', () => {
     const { inputs, result } = autoPlay(human, opponent, 5);
     const mutable = structuredClone(human);

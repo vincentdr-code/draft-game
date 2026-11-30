@@ -25,6 +25,11 @@ function randomSeed(): number {
   return crypto.getRandomValues(new Uint32Array(1))[0] >>> 1; // fits a Postgres integer
 }
 
+/** 256 random bits as 64 hex characters: the key of a game's secure random stream. */
+function randomGameSeed(): string {
+  return Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 async function findRun(db: Db, playerId: string, runId: string, lock: boolean): Promise<RunRow> {
   const query = db.select().from(runs).where(and(eq(runs.id, runId), eq(runs.playerId, playerId)));
   const [row] = lock ? await query.for('update') : await query;
@@ -152,7 +157,7 @@ export async function createGame(db: Db, playerId: string, runId: string, now = 
     const human = (await loadTeam(tx, team.id, team.cards)).team;
     const [row] = await tx
       .insert(games)
-      .values({ runId: run.id, number, opponent, human, seed: randomSeed(), decisions: [], promptAt: now, createdAt: now })
+      .values({ runId: run.id, number, opponent, human, seed: randomGameSeed(), decisions: [], promptAt: now, createdAt: now })
       .returning();
     return gameView(row, run);
   });

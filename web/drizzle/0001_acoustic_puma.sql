@@ -4,7 +4,7 @@ CREATE TABLE "games" (
 	"number" integer NOT NULL,
 	"opponent" jsonb NOT NULL,
 	"human" jsonb NOT NULL,
-	"seed" integer NOT NULL,
+	"seed" text NOT NULL,
 	"decisions" jsonb NOT NULL,
 	"status" text DEFAULT 'active' NOT NULL,
 	"result" jsonb,

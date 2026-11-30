@@ -13,6 +13,7 @@ import {
 import { CLUTCH_LIMIT_MS, FAST_PERIOD_MS, SLOW_PERIOD_MS, needlePosition } from './needle';
 import { resolveDrive, type DriveModifiers } from './drive';
 import { POWER_SIDE, powerEffect } from './powers';
+import { createChaChaRng } from './chacha';
 import { createRng, type Rng } from './rng';
 import { edge } from './strength';
 import {
@@ -77,15 +78,18 @@ export class Game {
 
   private readonly teams: Record<Side, Team>;
 
-  constructor(teams: Record<Side, Team>, seed: number) {
-    if (!Number.isInteger(seed) || seed < 0 || seed > 2 ** 32 - 1) {
+  /** A number seeds the simulation RNG (Mulberry32); a 64-character hex string keys the secure ChaCha20 stream. */
+  constructor(teams: Record<Side, Team>, seed: number | string) {
+    if (typeof seed === 'string') {
+      if (!/^[0-9a-f]{64}$/i.test(seed)) throw new GameError('seed string must be 64 hex characters');
+    } else if (!Number.isInteger(seed) || seed < 0 || seed > 2 ** 32 - 1) {
       throw new GameError(`seed ${seed} must be an integer in [0, 2**32 - 1]`);
     }
     assertValidTeam(teams.human);
     assertValidTeam(teams.opponent);
     // Own copy, so a caller editing a team mid-game cannot make live play differ from replay.
     this.teams = structuredClone(teams);
-    this.rng = createRng(seed);
+    this.rng = typeof seed === 'string' ? createChaChaRng(seed) : createRng(seed);
     const firstReceiver: Side = this.rng.chance(0.5) ? 'human' : 'opponent';
     this.secondHalfReceiver = other(firstReceiver);
     this.st = {
