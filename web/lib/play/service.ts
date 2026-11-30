@@ -265,6 +265,7 @@ export async function submitDecision(
   decision: Decision,
   now = new Date(),
 ): Promise<GameView> {
+  if (typeof decision !== 'object' || decision === null) throw new ApiError(400, 'Decision must be an object');
   return db.transaction(async (tx) => {
     const { row, run } = await lockGame(tx, playerId, gameId);
     if (row.status !== 'active' || run.status !== 'active') throw new ApiError(409, 'This game is over');

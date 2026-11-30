@@ -209,4 +209,13 @@ describe('play service', () => {
     expect(row.result!.score).toEqual({ human, opponent });
     expect(row.result!.drives.length).toBe(view.drives.length);
   });
+
+  it('rejects a decision that is not an object', async () => {
+    const { db, teamId } = await setup();
+    const run = await startRun(db, ME, teamId, 'champions', T0, 5);
+    const game = await createGame(db, ME, run.id, T0);
+    for (const bad of [null, 'AGGRESSIVE', 7]) {
+      await expect(submitDecision(db, ME, game.id, 0, bad as unknown as Decision, at(1))).rejects.toMatchObject({ status: 400 });
+    }
+  });
 });
