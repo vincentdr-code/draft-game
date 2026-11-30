@@ -8,6 +8,13 @@
       "when": 1795986888779,
       "tag": "0000_fancy_bastion",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796003531856,
+      "tag": "0001_oval_rocket_racer",
+      "breakpoints": true
     }
   ]
 }

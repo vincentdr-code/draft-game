@@ -1,7 +1,8 @@
 import { sql } from 'drizzle-orm';
 import { boolean, index, integer, jsonb, pgTable, primaryKey, real, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
-import type { Slot } from '../engine/types';
+import type { Decision, GameResult, Slot, Team } from '../engine/types';
 import type { DealtOption, DraftPick } from '../draft/types';
+import type { Mode, Opponent, RunStatus } from '../play/types';
 
 export interface CardColors {
   primary: string;
@@ -102,3 +103,48 @@ export const teams = pgTable('teams', {
   teamRating: real('team_rating').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const runs = pgTable(
+  'runs',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    playerId: uuid('player_id').notNull().references(() => players.id),
+    teamId: uuid('team_id').notNull().references(() => teams.id),
+    mode: text('mode').$type<Mode>().notNull(),
+    seed: integer('seed').notNull(),
+    /** Champion ids in play order; empty for Shuffle. */
+    schedule: jsonb('schedule').$type<string[]>().notNull(),
+    wins: integer('wins').notNull().default(0),
+    pointDiff: integer('point_diff').notNull().default(0),
+    status: text('status').$type<RunStatus>().notNull().default('active'),
+    /** Market week in which the run ended (for the weekly leaderboard). */
+    week: text('week'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    endedAt: timestamp('ended_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('runs_one_active_per_player').on(t.playerId).where(sql`status = 'active'`),
+    index('runs_leaderboard_idx').on(t.mode, t.week),
+    index('runs_team_idx').on(t.teamId),
+  ],
+);
+
+export const games = pgTable(
+  'games',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    runId: uuid('run_id').notNull().references(() => runs.id),
+    number: integer('number').notNull(),
+    opponent: jsonb('opponent').$type<Opponent>().notNull(),
+    /** Snapshot, so rebuilding the card catalog never changes how a stored game replays. */
+    human: jsonb('human').$type<Team>().notNull(),
+    /** Server only. Never include it in any response. */
+    seed: integer('seed').notNull(),
+    decisions: jsonb('decisions').$type<Decision[]>().notNull(),
+    status: text('status').$type<'active' | 'done'>().notNull().default('active'),
+    result: jsonb('result').$type<GameResult>(),
+    promptAt: timestamp('prompt_at', { withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('games_run_number').on(t.runId, t.number)],
+);
