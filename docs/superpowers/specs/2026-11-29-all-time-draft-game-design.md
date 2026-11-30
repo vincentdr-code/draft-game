@@ -252,7 +252,7 @@ Run once at launch and once a year after each season. nflverse data is credited 
 - Connection drop during a draft: the draft resumes from server state.
 - Phaser errors: a React error boundary around the game screen shows a retry screen.
 - Display names: length limits and a profanity filter.
-- Rate limits on draft and game submission routes per anonymous ID.
+- Rate limits on draft, run and game routes: not built yet; deferred to Plan 5 (see the launch checklist in section 14). Until then a script can create unlimited drafts, runs and games. A per-cookie limit alone is weak, because cookies are free to drop, so Plan 5 should limit per IP as well.
 
 ## 12. Testing
 

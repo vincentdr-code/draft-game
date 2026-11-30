@@ -847,7 +847,7 @@ export function GameClient({ gameId }: { gameId: string }) {
   return (
     <main className={styles.screen}>
       <p className={styles.text}>
-        {view.mode === 'champions' ? `CHAMPIONS GAUNTLET - GAME ${view.number} OF 8` : `SHUFFLE - GAME ${view.number}`}
+        {view.mode === 'champions' ? `CHAMPIONS GAUNTLET - GAME ${view.number} OF ${GAUNTLET_LENGTH}` : `SHUFFLE - GAME ${view.number}`}
         <br />
         {view.opponent.name} - {view.opponent.subtitle.toUpperCase()}
       </p>
@@ -911,6 +911,8 @@ export function GameClient({ gameId }: { gameId: string }) {
   );
 }
 ```
+Import `GAUNTLET_LENGTH` from `@/lib/play/schedule` (a pure module, safe in the browser). Next to RELOAD GAME, also show `<Link className={styles.button} href="/play">PLAY SCREEN</Link>`: a 409 "can't continue after an update" error repeats on reload, and the play screen is where the player ends the run.
+
 After a failed decision the prompt panel keeps its "already sent" state; RELOAD GAME fetches the current prompt. If reloading returns the same `promptIndex`, the panel must reset: add a `const [attempt, setAttempt] = useState(0)` counter, increment it in `load`, and use `key={`${view.promptIndex}-${attempt}`}` on both panels.
 
 - [ ] **Step 3:** `app/leaderboard/page.tsx`:
