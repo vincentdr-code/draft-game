@@ -17,8 +17,9 @@ export function needlePosition(needle: Needle, tapMs: number): number {
   return t < 0.5 ? t * 2 : 2 - t * 2;
 }
 
-/** The earliest legal tap time at which the needle is at `target`. Used by bots and balance runs. */
+/** The earliest legal tap time at which the needle is at `target` (must be in 0..1; throws otherwise). Used by bots and balance runs. */
 export function tapMsFor(needle: Needle, target: number): number {
+  if (!(target >= 0 && target <= 1)) throw new Error(`Target ${target} must be between 0 and 1`);
   const candidates: number[] = [];
   for (const t of [target / 2, 1 - target / 2]) {
     for (let k = -1; k <= 3; k++) {
@@ -26,5 +27,6 @@ export function tapMsFor(needle: Needle, target: number): number {
       if (ms >= MIN_TAP_MS && ms <= CLUTCH_LIMIT_MS) candidates.push(ms);
     }
   }
+  if (candidates.length === 0) throw new Error(`No tap time reaches target ${target}`);
   return Math.min(...candidates);
 }

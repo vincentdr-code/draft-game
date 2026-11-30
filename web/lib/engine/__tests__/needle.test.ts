@@ -20,6 +20,9 @@ describe('needlePosition', () => {
 });
 
 describe('tapMsFor', () => {
+  it('throws when the target is outside 0..1', () => {
+    expect(() => tapMsFor({ periodMs: SLOW_PERIOD_MS, phase: 0 }, 2)).toThrow();
+  });
   it('finds a legal tap time that lands on the target', () => {
     for (const phase of [0, 0.1, 0.37, 0.5, 0.93]) {
       for (const target of [0, 0.3, 0.55, 0.8, 1]) {

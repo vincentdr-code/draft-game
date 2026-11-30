@@ -199,7 +199,7 @@ export class Game {
         offense,
         options: CLUTCH_OPTIONS,
         zones,
-        needle: { periodMs: pressured ? FAST_PERIOD_MS : SLOW_PERIOD_MS, phase: this.rng.next() },
+        needle: { periodMs: pressured ? FAST_PERIOD_MS : SLOW_PERIOD_MS, phase: Math.floor(this.rng.next() * 1000) / 1000 },
       };
       return;
     }

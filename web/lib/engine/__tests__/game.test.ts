@@ -268,4 +268,21 @@ describe('Game', () => {
     }
     throw new Error('no clutch moment found');
   });
+
+  it('only exposes rounded phases and zone centers, not raw rng outputs', () => {
+    const rounded = (x: number) => Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-9;
+    let seen = 0;
+    for (let seed = 0; seed < 200; seed++) {
+      const g = new Game({ human, opponent }, seed);
+      for (let p = g.pending(); p; p = g.pending()) {
+        if (p.kind === 'clutch') {
+          seen++;
+          expect(rounded(p.needle.phase)).toBe(true);
+          for (const o of p.options) expect(rounded(p.zones[o].center)).toBe(true);
+          g.apply({ kind: 'clutch', option: 'CONSERVATIVE', tapMs: null });
+        } else g.apply(defaultCall(p.offense));
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
 });
