@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { fetchJson } from '@/lib/client/fetchJson';
 import type { Mode, RunView, GameView } from '@/lib/play/types';
 import type { MeView } from '@/lib/player/service';
+import { GAUNTLET_LENGTH } from '@/lib/play/schedule';
 import styles from './play.module.css';
 
 const json = (method: string, body?: unknown): RequestInit => ({
@@ -122,7 +123,7 @@ export default function PlayPage() {
                 <p className={styles.text}>YOUR LATEST TEAM: {me.team.teamRating.toFixed(1)}</p>
                 <div className={styles.row}>
                   <button type="button" className={styles.button} disabled={busy} onClick={() => start('champions')}>
-                    CHAMPIONS GAUNTLET<br />BEAT 8 TITLE TEAMS
+                    CHAMPIONS GAUNTLET<br />BEAT {GAUNTLET_LENGTH} TITLE TEAMS
                   </button>
                   <button type="button" className={styles.button} disabled={busy} onClick={() => start('shuffle')}>
                     SHUFFLE<br />PLAY OTHER TEAMS
