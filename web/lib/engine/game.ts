@@ -10,8 +10,10 @@ import {
   isLateAndClose,
   makeZones,
 } from './clutch';
+import { CLUTCH_LIMIT_MS, FAST_PERIOD_MS, SLOW_PERIOD_MS, needlePosition } from './needle';
 import { resolveDrive, type DriveModifiers } from './drive';
 import { POWER_SIDE, powerEffect } from './powers';
+import { createChaChaRng } from './chacha';
 import { createRng, type Rng } from './rng';
 import { edge } from './strength';
 import {
@@ -76,15 +78,18 @@ export class Game {
 
   private readonly teams: Record<Side, Team>;
 
-  constructor(teams: Record<Side, Team>, seed: number) {
-    if (!Number.isInteger(seed) || seed < 0 || seed > 2 ** 32 - 1) {
+  /** A number seeds the simulation RNG (Mulberry32); a 64-character hex string keys the secure ChaCha20 stream. */
+  constructor(teams: Record<Side, Team>, seed: number | string) {
+    if (typeof seed === 'string') {
+      if (!/^[0-9a-f]{64}$/i.test(seed)) throw new GameError('seed string must be 64 hex characters');
+    } else if (!Number.isInteger(seed) || seed < 0 || seed > 2 ** 32 - 1) {
       throw new GameError(`seed ${seed} must be an integer in [0, 2**32 - 1]`);
     }
     assertValidTeam(teams.human);
     assertValidTeam(teams.opponent);
     // Own copy, so a caller editing a team mid-game cannot make live play differ from replay.
     this.teams = structuredClone(teams);
-    this.rng = createRng(seed);
+    this.rng = typeof seed === 'string' ? createChaChaRng(seed) : createRng(seed);
     const firstReceiver: Side = this.rng.chance(0.5) ? 'human' : 'opponent';
     this.secondHalfReceiver = other(firstReceiver);
     this.st = {
@@ -136,12 +141,14 @@ export class Game {
 
     if (d.kind !== 'clutch') throw new GameError('Expected a clutch decision');
     if (typeof d.option !== 'string' || !p.options.includes(d.option)) throw new GameError(`Option ${String(d.option)} is not on offer`);
-    if ((d.meter === null) !== (d.tapMs === null)) throw new GameError('meter and tapMs must both be set or both be null');
-    if (d.meter !== null && !(typeof d.meter === 'number' && Number.isFinite(d.meter) && d.meter >= 0 && d.meter <= 1))
-      throw new GameError('meter must be a number between 0 and 1');
-    if (d.tapMs !== null && !(typeof d.tapMs === 'number' && Number.isFinite(d.tapMs) && d.tapMs >= MIN_TAP_MS))
-      throw new GameError('Tap time is missing or faster than a human can react');
-    this.finishDrive({ option: d.option, grade: gradeMeter(p.zones[d.option], d.meter) });
+    if (
+      d.tapMs !== null &&
+      !(typeof d.tapMs === 'number' && Number.isFinite(d.tapMs) && d.tapMs >= MIN_TAP_MS && d.tapMs <= CLUTCH_LIMIT_MS)
+    ) {
+      throw new GameError(`tapMs must be null or between ${MIN_TAP_MS} and ${CLUTCH_LIMIT_MS}`);
+    }
+    const meter = d.tapMs === null ? null : needlePosition(p.needle, d.tapMs);
+    this.finishDrive({ option: d.option, grade: gradeMeter(p.zones[d.option], meter), meter });
   }
 
   private scheme(side: Side): Scheme | undefined {
@@ -187,12 +194,16 @@ export class Game {
     if (this.shouldTriggerClutch()) {
       this.st.clutchUsed++;
       const meterBonus = powerUser === 'human' ? powerEffect(this.scheme('human')!).meterBonus : 0;
+      const zones = makeZones(this.rng, this.teams.human, offense === 'human' ? 'offense' : 'defense', meterBonus);
+      const diff = this.st.score.human - this.st.score.opponent;
+      const pressured = isLateAndClose(this.st.elapsed, this.st.quarter, diff);
       this.pendingDecision = {
         kind: 'clutch',
         possession: this.st.possession,
         offense,
         options: CLUTCH_OPTIONS,
-        zones: makeZones(this.rng, this.teams.human, offense === 'human' ? 'offense' : 'defense', meterBonus),
+        zones,
+        needle: { periodMs: pressured ? FAST_PERIOD_MS : SLOW_PERIOD_MS, phase: Math.floor(this.rng.next() * 1000) / 1000 },
       };
       return;
     }
@@ -206,7 +217,7 @@ export class Game {
     return this.st.quarter >= 2 && this.rng.chance(BIG_MOMENT_CHANCE);
   }
 
-  private finishDrive(clutch: { option: ClutchOption; grade: MeterGrade } | null): void {
+  private finishDrive(clutch: { option: ClutchOption; grade: MeterGrade; meter: number | null } | null): void {
     const cur = this.current!;
     const offense = this.st.offense;
     const defense = other(offense);

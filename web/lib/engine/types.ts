@@ -1,3 +1,5 @@
+import type { Needle } from './needle';
+
 export const SLOTS = ['QB', 'RB', 'WR', 'TE', 'OL', 'DST', 'COACH'] as const;
 export type Slot = (typeof SLOTS)[number];
 
@@ -37,7 +39,7 @@ export interface MeterZone {
 /** Decisions are submitted as an ordered list; the i-th decision answers the i-th pending prompt, so its position identifies the possession or clutch moment it belongs to. */
 export type Decision =
   | { kind: 'call'; call: OffCall | DefCall; power: boolean }
-  | { kind: 'clutch'; option: ClutchOption; meter: number | null; tapMs: number | null };
+  | { kind: 'clutch'; option: ClutchOption; tapMs: number | null };
 
 export type Pending =
   | {
@@ -53,6 +55,7 @@ export type Pending =
       offense: Side;
       options: readonly ClutchOption[];
       zones: Record<ClutchOption, MeterZone>;
+      needle: Needle;
     };
 
 export interface DriveLog {
@@ -66,7 +69,7 @@ export interface DriveLog {
   call: OffCall;
   defCall: DefCall;
   powerUsed: Side | null;
-  clutch: { option: ClutchOption; grade: MeterGrade } | null;
+  clutch: { option: ClutchOption; grade: MeterGrade; meter: number | null } | null;
   outcome: PlayableOutcome;
   points: number;
 }

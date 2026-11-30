@@ -7,16 +7,9 @@ export interface Rng {
   chance(p: number): boolean;
 }
 
-/** Mulberry32: small, fast, deterministic for a given 32-bit seed. */
-export function createRng(seed: number): Rng {
-  let state = seed >>> 0;
-  const next = (): number => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+/** Builds an Rng from a source of uniform 32-bit unsigned words. */
+export function rngFromWords(nextWord: () => number): Rng {
+  const next = (): number => nextWord() / 4294967296;
   return {
     next,
     int: (min, max) => {
@@ -30,6 +23,18 @@ export function createRng(seed: number): Rng {
     },
     chance: (p) => next() < p,
   };
+}
+
+/** Mulberry32: small, fast, deterministic for a given 32-bit seed. Not secure; never use it for server games. */
+export function createRng(seed: number): Rng {
+  let state = seed >>> 0;
+  return rngFromWords(() => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return (t ^ (t >>> 14)) >>> 0;
+  });
 }
 
 /**

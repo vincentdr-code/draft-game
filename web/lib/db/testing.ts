@@ -7,6 +7,7 @@ import type { CardJson, ChampionJson } from '../cards/catalog';
 import { loadCatalog } from '../cards/load';
 import type { Db } from './client';
 import * as schema from './schema';
+import { champions } from './schema';
 
 /** A fresh in-memory Postgres with all migrations applied. */
 export async function createTestDb(): Promise<Db> {
@@ -31,4 +32,17 @@ export async function seededTestDb(): Promise<Db> {
   const { cardList, championList } = fixtureCatalog();
   await loadCatalog(db, cardList, championList);
   return db;
+}
+
+/** The fixture has two champions; a Gauntlet needs eight. Adds copies of the first with rising ratings. */
+export async function addTestChampions(db: Db, count: number): Promise<void> {
+  const [first] = fixtureCatalog().championList;
+  await db.insert(champions).values(
+    Array.from({ length: count }, (_, i) => ({
+      ...first,
+      id: `CHAMP-TEST-${String(i).padStart(2, '0')}`,
+      name: `Test '${String(i).padStart(2, '0')}`,
+      teamRating: 60 + i,
+    })),
+  );
 }

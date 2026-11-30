@@ -150,7 +150,7 @@ Each coach-season gets one scheme from the team's tendencies that season. Within
 
 ### Player interaction
 
-1. Every possession, a call with a 5-second timer (default call if the timer runs out):
+1. Every possession, a call with a 5-second timer (default call if the timer runs out). The browser enforces the 5-second timer; the server applies the default decision to a prompt left unanswered for 120 seconds (for disconnects):
    - Offense: Feed [RB name] (steady, fewer turnovers), Air it out (more TDs and more interceptions), Bleed clock (uses more clock, lower risk).
    - Defense: Blitz (more sacks and takeaways, gives up more big plays), Cover (fewer big plays), Base (balanced).
 2. Each possession is shown as 3 to 6 short plays on the pixel field, with ball movement and play-by-play text using the drafted players' names. Plays are generated to fit the possession's result.
@@ -167,13 +167,13 @@ Each coach-season gets one scheme from the team's tendencies that season. Within
 
 ### Determinism and server-resolved play
 
-- The engine uses a seeded pseudo-random generator. The same teams, seed and inputs always produce the same result.
-- Inputs recorded per game: an ordered list of decisions, one per prompt the game issued. A call decision is `{ kind: 'call', call, power }` (power is a boolean, so coach power use rides on the call); a clutch decision is `{ kind: 'clutch', option, meter (0 to 1 or null), tapMs (or null) }`. A decision's position in the list identifies its possession or clutch moment.
+- The engine uses a seeded random generator. The same teams, seed and inputs always produce the same result. Server games use ChaCha20 (a cryptographic generator) keyed by a fresh 256-bit random seed per game, so nothing a player sees can be used to recover the seed. Simulations and balance runs use a fast numeric-seed generator.
+- Inputs recorded per game: an ordered list of decisions, one per prompt the game issued. A call decision is `{ kind: 'call', call, power }` (power is a boolean, so coach power use rides on the call); a clutch decision is `{ kind: 'clutch', option, tapMs (120 to 5000, or null for no tap) }`. A decision's position in the list identifies its possession or clutch moment. The server checks that each decision answers the current prompt.
 - The opponent's calls come from a simple computer policy driven by the same seed.
 - The server holds the seed and the live `Game`. The browser sends one decision at a time; the server applies it and returns that possession's result plus the next prompt. Because the browser never knows the seed, it cannot try calls offline to find the best one.
-- For clutch moments the browser reports only the tap time. The server works out where the needle was from the tap time, a needle speed that rises with pressure, and a starting position drawn from the seed, so a client cannot report a perfect needle position. (This replaces the engine's current client-reported `meter` value in Plan 4.)
-- Tap times must be humanly plausible (at least 120 ms) and within the clutch timer.
-- The seed and the decision list are stored, so any game can be replayed exactly with `simulate` for audits, disputes and recaps.
+- For clutch moments the browser reports only the tap time. The needle sweeps up and down once every 1.6 seconds, or 1.1 seconds when late and close, starting at a phase drawn from the seed (rounded to 1/1000; zone centers likewise). The server works out where the needle was from the tap time, so a client cannot report a needle position directly. The server rejects a tap more than 500 ms longer than the time since it issued the prompt.
+- Known limit: the browser has to know the needle's speed, phase and zones to draw it, so a script can compute a perfect tap and wait that long. Accepted for a casual leaderboard; if the leaderboard ever carries stakes, add server-side checks such as tap-timing statistics.
+- Each game stores its seed, both team snapshots, the decision list, the engine version and the result. Finished games are shown from the stored result. Any game can be replayed exactly with `simulate` (which accepts the stored hex seed) for audits and disputes. An unfinished game made by an older engine version cannot be continued; the player can end the run.
 
 ## 8. Game modes
 
@@ -194,6 +194,15 @@ A finished draft becomes a saved team: 7 cards and the prices paid. The player t
 - Matchmaking: saved teams from completed runs are grouped into strength bands by team rating. Each win moves the player up one band. A player's own teams are never chosen.
 - Cold start: when a band has fewer than 20 saved teams, it is filled with bot teams drafted by the same draft code. Bot teams are labeled as bots.
 - Separate weekly and all-time leaderboards.
+- Bands by wins so far: 0 wins plays teams rated below 65; n wins (1 to 7) plays `[62 + 3n, 65 + 3n)`; 8 or more plays 86 and up. A band with k saved teams (k under 20) uses a saved team with probability k / 20, otherwise a bot. Bots are drafted on demand under the same $110 cap, as close to the band's middle as possible, and are not stored. The opponent for each game is derived from the run's seed and fixed when the game is created.
+
+### Runs in every mode
+
+- A player has at most one active run (enforced by the database). Starting a run while one is active returns the active run.
+- A champions run's 8 opponents are fixed when it starts.
+- Ending a run keeps its wins. If a game is in progress, it counts as a forfeit: a loss with the current score, and the run's point differential drops by the current margin or 21 points, whichever is worse.
+- Leaderboards show each player's best ended run: most wins, then point differential, then earliest. The weekly board uses the market week in which the run ended.
+- Display names: 2 to 16 letters, numbers, spaces, dots, dashes or underscores, with a profanity and slur filter that still allows real names like Dick Butkus, Dickerson and Cassel.
 
 ### Season (later)
 
@@ -232,8 +241,8 @@ Run once at launch and once a year after each season. nflverse data is credited 
 | `drafts` | id, player, market week, seed, slot order, round, cap left, budget, cheapest price per slot at start, reroll used, dealt options with locked prices, picks, status (one active per player) |
 | `champions` | id, season, team code, city label, name, title label, 7 card ids, team rating (the average of offense and defense strength computed exactly as the engine does, including scheme bonuses and the coach adjustment) |
 | `teams` | id, player (or bot), draft, 7 card ids, prices paid, team rating (engine strength, same scale as champions) |
-| `runs` | id, team, mode (champions or shuffle), opponent list, wins, status, started at, ended at |
-| `games` | id, run, opponent (champion or team), seed (server only), decisions, result, status |
+| `runs` | id, player, team, mode (champions or shuffle), seed, champion schedule, wins, point differential, status (active, won, lost, abandoned), market week ended, started at, ended at |
+| `games` | id, run, number, opponent snapshot, your team snapshot, seed (server only, 256-bit hex), decisions, engine version, status, result, time the current prompt was issued |
 | `recaps` | id, run, headline, payload for the page and image |
 
 ## 11. Error handling
@@ -243,7 +252,7 @@ Run once at launch and once a year after each season. nflverse data is credited 
 - Connection drop during a draft: the draft resumes from server state.
 - Phaser errors: a React error boundary around the game screen shows a retry screen.
 - Display names: length limits and a profanity filter.
-- Rate limits on draft and game submission routes per anonymous ID.
+- Rate limits on draft, run and game routes: not built yet; deferred to Plan 5 (see the launch checklist in section 14). Until then a script can create unlimited drafts, runs and games. A per-cookie limit alone is weak, because cookies are free to drop, so Plan 5 should limit per IP as well.
 
 ## 12. Testing
 

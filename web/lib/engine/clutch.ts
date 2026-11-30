@@ -51,7 +51,7 @@ export function makeZones(
   humanSide: 'offense' | 'defense',
   bonus: number,
 ): Record<ClutchOption, MeterZone> {
-  const center = 0.3 + 0.5 * rng.next();
+  const center = 0.3 + Math.floor(rng.next() * 500) / 1000;
   const zone = (rating: number, zoneBonus = 0): MeterZone => {
     const green = greenHalfWidth(rating, zoneBonus);
     return { center, green, yellow: green + YELLOW_EXTRA };

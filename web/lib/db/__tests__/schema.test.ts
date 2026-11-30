@@ -10,7 +10,7 @@ describe('schema', () => {
     );
     const names = (result as unknown as { rows: { table_name: string }[] }).rows.map((r) => r.table_name);
     expect(names).toEqual(
-      expect.arrayContaining(['card_stats', 'cards', 'champions', 'drafts', 'market_prices', 'players', 'teams']),
+      expect.arrayContaining(['card_stats', 'cards', 'champions', 'drafts', 'games', 'market_prices', 'players', 'runs', 'teams']),
     );
   });
 });

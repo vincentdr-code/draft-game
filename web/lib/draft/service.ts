@@ -1,6 +1,7 @@
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import type { Db } from '../db/client';
 import { cards, cardStats, drafts, players, teams } from '../db/schema';
+import { ApiError } from '../errors';
 import { createRng } from '../engine/rng';
 import { SLOTS, type Scheme, type Slot } from '../engine/types';
 import { loadPools } from '../market/service';
@@ -10,12 +11,9 @@ import { teamFromCards, teamRating } from './teamRating';
 import type { DealtOption, DraftPick } from './types';
 import type { CardFace, DraftView } from './view';
 
-export class DraftError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-  ) {
-    super(message);
+export class DraftError extends ApiError {
+  constructor(status: number, message: string) {
+    super(status, message);
     this.name = 'DraftError';
   }
 }
