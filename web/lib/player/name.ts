@@ -27,7 +27,7 @@ export function validateDisplayName(raw: unknown): string {
   }
   if (run) runs.push(run);
   const hits = (t: string) => BLOCKED_ANYWHERE.some((b) => t.includes(b));
-  if (words.some(hits) || runs.some(hits) || words.some((w) => BLOCKED_WORDS.includes(w))) {
+  if (words.some(hits) || runs.some((r) => hits(r) || BLOCKED_WORDS.includes(r)) || words.some((w) => BLOCKED_WORDS.includes(w))) {
     throw new ApiError(400, 'Pick a different name');
   }
   return name;

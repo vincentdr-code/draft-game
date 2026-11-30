@@ -21,7 +21,7 @@ describe('validateDisplayName', () => {
     }
   });
   it('rejects profanity, including spaced and digit-swapped spellings', () => {
-    for (const bad of ['fuck', 'F U C K', 'sh1t head', 'a55hole', 'big ass', 'dickhead', 'Cocksucker', 'chink', 'retard', 'twat', 'dildo', 'jizz', 'wank', 'kkk', 'kike', 'spic', 'fag', 'fags', 'dyke', 'slut', 'cum', 'tits', 'porn', 'pedo', 'nazis', 'rapist', 'rapes', 'raped', 's h i t', 'f.u.c.k']) {
+    for (const bad of ['fuck', 'F U C K', 'sh1t head', 'a55hole', 'big ass', 'dickhead', 'Cocksucker', 'chink', 'retard', 'twat', 'dildo', 'jizz', 'wank', 'kkk', 'kike', 'spic', 'fag', 'fags', 'dyke', 'slut', 'cum', 'tits', 'porn', 'pedo', 'nazis', 'rapist', 'rapes', 'raped', 's h i t', 'C U M', 'S L U T', 'A S S', 'f.u.c.k']) {
       expect(() => validateDisplayName(bad)).toThrow(/different name/);
     }
   });
