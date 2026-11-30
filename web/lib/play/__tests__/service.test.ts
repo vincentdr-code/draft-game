@@ -1,4 +1,5 @@
 import { eq } from 'drizzle-orm';
+import { ApiError } from '../../errors';
 import { describe, expect, it } from 'vitest';
 import { games, players, runs } from '../../db/schema';
 import { addTestChampions, seededTestDb } from '../../db/testing';
@@ -225,5 +226,15 @@ describe('play service', () => {
     const done = await playOut(db, await createGame(db, ME, run.id, T0));
     const [row] = await db.select().from(games).where(eq(games.id, done.id));
     expect(simulate(row.human, row.opponent.team, row.seed, row.decisions)).toEqual(row.result);
+  });
+
+  it('lets unexpected replay errors through instead of calling them a stale game', async () => {
+    const { db, teamId } = await setup();
+    const run = await startRun(db, ME, teamId, 'champions', T0, 5);
+    const game = await createGame(db, ME, run.id, T0);
+    await db.update(games).set({ decisions: {} as never }).where(eq(games.id, game.id));
+    const err = await getGame(db, ME, game.id, at(1)).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(Error);
+    expect(err).not.toBeInstanceOf(ApiError);
   });
 });

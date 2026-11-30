@@ -71,8 +71,9 @@ function replay(row: GameRow): Game {
     const game = new Game({ human: row.human, opponent: row.opponent.team }, row.seed);
     for (const d of row.decisions) game.apply(d);
     return game;
-  } catch {
-    throw new ApiError(409, CANNOT_CONTINUE);
+  } catch (err) {
+    if (err instanceof GameError) throw new ApiError(409, CANNOT_CONTINUE);
+    throw err; // a real bug should stay a 500
   }
 }
 
@@ -144,7 +145,12 @@ export async function abandonRun(db: Db, playerId: string, runId: string, now = 
     const run = await findRun(tx, playerId, runId, true);
     if (run.status !== 'active') throw new ApiError(409, 'This run is already over');
     // Leaving a game in progress counts as a loss, so quitting never improves point differential.
-    const [open] = await tx.select().from(games).where(and(eq(games.runId, run.id), eq(games.status, 'active')));
+    // Lock order: run first (above), then the game (see lockGame).
+    const [open] = await tx
+      .select()
+      .from(games)
+      .where(and(eq(games.runId, run.id), eq(games.status, 'active')))
+      .for('update');
     let margin = -21;
     if (open) {
       let score = { human: 0, opponent: 0 };
@@ -203,12 +209,18 @@ export async function createGame(db: Db, playerId: string, runId: string, now = 
   });
 }
 
-/** Locks the game and its run, checking ownership. */
+/**
+ * Locks the run, then the game, checking ownership.
+ * LOCK ORDER RULE: every transaction locks a run row before any of its game rows (createGame and
+ * abandonRun lock the run first too). Locking in one order everywhere prevents deadlocks.
+ */
 async function lockGame(db: Db, playerId: string, gameId: string): Promise<{ row: GameRow; run: RunRow }> {
-  const [row] = await db.select().from(games).where(eq(games.id, gameId)).for('update');
-  if (!row) throw new ApiError(404, 'Game not found');
-  const [run] = await db.select().from(runs).where(and(eq(runs.id, row.runId), eq(runs.playerId, playerId))).for('update');
+  const [peek] = await db.select({ runId: games.runId }).from(games).where(eq(games.id, gameId));
+  if (!peek) throw new ApiError(404, 'Game not found');
+  const [run] = await db.select().from(runs).where(and(eq(runs.id, peek.runId), eq(runs.playerId, playerId))).for('update');
   if (!run) throw new ApiError(404, 'Game not found');
+  const [row] = await db.select().from(games).where(and(eq(games.id, gameId), eq(games.runId, run.id))).for('update');
+  if (!row) throw new ApiError(404, 'Game not found');
   return { row, run };
 }
 
