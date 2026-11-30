@@ -7,7 +7,7 @@ export function defaultDecision(p: Pending): Decision {
   if (p.kind === 'call') {
     return { kind: 'call', call: p.offense === 'human' ? DEFAULT_OFF_CALL : DEFAULT_DEF_CALL, power: false };
   }
-  return { kind: 'clutch', option: 'CONSERVATIVE', meter: null, tapMs: null };
+  return { kind: 'clutch', option: 'CONSERVATIVE', tapMs: null };
 }
 
 /**

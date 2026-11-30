@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { autoPlay, randomPolicy } from '../autoplay';
 import { Game } from '../game';
+import { tapMsFor } from '../needle';
 import { simulate } from '../simulate';
 import { GameError, type Decision } from '../types';
 import { makeTeam } from './fixtures';
@@ -68,7 +69,7 @@ describe('Game', () => {
     let used = false;
     for (let p = g.pending(); p; p = g.pending()) {
       if (p.kind === 'clutch') {
-        g.apply({ kind: 'clutch', option: 'CONSERVATIVE', meter: null, tapMs: null });
+        g.apply({ kind: 'clutch', option: 'CONSERVATIVE', tapMs: null });
         continue;
       }
       if (used && p.offense === 'human') {
@@ -85,7 +86,7 @@ describe('Game', () => {
 
   it('rejects a decision of the wrong kind', () => {
     const g = new Game({ human, opponent }, 1);
-    expect(() => g.apply({ kind: 'clutch', option: 'AGGRESSIVE', meter: 0.5, tapMs: 300 })).toThrow(GameError);
+    expect(() => g.apply({ kind: 'clutch', option: 'AGGRESSIVE', tapMs: 300 })).toThrow(GameError);
   });
 
   it('rejects a call that is not on offer', () => {
@@ -100,7 +101,7 @@ describe('Game', () => {
       const g = new Game({ human, opponent }, seed);
       for (let p = g.pending(); p; p = g.pending()) {
         if (p.kind === 'clutch') {
-          expect(() => g.apply({ kind: 'clutch', option: 'AGGRESSIVE', meter: 0.5, tapMs: 50 })).toThrow(GameError);
+          expect(() => g.apply({ kind: 'clutch', option: 'AGGRESSIVE', tapMs: 50 })).toThrow(GameError);
           return;
         }
         g.apply(defaultCall(p.offense));
@@ -154,7 +155,7 @@ describe('Game', () => {
           (g.log() as unknown as { points: number }[]).forEach((d) => (d.points = 50));
           g.pending()!.options = [];
         }
-        g.apply(p.kind === 'clutch' ? { kind: 'clutch', option: 'AGGRESSIVE', meter: 0.5, tapMs: 300 } : defaultCall(p.offense));
+        g.apply(p.kind === 'clutch' ? { kind: 'clutch', option: 'AGGRESSIVE', tapMs: 300 } : defaultCall(p.offense));
       }
       const r = g.result()!;
       if (mutate) {
@@ -183,15 +184,9 @@ describe('Game', () => {
       const h = new Game({ human, opponent }, seed);
       for (let q = h.pending(); q; q = h.pending()) {
         if (q.kind === 'clutch') {
-          const c = (meter: unknown, tapMs: unknown) =>
-            expect(() => h.apply({ kind: 'clutch', option: 'AGGRESSIVE', meter, tapMs } as Decision)).toThrow(GameError);
-          c(Number.NaN, 300);
-          c(0.5, Number.NaN);
-          c(null, 300);
-          c(0.5, null);
-          c(Infinity, 300);
-          c(0.5, Infinity);
-          c('0.5', 300);
+          const c = (tapMs: unknown) =>
+            expect(() => h.apply({ kind: 'clutch', option: 'AGGRESSIVE', tapMs } as Decision)).toThrow(GameError);
+          for (const bad of [Number.NaN, Infinity, '300', 50, 5001, undefined]) c(bad);
           return;
         }
         h.apply(defaultCall(q.offense));
@@ -254,5 +249,23 @@ describe('Game', () => {
       }
     }
     expect(different).toBeGreaterThan(0);
+  });
+
+  it('derives the grade from the tap time, ignoring any client meter', () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const g = new Game({ human, opponent }, seed);
+      for (let p = g.pending(); p; p = g.pending()) {
+        if (p.kind === 'clutch') {
+          const tapMs = tapMsFor(p.needle, p.zones.AGGRESSIVE.center);
+          g.apply({ kind: 'clutch', option: 'AGGRESSIVE', tapMs, meter: 0 } as Decision);
+          const last = g.log().at(-1)!;
+          expect(last.clutch?.grade).toBe('GREEN');
+          expect(last.clutch?.meter).toBeCloseTo(p.zones.AGGRESSIVE.center, 6);
+          return;
+        }
+        g.apply(defaultCall(p.offense));
+      }
+    }
+    throw new Error('no clutch moment found');
   });
 });
