@@ -8,6 +8,8 @@ export default function Home() {
       <nav className="homeNav">
         <Link href="/draft">DRAFT</Link>
         <Link href="/market">MARKET</Link>
+        <Link href="/play">PLAY</Link>
+        <Link href="/leaderboard">LEADERS</Link>
       </nav>
     </main>
   );
