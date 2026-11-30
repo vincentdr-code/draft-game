@@ -7,10 +7,10 @@ import { ENGINE_VERSION } from '../engine';
 import { POWER_NAMES } from '../engine/powers';
 import { createRng } from '../engine/rng';
 import { defaultDecision } from '../engine/simulate';
-import { GameError, SLOTS, type Decision, type Slot, type Team } from '../engine/types';
+import { GameError, SLOTS, type Decision, type DriveLog, type Slot, type Team } from '../engine/types';
 import { ApiError } from '../errors';
 import { weekKey } from '../market/week';
-import { nextRunState } from './runState';
+import { forfeitMargin, nextRunState } from './runState';
 import { GAUNTLET_LENGTH, championSchedule } from './schedule';
 import { shuffleOpponent } from './shuffle';
 import { championOpponent, loadTeam } from './teams';
@@ -143,9 +143,31 @@ export async function abandonRun(db: Db, playerId: string, runId: string, now = 
   return db.transaction(async (tx) => {
     const run = await findRun(tx, playerId, runId, true);
     if (run.status !== 'active') throw new ApiError(409, 'This run is already over');
+    // Leaving a game in progress counts as a loss, so quitting never improves point differential.
+    const [open] = await tx.select().from(games).where(and(eq(games.runId, run.id), eq(games.status, 'active')));
+    let margin = -7;
+    if (open) {
+      let score = { human: 0, opponent: 0 };
+      let drives: DriveLog[] = [];
+      let overtime = false;
+      try {
+        const live = replay(open);
+        const state = live.state();
+        score = { ...state.score };
+        overtime = state.overtime;
+        drives = live.log() as DriveLog[];
+      } catch {
+        // A game that cannot be replayed is charged the minimum forfeit.
+      }
+      margin = forfeitMargin(score);
+      await tx
+        .update(games)
+        .set({ status: 'done', result: { score, winner: 'opponent', overtime, drives }, promptAt: now })
+        .where(eq(games.id, open.id));
+    }
     const [ended] = await tx
       .update(runs)
-      .set({ status: 'abandoned', week: weekKey(now), endedAt: now })
+      .set({ status: 'abandoned', pointDiff: run.pointDiff + (open ? margin : 0), week: weekKey(now), endedAt: now })
       .where(eq(runs.id, run.id))
       .returning();
     return runView(tx, ended);

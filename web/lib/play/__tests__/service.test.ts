@@ -7,6 +7,7 @@ import { tapMsFor } from '../../engine/needle';
 import { SLOTS, type Decision, type Pending } from '../../engine/types';
 import { ENGINE_VERSION } from '../../engine';
 import { abandonRun, createGame, getGame, getRun, startRun, submitDecision } from '../service';
+import { forfeitMargin } from '../runState';
 import type { GameView } from '../types';
 
 const T0 = new Date('2026-12-01T15:00:00Z');
@@ -170,4 +171,42 @@ describe('play service', () => {
     expect(again.pending).toBeNull();
   });
 
+
+  it('counts an abandoned game as a forfeit and ends it', async () => {
+    const { db, teamId } = await setup();
+    const run = await startRun(db, ME, teamId, 'shuffle', T0, 5);
+    const game = await createGame(db, ME, run.id, T0);
+    const ended = await abandonRun(db, ME, run.id, at(5));
+    const [row] = await db.select().from(games).where(eq(games.id, game.id));
+    expect(row.status).toBe('done');
+    expect(row.result!.winner).toBe('opponent');
+    expect(row.result!.score).toEqual({ human: 0, opponent: 0 });
+    expect(ended.pointDiff).toBe(-7);
+    expect(ended.activeGameId).toBeNull();
+  });
+
+  it('forfeits by at least 7 points even when ahead, and by the deficit when further behind', () => {
+    expect(forfeitMargin({ human: 14, opponent: 0 })).toBe(-7);
+    expect(forfeitMargin({ human: 0, opponent: 0 })).toBe(-7);
+    expect(forfeitMargin({ human: 0, opponent: 21 })).toBe(-21);
+    expect(forfeitMargin({ human: 10, opponent: 14 })).toBe(-7);
+  });
+
+  it('applies the forfeit margin to a game abandoned mid-way', async () => {
+    const { db, teamId } = await setup();
+    const run = await startRun(db, ME, teamId, 'shuffle', T0, 5);
+    let view = await createGame(db, ME, run.id, T0);
+    let clock = 0;
+    while (view.pending && view.state.score.human === view.state.score.opponent) {
+      clock += 10;
+      view = await submitDecision(db, ME, view.id, view.promptIndex, answer(view.pending), at(clock));
+    }
+    if (view.status === 'done') return; // finished level; nothing to forfeit
+    const { human, opponent } = view.state.score;
+    const ended = await abandonRun(db, ME, run.id, at(clock + 1));
+    expect(ended.pointDiff).toBe(Math.min(human - opponent, -7));
+    const [row] = await db.select().from(games).where(eq(games.id, view.id));
+    expect(row.result!.score).toEqual({ human, opponent });
+    expect(row.result!.drives.length).toBe(view.drives.length);
+  });
 });
