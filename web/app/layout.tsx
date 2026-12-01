@@ -10,6 +10,7 @@ const npsSrc = process.env.NEXT_PUBLIC_NPS_SRC;
 const npsSurvey = process.env.NEXT_PUBLIC_NPS_SURVEY;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3011'),
   title: 'PlayDynasty',
   description: 'Draft an all-time football team under a moving salary cap, then take on the champions.',
 };
