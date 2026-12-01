@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchJson } from '@/lib/client/fetchJson';
 import type { Decision } from '@/lib/engine/types';
+import { askAfterRun } from '@/lib/nps/askNps';
 import { clockLabel } from '@/lib/play/format';
 import { drivePlays } from '@/lib/play/plays';
 import { GAUNTLET_LENGTH } from '@/lib/play/schedule';
@@ -55,6 +56,17 @@ export function GameClient({ gameId }: { gameId: string }) {
   const drive = view?.drives[shown.drive];
   const plays = useMemo(() => (view && drive ? drivePlays(drive, view.names) : []), [view, drive]);
   const animating = Boolean(drive);
+
+  // NPS: ask once, about 1.5 s after the end banner of a run that ended on this screen.
+  const asked = useRef(false);
+  const runEnding = view && !animating && view.status === 'done' ? view.run.status : 'active';
+  useEffect(() => {
+    if (!view || asked.current || (runEnding !== 'won' && runEnding !== 'lost')) return;
+    asked.current = true;
+    const run = { mode: view.mode, wins: view.run.wins, ended: runEnding === 'won' ? 'dynasty' : 'loss' } as const;
+    const id = setTimeout(() => askAfterRun(run), 1500);
+    return () => clearTimeout(id);
+  }, [runEnding, view]);
 
   useEffect(() => {
     if (!drive) return;
