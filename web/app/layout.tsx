@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
 import { Press_Start_2P } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 
 const pixel = Press_Start_2P({ weight: '400', subsets: ['latin'], variable: '--font-pixel' });
+
+// NPS widget from the Beacon NPS service. Both variables must be set at build time to enable it.
+const npsSrc = process.env.NEXT_PUBLIC_NPS_SRC;
+const npsSurvey = process.env.NEXT_PUBLIC_NPS_SURVEY;
 
 export const metadata: Metadata = {
   title: 'PlayDynasty',
@@ -19,6 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Players Association. NFL, Super Bowl, team names and player names are trademarks or property of their
           respective owners and are used only to identify real teams and seasons.
         </footer>
+        {npsSrc && npsSurvey && (
+          <Script src={npsSrc} data-survey={npsSurvey} data-auto="false" strategy="lazyOnload" />
+        )}
       </body>
     </html>
   );

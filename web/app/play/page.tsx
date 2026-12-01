@@ -7,6 +7,7 @@ import { fetchJson } from '@/lib/client/fetchJson';
 import type { Mode, RunView, GameView } from '@/lib/play/types';
 import type { MeView } from '@/lib/player/service';
 import { GAUNTLET_LENGTH } from '@/lib/play/schedule';
+import { askAfterRun } from '@/lib/nps/askNps';
 import styles from './play.module.css';
 
 const json = (method: string, body?: unknown): RequestInit => ({
@@ -110,6 +111,7 @@ export default function PlayPage() {
                   disabled={busy}
                   onClick={() => act(async () => {
                     await fetchJson<RunView>(`/api/runs/${run.id}/abandon`, json('POST'));
+                    askAfterRun({ mode: run.mode, wins: run.wins, ended: 'quit' });
                     setRun(null);
                   })}
                 >
