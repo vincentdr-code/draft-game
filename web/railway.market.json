@@ -1,0 +1,9 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": { "builder": "DOCKERFILE", "dockerfilePath": "web/Dockerfile" },
+  "deploy": {
+    "startCommand": "npm run market:update",
+    "cronSchedule": "10 11 * * 1",
+    "restartPolicyType": "NEVER"
+  }
+}
