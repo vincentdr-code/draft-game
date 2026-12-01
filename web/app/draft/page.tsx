@@ -141,9 +141,7 @@ export default function DraftPage() {
           <div className={styles.rating}>TEAM {view.teamRating?.toFixed(1)}</div>
           <p className={styles.prompt}>SPENT ${spent} OF ${view.cap}</p>
           <div className={styles.actions}>
-            <button type="button" className={styles.button} disabled>
-              CHAMPIONS GAUNTLET: COMING SOON
-            </button>
+            <Link className={styles.button} href="/play">PLAY THIS TEAM</Link>
             <button type="button" className={styles.button} disabled={busy} onClick={() => run(() => send('/api/drafts'))}>
               DRAFT AGAIN
             </button>
