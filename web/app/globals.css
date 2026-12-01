@@ -17,6 +17,7 @@ body {
 .home h1 { color: var(--pink); text-shadow: 0 0 12px var(--pink); font-size: clamp(20px, 5vw, 48px); text-align: center; }
 .home p { color: var(--yellow); font-size: 12px; }
 .disclaimer { font-size: 8px; line-height: 1.8; color: #9aa; text-align: center; padding: 16px; }
+.disclaimer a { color: var(--blue); }
 .homeNav { display: flex; gap: 16px; }
 .homeNav a { color: var(--yellow); border: 3px solid var(--yellow); padding: 12px 16px; font-size: 12px; text-decoration: none; }
 .homeNav a:hover { box-shadow: 0 0 10px var(--yellow); }
