@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { boolean, index, integer, jsonb, pgTable, primaryKey, real, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { bigint, boolean, index, integer, jsonb, pgTable, primaryKey, real, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 import type { Decision, GameResult, Slot, Team } from '../engine/types';
 import type { DealtOption, DraftPick } from '../draft/types';
 import type { Mode, Opponent, RunStatus } from '../play/types';
@@ -149,4 +149,15 @@ export const games = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [uniqueIndex('games_run_number').on(t.runId, t.number)],
+);
+
+/** Fixed one-hour windows of request counts. `key` is "<action>:ip:<hash>" or "<action>:p:<player id>". */
+export const rateLimits = pgTable(
+  'rate_limits',
+  {
+    key: text('key').notNull(),
+    window: bigint('window', { mode: 'number' }).notNull(),
+    count: integer('count').notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.key, t.window] })],
 );

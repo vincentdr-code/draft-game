@@ -5,7 +5,8 @@ import { loadCatalog } from '../lib/cards/load';
 import { getDb } from '../lib/db/client';
 
 async function main() {
-  const outDir = path.join(process.cwd(), '..', 'data', 'out');
+  // The data build writes to the repo's data/out; the Docker image keeps the same layout.
+  const outDir = process.env.SEED_DATA_DIR ?? path.join(process.cwd(), '..', 'data', 'out');
   const cardList: CardJson[] = JSON.parse(readFileSync(path.join(outDir, 'cards.json'), 'utf8'));
   const championList: ChampionJson[] = JSON.parse(readFileSync(path.join(outDir, 'champions.json'), 'utf8'));
   await loadCatalog(getDb(), cardList, championList);

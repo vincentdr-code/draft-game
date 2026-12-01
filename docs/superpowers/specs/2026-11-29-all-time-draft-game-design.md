@@ -268,7 +268,9 @@ Run once at launch and once a year after each season. nflverse data is credited 
 - Connection drop during a draft: the draft resumes from server state.
 - Phaser errors: a React error boundary around the game screen shows a retry screen.
 - Display names: length limits and a profanity filter.
-- Rate limits on draft, run and game routes: not built yet; deferred to Plan 5 (see the launch checklist in section 14). Until then a script can create unlimited drafts, runs and games. A per-cookie limit alone is weak, because cookies are free to drop, so Plan 5 should limit per IP as well.
+- Rate limits (built in Plan 5b): counted per hour, separately per player cookie and per IP, and both must stay under. Per cookie / per IP: new draft 20 / 40, draft pick or reroll 300 / 600, new run 20 / 40, new game 100 / 200, decision 2000 / 4000, name change 10 / 30. Over the limit a route returns HTTP 429 "Slow down! Try again in a few minutes." The client IP is `x-real-ip` (set by Railway's edge), else the last `x-forwarded-for` entry, else `local`, and it is stored only as a salted SHA-256 hash (`RATE_LIMIT_SALT`). Rate-limit rows older than a day are deleted by the Monday market job.
+- Security headers (Plan 5b): the Content-Security-Policy allows scripts and frames only from the site itself and the NPS host. `'unsafe-inline'` stays for scripts and styles because Next.js inlines its bootstrap scripts; `'unsafe-eval'` and `ws:` are allowed only in development.
+- Deploy (Plan 5b): migrate and seed run before every deploy and are safe to repeat. The market job runs at 11:10 UTC on Mondays, after 06:00 New York time in both standard and daylight time.
 
 ## 12. Testing
 
@@ -294,11 +296,11 @@ Run once at launch and once a year after each season. nflverse data is credited 
 - Whether schemes should feel more distinct: in balance runs every scheme wins 50–51% against Balanced at equal ratings.
 - Champions Gauntlet run length (proposed: 8 games) and whether the final game is always the strongest champion.
 - Domain and social handles for PlayDynasty.
-- Launch checklist for Plan 5, from the Plan 3 review:
-  - Migrate, seed and market scripts must run in production: move `tsx` to dependencies or compile the scripts.
-  - Seed from a job that can see `data/out/` (it lives outside `web/`).
-  - Schedule the market job at or after 11:05 UTC on Mondays, so it always runs after 06:00 New York time.
-  - Make the database pool size an environment variable.
-  - Add rate limiting so scripts can't flood drafts and skew market stats.
+- Launch checklist for Plan 5, from the Plan 3 review (all done in Plan 5b, see `docs/superpowers/plans/2026-11-30-plan-5b-launch.md`):
+  - [x] Migrate, seed and market scripts must run in production: move `tsx` to dependencies or compile the scripts.
+  - [x] Seed from a job that can see `data/out/` (it lives outside `web/`).
+  - [x] Schedule the market job at or after 11:05 UTC on Mondays, so it always runs after 06:00 New York time.
+  - [x] Make the database pool size an environment variable.
+  - [x] Add rate limiting so scripts can't flood drafts and skew market stats.
 - Exact rating weights per position, tuned during the data build.
 - Market constant `k`, tuned during balance testing.

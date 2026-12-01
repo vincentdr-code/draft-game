@@ -12,7 +12,7 @@ export function getDb(): Db {
   if (!instance) {
     const url = process.env.DATABASE_URL;
     if (!url) throw new Error('DATABASE_URL is not set');
-    instance = drizzle(postgres(url, { max: 5 }), { schema }) as unknown as Db;
+    instance = drizzle(postgres(url, { max: Number(process.env.DB_POOL_MAX ?? 5) }), { schema }) as unknown as Db;
   }
   return instance;
 }
