@@ -31,3 +31,4 @@
 .yellowZone { background: rgba(255, 226, 61, 0.4); }
 .greenZone { background: #7dff8a; }
 .needle { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--pink); box-shadow: 0 0 8px var(--pink); }
+.list { list-style: none; padding: 0; margin: 0; }

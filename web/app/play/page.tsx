@@ -95,7 +95,7 @@ export default function PlayPage() {
                 {run.mode === 'champions' ? 'CHAMPIONS GAUNTLET' : 'SHUFFLE'} - {run.wins}
                 {run.length ? ` OF ${run.length}` : ''} WINS
               </p>
-              <ul className={styles.text}>
+              <ul className={`${styles.text} ${styles.list}`}>
                 {run.games.map((g) => (
                   <li key={g.number}>GAME {g.number}: {g.won ? 'WIN' : 'LOSS'} {g.you}-{g.them} VS {g.opponent}</li>
                 ))}
