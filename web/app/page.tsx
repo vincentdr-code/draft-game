@@ -10,6 +10,7 @@ export default function Home() {
         <Link href="/market">MARKET</Link>
         <Link href="/play">PLAY</Link>
         <Link href="/leaderboard">LEADERS</Link>
+        <Link href="/about">ABOUT</Link>
       </nav>
     </main>
   );
