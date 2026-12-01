@@ -223,6 +223,15 @@ Unlimited drafts and runs in every mode.
 - A preview image generated with Next.js `ImageResponse` so the link shows a picture when pasted into messaging apps and social sites.
 - A share button that copies a short text summary (record, best player, link).
 
+Built in Plan 5a:
+
+- A recap exists only for an ended run (won, lost or abandoned). An active or unknown run shows the 404 page (served with status 200 and `noindex`, because the page is streamed).
+- Recaps are public to anyone with the link and show the player's display name (or ANONYMOUS), never their id. They are rendered per request, not prerendered.
+- Record = games won - games lost, counting a forfeited game as a loss.
+- Best performer: the human side's touchdown drives credit the QB for AIR calls and the RB for FEED and BLEED calls; more touchdowns wins, ties and no touchdowns go to the QB.
+- Rank = 1 + the number of other players whose best ended run in the same mode beats this run (more wins, then better point differential, then ended earlier), matching the all-time leaderboard when this run is the player's best.
+- SHARE opens the device's share sheet where there is one (phones, and desktop Chrome on Windows), and otherwise copies the text.
+
 ## 10. Data
 
 ### Build (Python, offline)
