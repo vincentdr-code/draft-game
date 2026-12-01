@@ -15,6 +15,13 @@
       "when": 1796004577482,
       "tag": "0001_minor_colleen_wing",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796096214697,
+      "tag": "0002_smart_spitfire",
+      "breakpoints": true
     }
   ]
 }
