@@ -165,6 +165,13 @@ Each coach-season gets one scheme from the team's tendencies that season. Within
    - A clutch moment's result replaces the possession's rolled result, so Takeaway's odds boost does not change it; Lockdown still caps a clutch touchdown at a field goal, and Timeout still shortens the possession's clock.
 5. Speed controls: 1x, 2x, and skip-to-next-decision.
 
+### Game screen (built in Plan 4b)
+
+- Call cards and the timing meter are React elements over the Phaser field, not drawn inside Phaser, so they work with keyboard and screen readers. Phaser only draws the field and the ball.
+- A clutch moment is two steps: choose the option (for example Go for the ball or Play it safe), then the needle starts and one TAP button stops it. The tap time is measured from when the needle starts.
+- If the field cannot load, the game stays playable from the play text.
+- With reduced motion on, drives are shown as text without field animation. The needle still moves, because it is the game.
+
 ### Determinism and server-resolved play
 
 - The engine uses a seeded random generator. The same teams, seed and inputs always produce the same result. Server games use ChaCha20 (a cryptographic generator) keyed by a fresh 256-bit random seed per game, so nothing a player sees can be used to recover the seed. Simulations and balance runs use a fast numeric-seed generator.
