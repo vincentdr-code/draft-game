@@ -82,7 +82,7 @@ async function rankOf(db: Db, run: typeof runs.$inferSelect): Promise<number> {
   const endedAt = run.endedAt ?? run.createdAt;
   const better = sql`(${runs.wins} > ${run.wins}
     or (${runs.wins} = ${run.wins} and ${runs.pointDiff} > ${run.pointDiff})
-    or (${runs.wins} = ${run.wins} and ${runs.pointDiff} = ${run.pointDiff} and ${runs.endedAt} < ${endedAt}))`;
+    or (${runs.wins} = ${run.wins} and ${runs.pointDiff} = ${run.pointDiff} and ${runs.endedAt} < ${endedAt.toISOString()}::timestamptz))`;
   const [{ count }] = await db
     .select({ count: sql<number>`count(distinct ${runs.playerId})::int` })
     .from(runs)

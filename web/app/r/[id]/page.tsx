@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { getDb } from '@/lib/db/client';
 import { ApiError } from '@/lib/errors';
@@ -11,6 +12,8 @@ import { Recap } from './Recap';
 type Props = { params: Promise<{ id: string }> };
 
 async function load(id: string): Promise<RecapView | null> {
+  // A recap reads the live database, so it is rendered per request, never prerendered.
+  await connection();
   if (!isUuid(id)) return null;
   try {
     return await getRecap(getDb(), id);
