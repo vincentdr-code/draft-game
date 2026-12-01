@@ -5,6 +5,7 @@ import { ApiError } from '@/lib/errors';
 import { errorResponse, isUuid } from '@/lib/http';
 import { submitDecision } from '@/lib/play/service';
 import { currentPlayerId } from '@/lib/player';
+import { limitRequest } from '@/lib/rateLimit/request';
 
 const Body = z.object({
   promptIndex: z.number().int().min(0),
@@ -21,8 +22,10 @@ export async function POST(req: NextRequest, ctx: RouteContext<'/api/games/[id]/
     const parsed = Body.safeParse(await req.json().catch(() => null));
     if (!parsed.success) throw new ApiError(400, 'Send { promptIndex, decision }');
     const db = getDb();
+    const playerId = await currentPlayerId(db);
+    await limitRequest(db, 'decision', playerId);
     const { promptIndex, decision } = parsed.data;
-    return Response.json(await submitDecision(db, await currentPlayerId(db), id, promptIndex, decision));
+    return Response.json(await submitDecision(db, playerId, id, promptIndex, decision));
   } catch (err) {
     return errorResponse(err);
   }
