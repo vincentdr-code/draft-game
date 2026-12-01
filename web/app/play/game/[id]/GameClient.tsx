@@ -62,9 +62,11 @@ export function GameClient({ gameId }: { gameId: string }) {
   const runEnding = view && !animating && view.status === 'done' ? view.run.status : 'active';
   useEffect(() => {
     if (!view || asked.current || (runEnding !== 'won' && runEnding !== 'lost')) return;
-    asked.current = true;
     const run = { mode: view.mode, wins: view.run.wins, ended: runEnding === 'won' ? 'dynasty' : 'loss' } as const;
-    const id = setTimeout(() => askAfterRun(run), 1500);
+    const id = setTimeout(() => {
+      asked.current = true;
+      askAfterRun(run);
+    }, 1500);
     return () => clearTimeout(id);
   }, [runEnding, view]);
 
