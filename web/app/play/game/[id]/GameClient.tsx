@@ -183,6 +183,7 @@ export function GameClient({ gameId }: { gameId: string }) {
               <button type="button" className={styles.button} disabled={busy} onClick={next}>NEXT GAME</button>
             )}
             <Link className={styles.button} href="/play">{view.run.status === 'active' ? 'RUN PROGRESS' : 'PLAY AGAIN'}</Link>
+            {view.run.status !== 'active' && <Link className={styles.button} href={`/r/${view.runId}`}>RUN RECAP</Link>}
             <Link className={styles.button} href="/leaderboard">LEADERBOARD</Link>
           </div>
         </section>

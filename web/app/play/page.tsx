@@ -21,6 +21,7 @@ export default function PlayPage() {
   const [me, setMe] = useState<MeView | null>(null);
   const [run, setRun] = useState<RunView | null>(null);
   const [name, setName] = useState('');
+  const [lastRunId, setLastRunId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -112,6 +113,7 @@ export default function PlayPage() {
                   onClick={() => act(async () => {
                     await fetchJson<RunView>(`/api/runs/${run.id}/abandon`, json('POST'));
                     askAfterRun({ mode: run.mode, wins: run.wins, ended: 'quit' });
+                    setLastRunId(run.id);
                     setRun(null);
                   })}
                 >
@@ -131,6 +133,11 @@ export default function PlayPage() {
                     SHUFFLE<br />PLAY OTHER TEAMS
                   </button>
                 </div>
+                {lastRunId && (
+                  <div className={styles.row}>
+                    <Link className={styles.button} href={`/r/${lastRunId}`}>LAST RUN RECAP</Link>
+                  </div>
+                )}
               </>
             )
           )}
