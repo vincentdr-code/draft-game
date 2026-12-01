@@ -270,7 +270,7 @@ Run once at launch and once a year after each season. nflverse data is credited 
 - Display names: length limits and a profanity filter.
 - Rate limits (built in Plan 5b): counted per hour, separately per player cookie and per IP, and both must stay under. Per cookie / per IP: new draft 20 / 40, draft pick or reroll 300 / 600, new run 20 / 40, new game 100 / 200, decision 2000 / 4000, name change 10 / 30. Over the limit a route returns HTTP 429 "Slow down! Try again in a few minutes." The client IP is `x-real-ip` (set by Railway's edge), else the last `x-forwarded-for` entry, else `local`, and it is stored only as a salted SHA-256 hash (`RATE_LIMIT_SALT`). Rate-limit rows older than a day are deleted by the Monday market job.
 - Security headers (Plan 5b): the Content-Security-Policy allows scripts and frames only from the site itself and the NPS host. `'unsafe-inline'` stays for scripts and styles because Next.js inlines its bootstrap scripts; `'unsafe-eval'` and `ws:` are allowed only in development.
-- Deploy (Plan 5b): migrate and seed run before every deploy and are safe to repeat. The market job runs at 11:10 UTC on Mondays, after 06:00 New York time in both standard and daylight time.
+- Deploy (Plan 5b): migrate and seed run before every deploy and are safe to repeat. The market job runs at 11:10 UTC on Mondays, after 06:00 New York time in both standard and daylight time. Live since 2026-11-30 at https://web-production-8b7b534f.up.railway.app (Railway project `playdynasty`: `web`, `market`, Postgres). Railway deprecated `railway.json`, and new services ignore it, so the service settings are applied through the Railway API; `web/README.md` lists them.
 
 ## 12. Testing
 

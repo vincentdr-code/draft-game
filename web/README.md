@@ -20,16 +20,57 @@ The game logic lives in `lib/engine` and has no UI dependencies. Import everythi
 
 ## Deploying to Railway
 
-1. Create a Railway project and add the Postgres plugin.
-2. Web service: the same repo, root directory = repo root, config file `railway.json`. It builds `web/Dockerfile` (the repo root is the build context so the image can copy `data/out`).
-3. Market service (weekly price update): the same repo, config file path `web/railway.market.json`. It runs `npm run market:update` on a Monday cron.
-4. Variables, on both services unless noted:
-   - `DATABASE_URL` (a reference to the Postgres plugin)
-   - `RATE_LIMIT_SALT` (a long random string)
-   - `NEXT_PUBLIC_SITE_URL` (the public address, web service)
-   - `NEXT_PUBLIC_NPS_SRC` (the NPS widget script URL, web service)
-   - `NEXT_PUBLIC_NPS_SURVEY` (`playdynasty`, web service)
-   - Optional: `DB_POOL_MAX` (default 5), `SEED_DATA_DIR` (default `../data/out`)
-5. Migrate and seed run before each deploy (`preDeployCommand`).
+Live: https://web-production-8b7b534f.up.railway.app (Railway project `playdynasty`).
+
+The project has three services: `web` (the game), `market` (the Monday price update) and a Postgres database. Railway has deprecated `railway.json` config files and new services ignore them, so the build and deploy settings live on the services themselves. They are applied with the Railway API (see "Service settings" below).
+
+### Deploy a new version
+
+From the **repo root** (the image copies `data/out`, which lives outside `web/`):
+
+```bash
+railway up --service web --ci
+railway up --service market --ci   # only when the market script or its dependencies change
+```
+
+Before each `web` deploy, Railway runs migrate and seed (both are safe to repeat).
+
+### Variables
+
+| Variable | Service | Value |
+|---|---|---|
+| `DATABASE_URL` | web, market | reference to the Postgres service, e.g. `${{Postgres-nFxU.DATABASE_URL}}` |
+| `RATE_LIMIT_SALT` | web | long random string; never commit it |
+| `NEXT_PUBLIC_SITE_URL` | web | the public address |
+| `NEXT_PUBLIC_NPS_SRC` | web | `https://nps-production-3724.up.railway.app/widget.js` |
+| `NEXT_PUBLIC_NPS_SURVEY` | web | `playdynasty` |
+| `DB_POOL_MAX`, `SEED_DATA_DIR` | optional | defaults `5` and `../data/out` |
 
 The `NEXT_PUBLIC_*` variables are baked into the client bundle at build time, so changing them needs a redeploy.
+
+### Service settings
+
+| Setting | `web` | `market` |
+|---|---|---|
+| Dockerfile path | `web/Dockerfile` | `web/Dockerfile` |
+| Pre-deploy command | `sh -c "npm run db:migrate && npm run db:seed"` | none |
+| Start command | image default (`npm start`) | `npm run market:update` |
+| Cron schedule | none | `10 11 * * 1` (11:10 UTC Mondays, after 06:00 New York time) |
+| Health check | `/`, 120 s | none |
+| Restart policy | on failure, 5 retries | never |
+
+The pre-deploy command must go through `sh -c`: Railway runs it without a shell, so a bare `&&` is passed to the first script as arguments and the seed never runs.
+
+To set them on a new environment (`railway status` shows the environment id, `railway service list --json` the service ids):
+
+```bash
+railway api 'mutation($s: String!, $e: String!, $i: ServiceInstanceUpdateInput!) { serviceInstanceUpdate(serviceId: $s, environmentId: $e, input: $i) }'   --var s=<web service id> --var e=<environment id>   --variables '{"i":{"dockerfilePath":"web/Dockerfile","preDeployCommand":["sh -c \"npm run db:migrate && npm run db:seed\""],"healthcheckPath":"/","healthcheckTimeout":120,"restartPolicyType":"ON_FAILURE","restartPolicyMaxRetries":5}}'
+
+railway api 'mutation($s: String!, $e: String!, $i: ServiceInstanceUpdateInput!) { serviceInstanceUpdate(serviceId: $s, environmentId: $e, input: $i) }'   --var s=<market service id> --var e=<environment id>   --variables '{"i":{"dockerfilePath":"web/Dockerfile","startCommand":"npm run market:update","cronSchedule":"10 11 * * 1","restartPolicyType":"NEVER"}}'
+```
+
+The API has no `DOCKERFILE` builder value; setting `dockerfilePath` is what makes Railway build the Dockerfile.
+
+### NPS survey
+
+The in-game survey is the `playdynasty` survey in the Beacon NPS service (repo `beacon-project`, folder `nps/`): Survey look = Arcade, allowed origin = the PlayDynasty address. Add the new address there if the domain changes.
